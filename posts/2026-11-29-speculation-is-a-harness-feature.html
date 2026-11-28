@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Speculation Is a Harness Feature, Not a Model Trick — AI Frontlines</title>
+<meta content="Every agent loop is a serial pipeline: the model thinks while the tools sit idle, the tools run while the context sits frozen, and nobody owns the wasted clock. Speculative execution fixes this at the harness level — guess cheap, verify expensive, commit only what survives. CPUs flushed pipelines on bad branch predictions, token samplers discard draft tokens, and agent harnesses can prefetch environments, cascade small models into large ones, and run read-only work ahead of the decision that needs it. The economics reduce to one number — the acceptance rate — and the safety rule to one sentence: speculate only on what can be rolled back." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="November 29, 2026" data-zh="2026年11月29日">November 29, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Speculation Is a Harness Feature, Not a Model Trick" data-zh="「投机」是 Harness 的特性，不是模型的技巧">Speculation Is a Harness Feature, Not a Model Trick</h1>
+<p class="post-header-deck" data-en="Every agent loop is a serial pipeline pretending to be parallel. The model thinks while the filesystem sits idle; the tool runs while a gigabyte of warm context sits frozen, paying rent on tokens that are doing nothing. The harness is the only party in the system that can see this waste and the only one that can overlap it — and the technique for doing so is older than language models. CPUs guessed on branches and flushed the pipeline when wrong. Databases ran optimistic transactions and aborted on conflict. Token samplers now draft with small models and discard whatever the large one rejects. The pattern is always the same shape: guess cheap, verify expensive, commit only what survives. Applied at the action layer, it turns prefetching, model cascades, and read-ahead into first-class harness engineering — governed by one number, the acceptance rate, and one safety law: speculate only on what can be rolled back." data-zh="每一条智能体循环，都是一个伪装成并行的串行流水线。模型在思考，文件系统在一旁闲置；工具在执行，一整窗温暖的上下文被冻结在原地，为无所事事的 token 支付房租。整个系统里，唯有 harness 能看见这种浪费，也唯有它能将它们重叠起来——而这件事所用的技巧，比语言模型古老得多。CPU 对分支下注，猜错就冲刷流水线；数据库跑乐观事务，冲突就回滚；如今 token 采样器用小模型起草，大模型不认可的就丢弃。形状始终如一：便宜地猜，昂贵地验，只提交幸存下来的部分。把它搬到动作层，预取、模型级联、读-ahead 就都成了一等的 harness 工程——由一个数字（接受率）管辖，并遵守一条安全法则：只对可回滚之物投机。">Every agent loop is a serial pipeline pretending to be parallel. The harness is the only party that can see the waste and overlap it — with a technique older than language models: guess cheap, verify expensive, commit what survives.</p>
+</header>
+<article class="post-body">
+<p data-en="Draw the standard agent loop on paper and it looks disciplined: observe, think, act, repeat. Time it, and the discipline dissolves. A model call takes seconds; a filesystem read takes microseconds; a database query takes milliseconds; a browser navigation takes seconds again. The loop executes these in strict sequence, so the fast stages spend their lives waiting for the slow ones — and the slow ones spend their lives waiting for a decision that was, in many cases, already foreseeable. When an agent spends forty seconds reading documentation to decide which file to open, the file could have been opened on the second second. When it deliberates over a tool schema, the environment that tool will touch could already be warm. None of this is visible from inside the model, because the model has no clock — its world is a sequence of tokens, and latency does not exist in token space. The waste is only visible from outside, which is to say: from the harness. That asymmetry is the entire opportunity." data-zh="把标准的智能体循环画在纸上，它显得很有纪律：观察、思考、行动、循环。可一旦给它掐表，纪律就散了。一次模型调用要几秒；一次文件读取只要几微秒；一条数据库查询几毫秒；一次浏览器导航又要几秒。循环按严格顺序执行这些步骤，于是快步骤的一生都在等慢步骤——而慢步骤的一生，往往在等一个其实早已可以预见的决定。当智能体花四十秒读文档来决定打开哪个文件时，那个文件本可以在第二秒就被打开。当它对着工具的 schema 反复斟酌时，那个工具将要触碰的环境早就可以预热。这一切从模型内部都看不见，因为模型没有时钟——它的世界是一串 token，而延迟在 token 空间里并不存在。浪费只在外面可见，也就是说：只在 harness 里可见。这个不对称，就是全部的机会。">Draw the standard agent loop on paper and it looks disciplined: observe, think, act, repeat. Time it, and the discipline dissolves. A model call takes seconds; a filesystem read takes microseconds. The loop executes these in strict sequence, so the fast stages spend their lives waiting for the slow ones — waiting for decisions that were, in many cases, already foreseeable. None of this is visible from inside the model, because the model has no clock.</p>
+<p data-en="The technique that exploits a foreseeable decision is speculation, and computing has reinvented it at every layer of the stack for sixty years. A CPU does not wait to learn which way a branch goes — it predicts, executes ahead, and flushes the pipeline if the prediction fails; the bet pays because branches are biased and flushes are cheap relative to stalls. A database with optimistic concurrency control does not take locks before writing — it tentatively applies the transaction and aborts on conflict; the bet pays because conflicts are rare. Speculative decoding in modern inference does not sample one token at a time from the big model — a small drafter proposes several, the big model verifies them in a single forward pass, and mismatches are discarded; the bet pays because the drafter is usually right about the easy tokens and the verifier is only ever run once over the whole batch. Three different eras, one invariant: the cost of a wrong guess is bounded and small, the cost of the stall being avoided is large and repeated, and someone stands between guess and effect with the authority to reject. That middle party is the part people forget when they port the pattern to agents — speculation is never a property of the guesser. It is a property of the harness that catches the guess." data-zh="利用「可预见的决定」的技巧，就是投机，而计算产业在栈的每一层都把它重新发明了一遍，六十年不曾间断。CPU 不会等着看清分支走向——它预测、提前执行，预测失败就冲刷流水线；这笔赌注划算，因为分支有偏向，而冲刷相对于停顿很便宜。跑乐观并发控制的数据库不会在写入前先拿锁——它先试探性地应用事务，冲突了再中止；这笔赌注划算，因为冲突很少。现代推理里的投机解码也不会让大模型一次只采一个 token——小模型起草若干个，大模型一次前向统统验毕，对不上的丢弃；这笔赌注划算，因为简单的 token 起草者通常猜得对，而验证者对整批只跑一遍。三个时代，一条不变量：猜错的代价有界且小，被避开的停顿代价大且反复发生，而且总有人站在猜测与效果之间，握有驳回之权。移植到智能体时，被忘掉的恰恰是中间这一方——投机从来不是猜测者的属性。它是接住猜测的那个 harness 的属性。">The technique that exploits a foreseeable decision is speculation, and computing has reinvented it at every layer for sixty years. CPU branch prediction, optimistic concurrency, speculative decoding — three eras, one invariant: the cost of a wrong guess is bounded and small, the cost of the stall is large and repeated, and someone stands between guess and effect with the authority to reject.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="TWO LOOPS — WHERE THE CLOCK GOES" data-zh="两条循环——时钟都花在了哪" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">TWO LOOPS — WHERE THE CLOCK GOES</text>
+<!-- TOP LANE: serial -->
+<text data-en="SERIAL LOOP: EVERYTHING WAITS FOR EVERYTHING" data-zh="串行循环：一切都在等一切" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="56">SERIAL LOOP: EVERYTHING WAITS FOR EVERYTHING</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="60" y="70"></rect>
+<text data-en="think" data-zh="思考" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="120" y="89">think</text>
+<text data-en="4 s" data-zh="4 秒" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="120" y="112">4 s</text>
+<path d="M184 85 L214 85" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-3)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="218" y="70"></rect>
+<text data-en="tool: read file" data-zh="工具：读文件" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="278" y="89">tool: read file</text>
+<text data-en="0.2 ms" data-zh="0.2 毫秒" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="278" y="112">0.2 ms</text>
+<path d="M342 85 L372 85" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-3)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="376" y="70"></rect>
+<text data-en="think again" data-zh="再思考" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="436" y="89">think again</text>
+<text data-en="4 s" data-zh="4 秒" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="436" y="112">4 s</text>
+<text data-en="the 0.2 ms step waits 4 s for its turn · the next 4 s step already knows what it will need" data-zh="0.2 毫秒的步骤等了 4 秒才轮到自己 · 下一个 4 秒的步骤早已知道自己需要什么" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="136">the 0.2 ms step waits 4 s for its turn · the next 4 s step already knows what it will need</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="60" x2="560" y1="152" y2="152"></line>
+<!-- BOTTOM LANE: speculative -->
+<text data-en="SPECULATIVE LOOP: GUESS, OVERLAP, VERIFY, COMMIT" data-zh="投机循环：猜测、重叠、验证、提交" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="176">SPECULATIVE LOOP: GUESS, OVERLAP, VERIFY, COMMIT</text>
+<rect fill="var(--accent-dim)" height="30" rx="7" stroke="var(--accent)" stroke-width="2" width="150" x="60" y="190"></rect>
+<text data-en="model thinks" data-zh="模型思考" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="135" y="209">model thinks</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-2)" stroke-width="1.5" width="170" x="250" y="190"></rect>
+<text data-en="harness prefetches likely" data-zh="harness 预取可能所需" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="335" y="202">harness prefetches likely</text>
+<text data-en="targets — in parallel" data-zh="目标——并行进行" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="335" y="216">targets — in parallel</text>
+<path d="M136 204 C200 204 210 204 246 204" fill="none" marker-end="url(#arrS3)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="2" width="150" x="450" y="188"></rect>
+<text data-en="verify against guess" data-zh="对照猜测做验证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="525" y="203">verify against guess</text>
+<text data-en="commit ✓ or discard ✕" data-zh="提交 ✓ 或丢弃 ✕" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="525" y="216">commit ✓ or discard ✕</text>
+<path d="M424 204 L446 204" fill="none" marker-end="url(#arrS3)" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="a discarded prefetch costs microseconds · a correct one deletes a full model round-trip from the critical path" data-zh="丢弃一次预取只值几微秒 · 猜对一次，就从关键路径上删掉整整一轮模型往返" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="246">a discarded prefetch costs microseconds · a correct one deletes a full model round-trip from the critical path</text>
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="500" x="60" y="266"></rect>
+<text data-en="The model has no clock. The harness is where latency exists —" data-zh="模型没有时钟。延迟只存在于 harness 里——" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="282">The model has no clock. The harness is where latency exists —</text>
+<text data-en="so the harness is where speculation lives." data-zh="所以投机也只能住在 harness 里。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="300">so the harness is where speculation lives.</text>
+</svg>
+<p class="diagram-caption" data-en="The same logical loop, two different clock profiles. In the serial loop, a microsecond filesystem read waits seconds for a model call to finish, and the next model call re-derives from scratch what the harness could have fetched while the current one was still thinking. In the speculative loop, the harness treats the model's deliberation as a window of free parallelism: it prefetches the most likely targets, warms the most likely environments, and when the decision finally lands, it either commits the overlapping work — deleting a round-trip from the critical path — or discards it at tool-cost prices. The model's stream of thought never changes; only the schedule around it does." data-zh="同一个逻辑循环，两种时钟画像。串行循环里，一次微秒级的文件读取要等上好几秒才轮到它，而下一轮模型调用又把 harness 本可以趁它思考时顺手取来的东西重新推导一遍。投机循环里，harness 把模型的思考期当作一段免费的并行窗口：预取最可能的目标，预热最可能的环境，等决定真正落地时，要么把重叠进行的工作直接提交——从关键路径上抹掉一整轮往返——要么以工具级的价格把它丢弃。模型的思维流一毫米都没变；变掉的只是围绕它的日程表。">The same logical loop, two clock profiles. In the serial loop, a microsecond read waits seconds and the next call re-derives what the harness could have fetched during the current one. In the speculative loop, the model's deliberation is a window of free parallelism: prefetch the likely targets, warm the likely environments, and when the decision lands, commit the overlap or discard it at tool-cost prices.</p>
+</div>
+<h3 data-en="The one number: acceptance rate" data-zh="唯一的数字：接受率">The one number: acceptance rate</h3>
+<p data-en="Whether speculation pays is not a matter of taste; it is arithmetic with a single variable. Call α the acceptance rate — the fraction of speculative work that survives verification — and the bet clears its cost whenever α times the latency saved exceeds (1−α) times the work wasted. The interesting property of this inequality is how unevenly it distributes across an agent's action space. Read-only operations have absurdly high acceptance rates: if the model is deliberating between two files, prefetching both costs two stat calls, and whichever it picks is already resident. Schema-driven operations inherit the bias of the schema: an agent that has selected a tool has already revealed half its decision, so pre-warming that tool's environment is closer to following than to guessing. Destructive operations are the opposite: the acceptance rate of guessing a DELETE is terrible, the cost of a wrong guess is not microseconds but the state itself, and no verifier downstream can un-run a mutation. This is why the entire design space sorts itself into a clean rule — speculate freely below the write boundary, never above it — and why that boundary, not any clever prefetch heuristic, is the real architectural decision. The harness that confuses 'probably right' with 'safe to do' has not built a speculative pipeline; it has built a data-loss pipeline with extra steps." data-zh="投机划不划算，无关品味，而是一道只含一个变量的算术。设 α 为接受率——投机工作中通过验证的比例——则只要「α × 省下的延迟」大于「(1−α) × 浪费的工作」，赌注就回本。这条不等式真正有趣的性质，是它在智能体的动作空间里分布得极不均匀。只读操作的接受率高得离谱：模型在两个文件之间犹豫，两个都预取只需两次 stat 调用，无论它选哪个，内容都已在内存里。由 schema 驱动的操作继承 schema 的偏向：智能体选定了一个工具，就已经泄露了一半的决定，所以预预热该工具的环境，与其说是猜，不如说是顺水推舟。破坏性操作则恰恰相反：猜对一条 DELETE 的接受率糟透了，猜错的代价不是几微秒，而是状态本身，且下游任何验证者都无法把一次变更「改回未执行」。这就是为什么整个设计空间自动排序成一条干净的规则——写边界之下尽管投机，写边界之上绝不下注——也是为什么真正的架构决策，是这条边界本身，而非任何聪明的预取启发式。把「大概率正确」和「可以安全执行」混为一谈的 harness，造出来的不是投机流水线，而是一条多了几个步骤的数据丢失流水线。">Whether speculation pays is arithmetic with a single variable: the acceptance rate α. The bet clears its cost when α × latency-saved exceeds (1−α) × work-wasted — and this distributes unevenly across the action space. Read-only ops have absurd α (prefetch two files for two stat calls). Schema-driven ops inherit the schema's bias. Destructive ops have terrible α, and the cost of a wrong guess is the state itself. The real architectural decision is the write boundary, not the prefetch heuristic.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrT1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE BREAK-EVEN — WHERE SPECULATION PAYS" data-zh="盈亏平衡——投机在哪里回本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="24">THE BREAK-EVEN — WHERE SPECULATION PAYS</text>
+<!-- axis -->
+<line stroke="var(--border)" stroke-width="1" x1="90" x2="90" y1="50" y2="240"></line>
+<line stroke="var(--border)" stroke-width="1" x1="90" x2="560" y1="240" y2="240"></line>
+<text data-en="cost to verify + wasted work, relative" data-zh="验证 + 浪费工作的相对成本" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" transform="rotate(-90 68 145)" text-anchor="middle" x="68" y="145">cost to verify + wasted work, relative</text>
+<text data-en="action class" data-zh="动作类别" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="325" y="258">action class</text>
+<!-- break-even dashed -->
+<line stroke="var(--accent-3)" stroke-dasharray="5,4" stroke-width="1.5" x1="90" x2="560" y1="120" y2="120"></line>
+<text data-en="break-even line" data-zh="盈亏平衡线" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="end" x="556" y="114">break-even line</text>
+<!-- bar 1: reads -->
+<rect fill="var(--accent)" height="170" rx="4" width="70" x="130" y="70"></rect>
+<text data-en="α ≈ 0.9" data-zh="α ≈ 0.9" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="165" y="62">α ≈ 0.9</text>
+<text data-en="reads ·" data-zh="读取 ·" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="150" y="280">reads ·</text>
+<text data-en="prefetch" data-zh="预取" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="150" y="294">prefetch</text>
+<!-- bar 2: schema-warmed -->
+<rect fill="var(--accent)" height="100" rx="4" width="70" x="290" y="140"></rect>
+<text data-en="α ≈ 0.6" data-zh="α ≈ 0.6" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="325" y="132">α ≈ 0.6</text>
+<text data-en="tool selection ·" data-zh="工具选择 ·" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="325" y="280">tool selection ·</text>
+<text data-en="env warming" data-zh="环境预热" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="325" y="294">env warming</text>
+<!-- bar 3: writes -->
+<rect fill="var(--accent-3)" height="30" rx="4" width="70" x="450" y="210"></rect>
+<text data-en="α ≈ 0.2 · no rollback" data-zh="α ≈ 0.2 · 无法回滚" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="485" y="202">α ≈ 0.2 · no rollback</text>
+<text data-en="destructive writes" data-zh="破坏性写入" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="485" y="280">destructive writes</text>
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="480" x="80" y="276"></rect>
+<text data-en="speculation pays when α × saved latency &gt; (1−α) × wasted work" data-zh="当 α × 省下的延迟 &gt; (1−α) × 浪费的工作时，投机回本" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="320" y="301">speculation pays when α × saved latency &gt; (1−α) × wasted work</text>
+</svg>
+<p class="diagram-caption" data-en="The acceptance-rate arithmetic, sorted by action class. Read-only prefetch sits far above the break-even line: guesses cost tool prices and correct guesses delete whole model round-trips, so even mediocre prediction accuracy profits. Tool-environment warming sits near the middle: once the model has committed to a tool, pre-running its setup follows the schema's own bias, and the savings are real but smaller. Destructive writes sit below the line and stay there — not because the guess is unlikely to be right, but because the cost term is no longer measured in wasted compute; it is measured in state that no verifier can restore. The rule that falls out of this chart is the whole safety model: speculate below the write boundary, gate everything above it." data-zh="按动作类别排好的接受率算术。只读预取远远高于盈亏线：猜错只付工具级的价格，猜对却能删掉整轮模型往返，所以哪怕预测准确率平庸也有得赚。工具环境预热居中：模型既已选定工具，预跑它的准备工作等于顺 schema 的偏向而行，节省真实但更小。破坏性写入沉在线下，而且永远在线下——不是因为猜对的可能性小，而是因为成本项不再以浪费的算力计价，而是以任何验证者都无法恢复的状态计价。从这张图里掉出来的那条规则，就是全部的安全模型：写边界之下尽管投机，之上的一切都要过闸。">The acceptance-rate arithmetic, sorted by action class. Reads sit far above break-even: guesses cost tool prices, correct guesses delete model round-trips. Tool warming sits near the middle. Destructive writes sit below the line and stay there — the cost term is not wasted compute but state no verifier can restore. The rule that falls out: speculate below the write boundary, gate everything above it.</p>
+</div>
+<blockquote data-en="A pipeline stall is a decision to do nothing, made by nobody, and paid for on every iteration. Speculation is the harness refusing to let that decision be made by default." data-zh="流水线停顿，是一个由没有人做出的「什么都不做」的决定，而且每一次迭代都在为它付账。投机，就是 harness 拒绝让这个决定由默认值来做。">A pipeline stall is a decision to do nothing, made by nobody, and paid for on every iteration. Speculation is the harness refusing to let that decision be made by default.</blockquote>
+<h3 data-en="The cascade: guess cheap, verify once" data-zh="级联：便宜地猜，只验一次">The cascade: guess cheap, verify once</h3>
+<p data-en="Prefetching is the shallow form of the pattern; the deep form is the model cascade, where the speculation happens in weights rather than in tools. Route every request through the flagship model and the bill is maximal and flat. Route through a small model and the bill is minimal but the failure rate is quiet and compounding. The speculative cascade splits the difference structurally: the small model drafts an answer or an action plan, the large model verifies it in one pass, and the escalation path — the request the small model could not handle — is the rollback. This is speculative decoding reinterpreted as routing, and the same acceptance-rate economics govern it: escalate when the verifier's confidence in the draft drops, never when the drafter's confidence rises, because a drafter confident in its own text is exactly the failure mode verification exists to catch. The verification pass is what makes the asymmetry honest — the expensive model runs once over the cheap model's whole output, not once per token, and its judgment is the only opinion that gates the response. Teams that skip the verifier and let the small model self-escalate have not built a cascade; they have built a discount with a hidden error rate, the inverse of the contract harness: the builder of the answer deciding when the answer is good enough." data-zh="预取是这个模式的浅层形态；深层形态是模型级联，投机发生在权重里，而不是工具里。把每个请求都交给旗舰模型，账单最大化且毫无起伏；全交给小模型，账单最小，但失败率安静地复利增长。投机级联从结构上劈开这条差价：小模型起草答案或行动计划，大模型一遍验证完毕，而升级路径——小模型搞不定的那些请求——就是回滚。这是把投机解码重新诠释为路由，同样的接受率经济学照常管辖：当验证方对草稿的信心下降时才升级，永远不要因为起草方的信心上升而放行，因为起草方对自己文本的自信，恰恰是验证所要逮的那个失败模式。验证这一趟，才让不对称变得诚实——昂贵的模型对便宜模型的整段输出只跑一遍，而不是每个 token 一遍，而且唯一有权给响应放行的意见，是它的判断。跳过验证方、让小模型自行决定何时升级的团队，造出来的不是级联，而是一个自带隐藏错误率的折扣，是契约式 harness 的镜像反面：由答案的建造者来决定答案何时算够好。">The deep form of the pattern is the model cascade: the small model drafts, the large model verifies in one pass, and the escalation path is the rollback. Escalate when the verifier's confidence in the draft drops — never when the drafter's confidence rises, because a drafter confident in its own text is exactly the failure mode verification exists to catch. Skip the verifier and the cascade becomes a discount with a hidden error rate.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrU1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrU2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE CASCADE — DRAFT CHEAP, VERIFY ONCE, ESCALATE ON REJECT" data-zh="级联——便宜起草、一次验证、驳回即升级" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="24">THE CASCADE — DRAFT CHEAP, VERIFY ONCE, ESCALATE ON REJECT</text>
+<rect fill="var(--bg-surface)" height="44" rx="8" stroke="var(--border)" stroke-width="1" width="120" x="40" y="60"></rect>
+<text data-en="request" data-zh="请求" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="100" y="79">request</text>
+<text data-en="all traffic" data-zh="全部流量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="100" y="95">all traffic</text>
+<path d="M164 82 L200 82" fill="none" marker-end="url(#arrU1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--accent-dim)" height="44" rx="8" stroke="var(--accent)" stroke-width="2" width="170" x="204" y="60"></rect>
+<text data-en="small drafter model" data-zh="小型起草模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="289" y="79">small drafter model</text>
+<text data-en="~1/20 cost · answers most" data-zh="约 1/20 成本 · 接大部分" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="289" y="95">~1/20 cost · answers most</text>
+<path d="M378 82 L414 82" fill="none" marker-end="url(#arrU1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="44" rx="8" stroke="var(--accent)" stroke-width="2" width="170" x="418" y="60"></rect>
+<text data-en="large verifier · one pass" data-zh="大型验证方 · 单趟验证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="503" y="79">large verifier · one pass</text>
+<text data-en="runs over the whole draft" data-zh="对整份草稿一次跑完" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="503" y="95">runs over the whole draft</text>
+<!-- commit / reject outcomes -->
+<path d="M503 106 C503 150 380 150 380 174" fill="none" marker-end="url(#arrU2)" stroke="var(--accent-3)" stroke-width="2" stroke-dasharray="5,4"></path>
+<text data-en="reject → escalate the request itself" data-zh="驳回 → 把请求本身升级" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="470" y="150">reject → escalate the request itself</text>
+<path d="M503 106 C503 200 300 200 240 200" fill="none" marker-end="url(#arrU1)" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="accept → ship it" data-zh="接受 → 放行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="340" y="196">accept → ship it</text>
+<rect fill="var(--accent-dim)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="110" x="130" y="185"></rect>
+<text data-en="response" data-zh="响应" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="185" y="206">response</text>
+<!-- escalation box -->
+<rect fill="var(--bg-surface)" height="44" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="180" x="300" y="178"></rect>
+<text data-en="escalation queue" data-zh="升级队列" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="390" y="196">escalation queue</text>
+<text data-en="the rollback path · small % of traffic" data-zh="回滚路径 · 只占少量流量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="390" y="211">the rollback path · small % of traffic</text>
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="500" x="60" y="252"></rect>
+<text data-en="Escalate when the verifier doubts the draft — never when the drafter believes in itself." data-zh="当验证方怀疑草稿时才升级——永远不要因为起草方自我感觉良好而放行。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="277">Escalate when the verifier doubts the draft — never when the drafter believes in itself.</text>
+</svg>
+<p class="diagram-caption" data-en="The cascade as speculative routing. Every request meets the cheap drafter first; the expensive verifier runs once over each complete draft, not once per token, and its judgment — not the drafter's self-assessment — is the only gate to the response. Rejected drafts are not retried by the drafter; the request itself is escalated, which is the rollback path of the speculation. The failure mode to design against is inverting the escalation signal: a system that escalates on the drafter's own confidence has outsourced verification to the party with the strongest incentive to skip it, and the cascade quietly degrades into a discount with an unmeasured error rate." data-zh="把级联视为投机式路由。每个请求先遇到便宜的起草者；昂贵的验证方对每份完整草稿只跑一遍，而不是逐 token 一遍，且唯一给响应放行的判断，是它的判断——不是起草者的自我评估。被驳回的草稿不会交给起草者重试；被升级的是请求本身，这就是投机的回滚路径。最需要防的失败模式，是把升级信号接反：一个在起草者自我感觉良好时才升级的系统，等于把验证外包给了最有动机跳过验证的一方，于是级联悄悄退化成一个误差未测量的折扣。">The cascade as speculative routing. Every request meets the cheap drafter first; the expensive verifier runs once over each complete draft, and its judgment is the only gate. Rejected drafts are not retried — the request itself is escalated, the rollback path of the speculation. The failure mode: inverting the escalation signal and letting the drafter's self-assessment gate the response.</p>
+</div>
+<p data-en="There is a temptation at this point to call all of this an optimization, and to file it with caching and batching as plumbing that makes the same system faster. That framing misses what actually changes. A harness that speculates is a different shape of system, because the guesser, the verifier, and the state no longer share one timeline. The model's reasoning, the harness's overlapping work, and the world's mutating state run concurrently, which means the harness must now answer a question the serial loop never faced: when the committed decision contradicts the speculative state, whose version of reality wins? CPUs answered with pipeline flushes, databases with abort-and-retry, inference engines with token discards. An agent harness answers with a write boundary and a commit gate — and getting that answer right is not performance work, it is correctness work, the same category as transactional integrity. The loops that treat it that way get to have both: the latency of a guesser and the guarantees of a verifier. The loops that treat speculation as a model trick, bolted on wherever a vendor ships a draft mode, get neither — they inherit the rollback costs without ever building the rollback. Speculation is a harness feature. It was always a harness feature. The model just happens to be the slowest stage in the pipeline, and the slowest stage is always the one the rest of the machine learns to work around." data-zh="写到这里会有一种诱惑，把这一切称为「优化」，和缓存、批处理一起归入让同一个系统跑得更快的管道工程。这个框定漏掉了真正改变的东西。一个会投机的 harness 是另一种形状的系统，因为猜测者、验证者与状态不再共享同一条时间线。模型的推理、harness 的重叠工作、世界本身的 mutating 状态在并发推进，这意味着 harness 必须回答串行循环从未面对过的问题：当最终提交的决定与投机的状态相抵触时，哪一方的现实获胜？CPU 用冲刷流水线作答，数据库用中止重试作答，推理引擎用丢弃 token 作答。智能体 harness 的答案，是一条写边界加一道提交闸——把这个答案答对，不是性能工作，而是正确性工作，与事务完整性同属一类。这样对待循环的，可以两样兼得：猜测者的延迟，验证者的保证。而把投机当模型技巧、在厂商哪里提供了草稿模式就往哪 bolt 的循环，一样也得不到——它们继承了回滚的成本，却从未建造回滚。投机是 harness 的特性。它从来都是 harness 的特性。模型只不过恰好是流水线上最慢的那一级，而最慢的那一级，永远是机器其余部分学会绕开的那一级。">A harness that speculates is a different shape of system: the guesser, the verifier, and the world's state no longer share one timeline. When the committed decision contradicts the speculative state, whose reality wins? CPUs flush, databases abort, inference discards. An agent harness answers with a write boundary and a commit gate — correctness work, not performance work. The loops that treat it that way get both: the latency of a guesser and the guarantees of a verifier. Speculation is a harness feature. It always was.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

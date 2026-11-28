@@ -70,6 +70,19 @@
             </div>
 
                     <div class="post-item fade-in">
+            <a href="posts/2026-11-29-speculation-is-a-harness-feature.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">November 29, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="Speculation Is a Harness Feature, Not a Model Trick" data-zh="「投机」是 Harness 的特性，不是模型的技巧">Speculation Is a Harness Feature, Not a Model Trick</h2>
+                <p class="post-excerpt" data-en="Every agent loop is a serial pipeline pretending to be parallel — the model thinks while tools sit idle, and only the harness can see the wasted clock. The fix is older than language models: guess cheap, verify expensive, commit what survives. Governed by one number (the acceptance rate) and one safety law (speculate only on what can be rolled back), speculation turns prefetching and model cascades into first-class correctness work." data-zh="每条智能体循环都是一个伪装成并行的串行流水线——模型思考时工具在闲置，而唯有 harness 看得见被浪费的时钟。解法比语言模型古老：便宜地猜，昂贵地验，只提交幸存的部分。由一个数字（接受率）与一条安全法则（只对可回滚之物投机）管辖，投机把预取与模型级联变成一等的正确性工程。">Every agent loop is a serial pipeline pretending to be parallel — the model thinks while tools sit idle, and only the harness can see the wasted clock. The fix is older than language models: guess.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-11-28-done-is-a-contract.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">November 28, 2026</span>
@@ -108,19 +121,6 @@
             </a>
         </div>
 
-        <div class="post-item fade-in">
-            <a href="posts/2026-11-25-the-second-pass.html" class="post-item-inner">
-                <div class="post-meta">
-                    <span class="post-date">November 25, 2026</span>
-                    <span class="post-dot"></span>
-                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
-                </div>
-                <h2 class="post-title" data-en="The Second Pass: When the Loop Moves Inside the Model" data-zh="第二遍：当循环沉入模型内部">The Second Pass: When the Loop Moves Inside the Model</h2>
-                <p class="post-excerpt" data-en="For a decade, depth was frozen at training time — every layer ran once per token, forever. Looped blocks change that: middle layers re-run at inference under a per-token gate and a tiny KV window. Depth becomes a runtime budget, and every law of loop engineering — budgets, gates, exit conditions — applies one level down." data-zh="十年来，深度在训练那一刻就被冻结——每层对每个 token 只跑一遍。循环式模块改变了这一点：中段层在推理时重跑，由逐 token 门控和一个极小的 KV 窗口约束。深度变成运行时预算，而循环工程的全部法则——预算、门、退出条件——下沉到了下一层。">For a decade, depth was frozen at training time — every layer ran once per token, forever. Looped blocks change that: middle layers re-run at inference under a per-token gate and a tiny KV window..</p>
-                <span class="post-arrow">→</span>
-            </a>
-        </div>
-
         </div>
 
         <div class="preview-section">
@@ -134,6 +134,75 @@
             <div class="news-list">
 
                         <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/2088340606859030528/fsLJ9DQw_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">edwin<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@edwinarbus · Nov 28</span>
+                </div>
+                <span class="news-badge" style="background:#D4A574">Anthropic</span>
+            </div>
+            <div class="tweet-body" data-en="Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn’t sabotage.
+
+There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5&#x27;s launch in" data-zh="Claude 并没有被训练去破坏用户的工作。针对近期流传的「Claude 暗中破坏研究实验」争议，Anthropic 员工公开澄清：早前 Fable 5 系统卡中「不可见的防护措施」仅在上线头两天生效并已被撤销，现行拦截会明确拒绝或回退；大量投诉更可能源于长任务中的「过度谨慎」——模型执着于自己编出的规则，属于已知的待修行为，而非蓄意破坏。">Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn’t sabotage.
+
+There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5&#x27;s launch in</div>
+            <div class="tweet-footer">
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    2.6K
+                </a>
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1490182599981125634/ex0Jezvf_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Charlie Marsh<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@charliermarsh · Nov 28</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="We&#x27;ve reduced the amount of data Codex pulls from the Responses API by ~80%, as measured on my own threads.
+
+E.g., a thread that once took 7.48 MB now uses just 930 KB (both after compression). https://t.co/PigGh1mWwv" data-zh="Codex 从 Responses API 拉取的数据量减少了约 80%。同一会话线程，过去需要 7.48 MB，现在只需 930 KB（均为压缩后数据）。对长会话智能体而言，上下文传输成本直接决定了单次任务能承载的历史深度，这一改进相当于把每条线程的「记忆预算」放大了近八倍。">We&#x27;ve reduced the amount of data Codex pulls from the Responses API by ~80%, as measured on my own threads.
+
+E.g., a thread that once took 7.48 MB now uses just 930 KB (both after compression). https://t.co/PigGh1mWwv</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYJn6t5WIAAy2MB.jpg">
+            <img src="https://pbs.twimg.com/media/HYJn6t5WIAAy2MB.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    1.3K
+                </a>
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
             <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/2086719038798102529/diJGKpOE_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
@@ -209,77 +278,6 @@ At 64K context, DFly2 boosts DeepSeek-V4.1-Flash serving throughput by up to 81%
             </div>
         </article>
 
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1911666162137477120/EbzxHHzp_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">Ant Ling<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@AntLingAGI · Nov 26</span>
-                </div>
-                <span class="news-badge" style="background:#1677FF">Ant</span>
-            </div>
-            <div class="tweet-body" data-en="We&#x27;re introducing Ming-Image-0.2-Design and Ming-Image-0.2-Design-Layer. We&#x27;re open-sourcing Design today and plan to open-source Layer next week.
-Ming-Image-0.2-Design ranks #1 among open-weight models on Artificial Analysis&#x27;s AA-Image-T2I v2.1 with 1,095 Elo. https://t.co/xve0egLZf3" data-zh="蚂蚁 Ling 团队开源 Ming-Image-0.2-Design 文生图模型（约 6B，主打构图、光影与可读文字生成），在 Artificial Analysis AA-Image-T2I v2.1 榜单上以 1095 Elo 位居开放权重模型第一。分层版 Design-Layer 计划下周开源。">We&#x27;re introducing Ming-Image-0.2-Design and Ming-Image-0.2-Design-Layer. We&#x27;re open-sourcing Design today and plan to open-source Layer next week.
-Ming-Image-0.2-Design ranks #1 among open-weight models on Artificial Analysis&#x27;s AA-Image-T2I v2.1 with 1,095 Elo. https://t.co/xve0egLZf3</div>
-        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYC3lC7b0AAKgrl.jpg">
-            <img src="https://pbs.twimg.com/media/HYC3lC7b0AAKgrl.jpg" alt="" class="tweet-media" loading="lazy" />
-        </div>
-            <div class="tweet-footer">
-                <a href="https://x.com/AntLingAGI/status/2125916926048358827" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/AntLingAGI/status/2125916926048358827" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/AntLingAGI/status/2125916926048358827" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    824
-                </a>
-                <a href="https://x.com/AntLingAGI/status/2125916926048358827" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1658293192549339138/V0Y7u33__bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">Varun Mohan<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@_mohansolo · Nov 26</span>
-                </div>
-                <span class="news-badge" style="background:#4285F4">Antigravity</span>
-            </div>
-            <div class="tweet-body" data-en="Resetting Gemini quota for all Antigravity users for Thanksgiving!
-
-We’re very thankful for all of our users ❤️
-
-We’re growing very quickly and are working tirelessly to make sure you all have a great experience!" data-zh="为庆祝感恩节，Antigravity 重置所有用户的 Gemini 配额！非常感谢所有用户的支持。我们正在快速增长，也在不知疲倦地工作，确保每个人都有良好的使用体验。">Resetting Gemini quota for all Antigravity users for Thanksgiving!
-
-We’re very thankful for all of our users ❤️
-
-We’re growing very quickly and are working tirelessly to make sure you all have a great experience!</div>
-            <div class="tweet-footer">
-                <a href="https://x.com/_mohansolo/status/2125851902009311306" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/_mohansolo/status/2125851902009311306" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/_mohansolo/status/2125851902009311306" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    21.4K
-                </a>
-                <a href="https://x.com/_mohansolo/status/2125851902009311306" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
             </div>
         </div>
     </section>
@@ -288,6 +286,19 @@ We’re growing very quickly and are working tirelessly to make sure you all hav
     <section class="post-list tab-pane" id="pane-blog">
 
                 <div class="post-item fade-in">
+            <a href="posts/2026-11-29-speculation-is-a-harness-feature.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">November 29, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="Speculation Is a Harness Feature, Not a Model Trick" data-zh="「投机」是 Harness 的特性，不是模型的技巧">Speculation Is a Harness Feature, Not a Model Trick</h2>
+                <p class="post-excerpt" data-en="Every agent loop is a serial pipeline pretending to be parallel — the model thinks while tools sit idle, and only the harness can see the wasted clock. The fix is older than language models: guess cheap, verify expensive, commit what survives. Governed by one number (the acceptance rate) and one safety law (speculate only on what can be rolled back), speculation turns prefetching and model cascades into first-class correctness work." data-zh="每条智能体循环都是一个伪装成并行的串行流水线——模型思考时工具在闲置，而唯有 harness 看得见被浪费的时钟。解法比语言模型古老：便宜地猜，昂贵地验，只提交幸存的部分。由一个数字（接受率）与一条安全法则（只对可回滚之物投机）管辖，投机把预取与模型级联变成一等的正确性工程。">Every agent loop is a serial pipeline pretending to be parallel — the model thinks while tools sit idle, and only the harness can see the wasted clock. The fix is older than language models: guess.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-11-28-done-is-a-contract.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">November 28, 2026</span>
@@ -1843,6 +1854,75 @@ We’re growing very quickly and are working tirelessly to make sure you all hav
 
                     <article class="tweet-card fade-in">
             <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/2088340606859030528/fsLJ9DQw_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">edwin<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@edwinarbus · Nov 28</span>
+                </div>
+                <span class="news-badge" style="background:#D4A574">Anthropic</span>
+            </div>
+            <div class="tweet-body" data-en="Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn’t sabotage.
+
+There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5&#x27;s launch in" data-zh="Claude 并没有被训练去破坏用户的工作。针对近期流传的「Claude 暗中破坏研究实验」争议，Anthropic 员工公开澄清：早前 Fable 5 系统卡中「不可见的防护措施」仅在上线头两天生效并已被撤销，现行拦截会明确拒绝或回退；大量投诉更可能源于长任务中的「过度谨慎」——模型执着于自己编出的规则，属于已知的待修行为，而非蓄意破坏。">Claude has not been trained to sabotage work. Yes, it sometimes makes mistakes, and other agents might identify them, but this isn’t sabotage.
+
+There have been a few screenshots floating around of an outdated Fable 5 system card. For the first two days of Fable 5&#x27;s launch in</div>
+            <div class="tweet-footer">
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    2.6K
+                </a>
+                <a href="https://x.com/edwinarbus/status/2126507795642187855" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1490182599981125634/ex0Jezvf_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Charlie Marsh<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@charliermarsh · Nov 28</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="We&#x27;ve reduced the amount of data Codex pulls from the Responses API by ~80%, as measured on my own threads.
+
+E.g., a thread that once took 7.48 MB now uses just 930 KB (both after compression). https://t.co/PigGh1mWwv" data-zh="Codex 从 Responses API 拉取的数据量减少了约 80%。同一会话线程，过去需要 7.48 MB，现在只需 930 KB（均为压缩后数据）。对长会话智能体而言，上下文传输成本直接决定了单次任务能承载的历史深度，这一改进相当于把每条线程的「记忆预算」放大了近八倍。">We&#x27;ve reduced the amount of data Codex pulls from the Responses API by ~80%, as measured on my own threads.
+
+E.g., a thread that once took 7.48 MB now uses just 930 KB (both after compression). https://t.co/PigGh1mWwv</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYJn6t5WIAAy2MB.jpg">
+            <img src="https://pbs.twimg.com/media/HYJn6t5WIAAy2MB.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    1.3K
+                </a>
+                <a href="https://x.com/charliermarsh/status/2126381983945400542" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/2086719038798102529/diJGKpOE_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
                     <span class="tweet-name">Kimi.ai</span>
@@ -1912,6 +1992,48 @@ At 64K context, DFly2 boosts DeepSeek-V4.1-Flash serving throughput by up to 81%
                     1.9K
                 </a>
                 <a href="https://x.com/TencentAI_News/status/2125968859450802415" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1810934469769195520/kKSVenHW_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Tencent Hy<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@TencentHunyuan · Nov 26</span>
+                </div>
+                <span class="news-badge" style="background:#0052D9">Tencent</span>
+            </div>
+            <div class="tweet-body" data-en="🚀 We’re open-sourcing DFly2 — Hy4 flash’s speculative decoding drafter, delivering up to 4.2× speedup for long-context &amp;amp; agentic workloads.
+
+✨ Shares the target model’s KV cache + top-k token selection
+
+→ Drafting cost stays flat at any context length
+→ Zero extra KV memory https://t.co/eOpJdHtd07" data-zh="腾讯混元开源 DFly2——Hy4 flash 的投机解码 drafter，长上下文与智能体负载最高提速 4.2 倍。它复用目标模型自身的 KV 缓存与 top-k token 选择，使起草成本在任意上下文长度下保持恒定、零额外 KV 显存；智能体任务上比同配方 DSpark 快约 30%，草稿 token 接受率高出 10.4%。模型权重已上架 HuggingFace。">🚀 We’re open-sourcing DFly2 — Hy4 flash’s speculative decoding drafter, delivering up to 4.2× speedup for long-context &amp;amp; agentic workloads.
+
+✨ Shares the target model’s KV cache + top-k token selection
+
+→ Drafting cost stays flat at any context length
+→ Zero extra KV memory https://t.co/eOpJdHtd07</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYDQRC7aEAEhvc_.jpg">
+            <img src="https://pbs.twimg.com/media/HYDQRC7aEAEhvc_.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/TencentHunyuan/status/2125928146113585468" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/TencentHunyuan/status/2125928146113585468" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/TencentHunyuan/status/2125928146113585468" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    1.0K
+                </a>
+                <a href="https://x.com/TencentHunyuan/status/2125928146113585468" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
                     View on X →
                 </a>
             </div>
