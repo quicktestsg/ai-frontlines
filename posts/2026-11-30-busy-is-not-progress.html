@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A Busy Agent Is Not a Progressing Agent — AI Frontlines</title>
+<meta content="Agent loops die in three ways: crashes are loud, hangs are obvious, and livelocks are silent — a loop that keeps calling tools, keeps burning tokens, and closes zero milestones forever. Timeouts cannot catch the third failure because timeouts measure silence, not direction. The model has no clock and no progress bar, so liveness is a harness obligation: measure state deltas instead of activity, trip circuit breakers on repeated identical tool calls, and hold external side effects behind a dead-man switch whose lease only renews on provable progress. Busy is a mood. Progress is a diff." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=19" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="November 30, 2026" data-zh="2026年11月30日">November 30, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="A Busy Agent Is Not a Progressing Agent" data-zh="忙碌的智能体，不等于在前进的智能体">A Busy Agent Is Not a Progressing Agent</h1>
+<p class="post-header-deck" data-en="Agent loops die in three ways. A crash is loud: the process exits, the error surfaces, someone gets paged. A hang is quiet but catchable: a tool call never returns, and a timeout eventually fires. The third death is the dangerous one — the livelock, a loop that keeps calling tools, keeps streaming tokens, keeps politely logging its own activity, and closes zero milestones forever. It is invisible to every monitor built on activity, because from the outside it looks exactly like work. The model has no clock and no progress bar; it cannot know it is stuck, because stuck is not a state that exists in token space. That makes liveness a harness obligation: the harness owns the clock, the harness defines what progress means, and the harness must be able to tell the difference between a loop that is alive and a loop that is going somewhere. The instruments are state deltas instead of activity counters, circuit breakers on repeated identical calls, and a dead-man switch that holds every external side effect hostage to continued proof of progress." data-zh="智能体循环有三种死法。崩溃是响的：进程退出，错误浮出水面，有人被 page。挂起是安静的，但逮得住：一次工具调用迟迟不归，超时终会开火。第三种死法才真正危险——活锁：一个循环不停地调用工具，不停地流出 token，不停地礼貌地记录自己的活动，却永远一个里程碑都不关闭。它对所有建立在「活动」之上的监控都隐形，因为从外面看，它和工作一模一样。模型没有时钟，也没有进度条；它无法知道自己卡住了，因为「卡住」在 token 空间里根本不存在。于是活性成了 harness 的义务：harness 拥有时钟，harness 定义什么叫进展，harness 必须分得清「活着的循环」和「在走动的循环」。所需的仪器是：用状态增量取代活动计数器，在重复的同一调用上装断路器，再加一个死人开关——把每一个外部副作用都扣为人质，直到进展的证明源源不断。">Agent loops die in three ways. A crash is loud, a hang is catchable, and the livelock is silent — a loop that keeps calling tools and closes zero milestones forever, invisible to every monitor built on activity. Liveness is a harness obligation.</p>
+</header>
+<article class="post-body">
+<p data-en="Watch a long-horizon agent run for an hour and the failure modes sort themselves into a hierarchy of loudness. Crashes announce themselves: a non-zero exit, a stack trace, an error event in the queue. Hangs are quieter but structurally honest: a tool call that never returns eventually trips a timeout, and the timeout at least proves someone was watching the clock. The third mode announces nothing. The loop is alive — tokens stream, tools execute and return, the log fills with plausible entries — and it is going nowhere. It re-reads the same file to re-derive the same conclusion. It alternates between two plans without committing to either. It fixes a lint error, reintroduces the same error one refactor later, and fixes it again, forever. Every individual step looks defensible; only the trajectory is broken. And because the trajectory is exactly the thing the model cannot see — it has no memory of having done this twice, or no conviction that doing it a third time will differ — the failure is undetectable from inside the loop. It has to be caught from outside, by the one component that owns the clock and owns the state. That component has a name: the harness." data-zh="盯着一个长程智能体跑上一小时，失败模式会按「响度」自行分层。崩溃会自我宣告：非零退出码、一屏堆栈、错误事件进队列。挂起更安静，但结构上诚实：一个迟迟不归的工具调用终会触发超时，而超时至少证明有人在看表。第三种模式什么也不宣告。循环活着——token 在流，工具在执行也在返回，日志里填满了说得通的条目——可它哪儿也没去。它重新读同一个文件，重新推导同一个结论。它在两套方案之间摇摆，哪个也不提交。它修掉一个 lint 错误，一次重构之后又亲手把它引回来，然后再修一次，永远如此。每一步单独看都无懈可击，坏掉的只是轨迹。而轨迹恰恰是模型看不见的东西——它不记得自己已经做过两遍，也不确信第三遍会有什么不同——所以这种失败从循环内部无法察觉。它必须被外部捕获，被那个同时拥有时钟和状态的组件捕获。那个组件有名字：harness。">Watch a long-horizon agent run for an hour and the failure modes sort into a hierarchy of loudness. Crashes announce themselves. Hangs trip timeouts. The third mode announces nothing: the loop is alive, tokens stream, tools return — and it is going nowhere.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrL1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrL2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrL3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THREE WAYS A LOOP DIES — ONLY TWO OF THEM MAKE NOISE" data-zh="循环的三种死法——只有两种会出声" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THREE WAYS A LOOP DIES — ONLY TWO OF THEM MAKE NOISE</text>
+<!-- LANE 1: crash -->
+<text data-en="1 · CRASH — LOUD" data-zh="1 · 崩溃——响亮" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" x="60" y="66">1 · CRASH — LOUD</text>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent-3)" stroke-width="1.5" width="160" x="60" y="74"></rect>
+<text data-en="process exits · error surfaces" data-zh="进程退出 · 错误浮出" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="140" y="89">process exits · error surfaces</text>
+<path d="M228 85 L268 85" fill="none" marker-end="url(#arrL2)" stroke="var(--accent-3)" stroke-width="2"></path>
+<text data-en="✕" data-zh="✕" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="20" font-weight="800" x="276" y="92">✕</text>
+<text data-en="the error is the signal — everyone notices" data-zh="错误本身就是信号——人人都会注意到" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="310" y="90">the error is the signal — everyone notices</text>
+<!-- LANE 2: hang -->
+<text data-en="2 · HANG — CATCHABLE" data-zh="2 · 挂起——逮得住" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" x="60" y="146">2 · HANG — CATCHABLE</text>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="60" y="154"></rect>
+<text data-en="tool call never returns" data-zh="工具调用迟迟不归" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="135" y="169">tool call never returns</text>
+<path d="M218 165 L258 165" fill="none" marker-end="url(#arrL2)" stroke="var(--accent-3)" stroke-width="2" stroke-dasharray="5,4"></path>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,4" width="120" x="262" y="154"></rect>
+<text data-en="timeout fires" data-zh="超时开火" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="322" y="169">timeout fires</text>
+<text data-en="silence is detectable — the clock catches it" data-zh="安静是可检测的——时钟逮得住它" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="410" y="170">silence is detectable — the clock catches it</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="60" x2="560" y1="196" y2="196"></line>
+<!-- LANE 3: livelock -->
+<text data-en="3 · LIVELOCK — SILENT AND BUSY FOREVER" data-zh="3 · 活锁——安静，且永远忙碌" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" x="60" y="226">3 · LIVELOCK — SILENT AND BUSY FOREVER</text>
+<g>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="60" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="94" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="128" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="162" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="196" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="230" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="264" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="298" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="332" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="366" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="400" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="434" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="468" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="502" y="238"></rect>
+<rect fill="var(--accent)" height="8" rx="2" width="26" x="536" y="238"></rect>
+</g>
+<text data-en="tokens stream · tools run and return · log fills with plausible entries" data-zh="token 在流 · 工具在跑也在返回 · 日志填满说得通的条目" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="266">tokens stream · tools run and return · log fills with plausible entries</text>
+<line stroke="var(--accent-3)" stroke-dasharray="4,4" stroke-width="1.5" x1="60" x2="560" y1="286" y2="286"></line>
+<circle cx="90" cy="286" fill="var(--accent-3)" r="4"></circle>
+<text data-en="milestone 1/6" data-zh="里程碑 1/6" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="90" y="305">milestone 1/6</text>
+<circle cx="300" cy="286" fill="var(--accent-3)" r="4"></circle>
+<text data-en="still 1/6" data-zh="还是 1/6" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="300" y="305">still 1/6</text>
+<circle cx="510" cy="286" fill="var(--accent-3)" r="4"></circle>
+<text data-en="still 1/6" data-zh="还是 1/6" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="510" y="305">still 1/6</text>
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="500" x="60" y="310"></rect>
+<text data-en="A timeout measures silence, not direction. Lane 3 never goes silent — so the timeout never fires." data-zh="超时测量的是安静，不是方向。第 3 条泳道从不安静——所以超时永不开火。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="334">A timeout measures silence, not direction. Lane 3 never goes silent — so the timeout never fires.</text>
+</svg>
+<p class="diagram-caption" data-en="The loudness hierarchy of agent failure. A crash exits the process and surfaces an error; a hang stalls on an unreturned tool call until a timeout fires. The livelock does neither: activity never stops, tool calls complete, the log looks healthy — while the milestone line stays flat for the entire run. Every monitor keyed on activity (tokens per minute, tool invocations, log volume) reports a healthy system, because those metrics measure that the loop is alive, not that it is moving. The only instrument that can catch lane 3 is one keyed on state: the set of closed milestones, the shape of the world the agent is supposed to be changing." data-zh="智能体失败的响度层级。崩溃退出进程、浮出错误；挂起停在一次不归的工具调用上，直到超时开火。活锁两样都不做：活动从不停止，工具调用正常完成，日志看起来很健康——而里程碑线在整个运行期间纹丝不动。一切以活动为键的监控（每分钟 token 数、工具调用次数、日志量）都报告系统健康，因为这些指标测量的是循环活着，而不是循环在移动。唯一能逮住第 3 条泳道的仪器，是以状态为键的仪器：已关闭的里程碑集合，以及智能体本应改变的那个世界的形状。">The loudness hierarchy of agent failure. A crash exits; a hang trips a timeout. The livelock does neither — activity never stops while the milestone line stays flat for the entire run. Every activity-keyed monitor reports a healthy system, because those metrics measure that the loop is alive, not that it is moving.</p>
+</div>
+<h3 data-en="The model has no clock and no progress bar" data-zh="模型没有时钟，也没有进度条">The model has no clock and no progress bar</h3>
+<p data-en="There is a tempting story in which the model notices it is stuck — a moment of self-awareness where it says 'wait, I have done this before' and changes course. Sometimes that story is true; models do exhibit recovery behaviors mid-context. But building a system on it is building on the one component with the worst possible vantage point. The model's world is a sequence of tokens, and stuck is not a token. Latency does not exist in token space, repetition is only visible if the context happens to contain the earlier attempt, and the notion of a deadline — of a budget being consumed per minute — is a property of the deployment, not of the weights. A model that has re-read the same file three times does not experience three times; it experiences whatever the context window deigns to show it. This is not a defect to be trained away; it is a structural blind spot, the same one that makes the model unable to see that it is slow. The conclusion is the same one that keeps recurring in harness engineering: whatever property the model cannot perceive, the harness must enforce. Liveness is on that list. The harness is the only party holding a clock, the only party that can diff state between iterations, and the only party positioned to ask the question the model cannot: not 'is the loop running?' but 'is the world different than it was ten minutes ago, in the direction we were promised?'" data-zh="有一个诱人的故事：模型会察觉自己卡住了——某个自我觉察的瞬间，它说出「等等，这个我做过了」，然后改弦更张。有时这个故事是真的；模型确实会在上下文中途表现出纠偏行为。但把系统建在它上面，等于把系统建在视野最差的组件上。模型的世界是一串 token，而「卡住」不是 token。延迟在 token 空间里不存在；重复只有在上下文恰好装得下早先那次尝试时才可见；而预算——每分钟都在消耗的预算——这个概念属于部署层，不属于权重。一个把同一份文件读了三遍的模型，并不体验「三遍」；它体验的是上下文窗口肯给它看的那些东西。这不是一个能被训练掉的缺陷，而是一个结构性盲区，和让模型看不见「自己很慢」的是同一个。结论还是 harness 工程里反复出现的那一条：模型感知不到的属性，必须由 harness 来强制执行。活性就在那张清单上。harness 是唯一拿着时钟的一方，唯一能在迭代之间对状态做 diff 的一方，也是唯一有资格替模型问出那个它问不了的问题的一方：不是「循环还在跑吗」，而是「这个世界和十分钟前相比，有没有朝我们被承诺的方向，变得不一样？」">There is a tempting story in which the model notices it is stuck — 'wait, I have done this before.' Sometimes it is true. But building on it is building on the component with the worst vantage point: the model's world is a sequence of tokens, and stuck is not a token.</p>
+<h3 data-en="Activity is not progress" data-zh="活跃不等于进展">Activity is not progress</h3>
+<p data-en="The first wrong instrument is the activity metric, and it fails in a particularly insidious way: it does not go to zero when the loop stalls — it often goes up. Tokens per minute is a measure of deliberation intensity, and a confused model deliberates more than a decisive one. Tool invocations per minute is a measure of motion, and a livelocked loop is nothing but motion. Log volume measures narrative, and livelocked loops are prolific narrators: each retry comes with a fresh, confident paragraph about why this attempt will be different. The correct instrument is the state delta — the diff between two snapshots of the world the agent was asked to change. Tests passing. Files changed. TODO items closed. Diff hunks applied and surviving the next iteration. These counters can be dishonest too, in narrow ways (an agent can churn edits that cancel out), but they share one property the activity metrics never have: a livelocked loop drives them to zero while looking maximally busy. A dashboard that shows '2,000 tokens/min, 40 tool calls, 0 closed milestones, 0 net file changes' is not reporting a hard-working agent; it is reporting a space heater. The rule of thumb worth stitching into every harness: count what changed, not what ran." data-zh="第一件错误的仪器是活动指标，而它的失效方式格外阴险：循环停滞时它并不归零——它往往上升。每分钟 token 数测量的是斟酌的强度，而困惑的模型比果断的模型斟酌得更凶。每分钟工具调用数测量的是动作，而活锁的循环除了动作什么都不是。日志量测量的是叙事，活锁的循环是多产的叙事者：每一次重试都附带一段崭新而自信的段落，解释这次为什么不同。正确的仪器是状态增量——被要求改变的那个世界在两个快照之间的 diff。测试通过数、文件变更数、关闭的 TODO 项、打上之后在下一轮迭代中还活着的 diff 块。这些计数器当然也能说谎，但只在窄缝里说谎（智能体可以制造互相抵消的编辑），而它们共享一个活动指标永远没有的性质：活锁的循环会把它打到零，同时显得无比忙碌。一块显示「每分钟 2,000 token、40 次工具调用、0 个关闭里程碑、0 净文件变更」的仪表盘，报告的不是勤奋的智能体，而是一台暖气。值得缝进每个 harness 的经验法则：数改变了什么，而不是跑了什么。">The first wrong instrument is the activity metric, and it fails insidiously: it does not go to zero when the loop stalls — it often goes up. Tokens per minute measures deliberation intensity, and a confused model deliberates more than a decisive one.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="TWO DASHBOARDS — ONE LOOP IS WORKING, ONE IS A SPACE HEATER" data-zh="两块仪表盘——一个循环在工作，一个在当暖气" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">TWO DASHBOARDS — ONE LOOP IS WORKING, ONE IS A SPACE HEATER</text>
+<!-- top panel: activity-heavy -->
+<rect fill="var(--bg-surface)" height="110" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="500" x="60" y="44"></rect>
+<text data-en="BUSY FLATLINE" data-zh="忙碌的平台期" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" x="80" y="68">BUSY FLATLINE</text>
+<g>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="200" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="220" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="240" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="260" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="280" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="300" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="320" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="340" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="360" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="380" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="400" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="420" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="440" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="460" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="480" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="500" y="84"></rect>
+<rect fill="var(--accent-3)" height="7" rx="2" width="14" x="520" y="84"></rect>
+</g>
+<text data-en="12,400 tokens · 47 tool calls · each retry narrated confidently" data-zh="12,400 个 token · 47 次工具调用 · 每次重试都带着自信的解说" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" x="80" y="106">12,400 tokens · 47 tool calls · each retry narrated confidently</text>
+<line stroke="var(--accent-3)" stroke-dasharray="4,4" stroke-width="1.5" x1="200" x2="534" y1="128" y2="128"></line>
+<text data-en="milestones closed: 0 (flat for the whole run)" data-zh="关闭的里程碑：0（全程持平）" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" x="80" y="132">milestones closed: 0 (flat for the whole run)</text>
+<!-- bottom panel: progress -->
+<rect fill="var(--accent-dim)" height="110" rx="10" stroke="var(--accent)" stroke-width="2" width="500" x="60" y="170"></rect>
+<text data-en="SPARSE PROGRESS" data-zh="稀疏的进展" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" x="80" y="194">SPARSE PROGRESS</text>
+<g>
+<rect fill="var(--accent)" height="7" rx="2" width="14" x="200" y="206"></rect>
+<rect fill="var(--accent)" height="7" rx="2" width="14" x="250" y="206"></rect>
+<rect fill="var(--accent)" height="7" rx="2" width="14" x="330" y="206"></rect>
+<rect fill="var(--accent)" height="7" rx="2" width="14" x="430" y="206"></rect>
+</g>
+<text data-en="3,100 tokens · 9 tool calls · long quiet stretches of single decisions" data-zh="3,100 个 token · 9 次工具调用 · 决策之间是长长的安静" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="80" y="228">3,100 tokens · 9 tool calls · long quiet stretches of single decisions</text>
+<!-- milestone staircase -->
+<path d="M200 260 L200 246 L280 246 L280 236 L360 236 L360 226 L440 226 L440 216 L520 216" fill="none" marker-end="url(#arrP1)" stroke="var(--accent)" stroke-width="2.5"></path>
+<text data-en="4/6 milestones closed — the staircase is the truth" data-zh="4/6 里程碑已关闭——阶梯才是真相" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" x="80" y="268">4/6 milestones closed — the staircase is the truth</text>
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="500" x="60" y="288"></rect>
+<text data-en="Count what changed, not what ran. Activity reports mood; the state diff reports direction." data-zh="数改变了什么，而不是跑了什么。活动报告的是情绪，状态 diff 报告的才是方向。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="312">Count what changed, not what ran. Activity reports mood; the state diff reports direction.</text>
+</svg>
+<p class="diagram-caption" data-en="The same wall-clock interval, two dashboards. The busy flatline maximizes every activity metric — tokens, tool calls, log lines — while its milestone count never leaves zero; it produces heat, narrative, and nothing else. The sparse-progress run looks almost lazy by comparison: fewer calls, fewer tokens, long quiet stretches between decisions, but the milestone staircase rises monotonically. The design instruction that falls out is concrete: instrument the harness with state-delta counters (milestones closed, tests flipped from red to green, surviving diff hunks) and alert on the combination that reveals a livelock — high activity, zero delta, sustained. A loop can be quiet and healthy; it can be busy and dying. The metrics that distinguish them are never the ones that measure the model; they are the ones that measure the world." data-zh="同样的一段时钟，两块仪表盘。忙碌的平台期把每项活动指标都拉满——token、工具调用、日志行——而里程碑计数从未离开零；它产出热量、叙事，以及别的什么都没有。稀疏进展的运行相比之下简直像偷懒：调用更少、token 更少、决策之间隔着长长的安静，但里程碑的阶梯单调上升。由此掉出来的设计指令很具体：给 harness 装上状态增量计数器（关闭的里程碑、由红转绿的测试、幸存的 diff 块），并对那个暴露活锁的组合报警——高活动、零增量、持续不变。一个循环可以安静而健康，也可以忙碌而垂死。能把它们区分开的指标，从来不是测量模型的那些，而是测量世界的那些。">The same interval, two dashboards. The busy flatline maximizes every activity metric while its milestone count never leaves zero. The sparse-progress run looks almost lazy — fewer calls, long quiet stretches — but the staircase rises monotonically. Alert on the livelock signature: high activity, zero delta, sustained.</p>
+</div>
+<blockquote data-en="Busy is a mood. Progress is a diff. Systems that conflate the two will happily run a livelocked agent for a weekend and call it diligence." data-zh="忙碌是一种情绪，进展是一个 diff。把两者混为一谈的系统，会心满意足地让一个活锁的智能体跑完整个周末，还称之为勤奋。">Busy is a mood. Progress is a diff. Systems that conflate the two will happily run a livelocked agent for a weekend and call it diligence.</blockquote>
+<h3 data-en="Watchdogs that watch the wrong thing" data-zh="看错了对象的看门狗">Watchdogs that watch the wrong thing</h3>
+<p data-en="The standard remedy for stuck loops is the timeout, and the standard escalation of the standard remedy is raising the timeout. Both miss the point in the same direction. A timeout is a bet that silence implies failure, and livelocks are precisely the failure mode that never goes silent. What the harness needs instead is a watchdog keyed to the livelock's actual signature: repetition with invariance. The strongest single signal is a tool call fingerprint — tool name plus normalized arguments — seen N times in a row with no state change in between; a loop that has run the identical query five consecutive times is not exploring, it is oscillating. The second signal is the plan diff: if the agent publishes a milestone list at the start of the run, then the watchdog's job between iterations is one cheap comparison, and any window of K iterations with zero closed and zero edited milestones is an incident. The third is the context-vs-state ratio: a context that grows by thousands of tokens per iteration while the working tree stays byte-identical is a loop writing fiction about work instead of doing it. None of these signals require anything clever from the model; they require only that the harness keeps a hash of what it has seen and the honesty to compare. The response matters as much as detection: trip a circuit breaker on the repeated tool, inject a synthesized observation into the context ('this exact call has failed 5 times; the previous approach did not change the outcome'), force a plan revision, and only then escalate to human review. The wrong response — killing the run — destroys the one thing that still has value in a livelocked session: the accumulated context that explains to whatever retries it why the first path was a cul-de-sac." data-zh="对付卡死循环的标准药方是超时，而标准药方的标准升级是调高超时。两者朝同一个方向错失要点。超时是一场「安静意味着失败」的赌注，而活锁恰恰是那个永不安静的失败模式。harness 真正需要的是一把对准活锁真实指纹的看门狗：带不变性的重复。最强的单一信号是工具调用指纹——工具名加归一化参数——连续出现 N 次而中间没有任何状态变化；一个把一模一样的查询连跑五遍的循环不是在探索，是在振荡。第二个信号是计划 diff：如果智能体在运行开始时公布一份里程碑清单，那么看门狗在迭代之间的工作就只剩一次廉价的比较，任何「K 次迭代内零关闭、零修改」的窗口都是一起事故。第三个是上下文-状态比：一个每轮迭代膨胀数千 token、而工作树字节不动的上下文，是一个正在创作「关于工作的小说」而非做工作的循环。这些信号没有一个需要模型做任何聪明事；它们只需要 harness 为自己见过的东西保留一个哈希，以及比较的诚实。响应与检测同等重要：对重复的工具跳闸断路器，向上下文注入一条合成观察（「这个调用已失败 5 次；之前的做法没有改变结果」），强制修订计划，然后才升级到人工审查。错误的响应——杀掉运行——会毁掉活锁会话里唯一还有价值的东西：那份积累下来的上下文，它能向任何重试者解释，为什么第一条路是条死胡同。">The standard remedy for stuck loops is the timeout, and its escalation is raising the timeout. Both miss the same point: a timeout bets that silence implies failure, and livelocks never go silent. What the harness needs is a watchdog keyed to repetition with invariance.</p>
+<h3 data-en="The dead-man switch" data-zh="死人开关">The dead-man switch</h3>
+<p data-en="Everything above governs the loop's internal economy. The stakes rise at the write boundary, because external side effects — the email sent to a real inbox, the card charged, the pull request merged into someone else's morning — do not merely waste compute when the loop is livelocked; they can be fired by a loop that is livelocked, the way a confused process can still hold a live pointer to a production database. The instrument for this is old, physical, and perfect: the dead-man's switch, the control that stays active only while a human hand keeps proving presence. Translated to agents, every irreversible external action should sit behind a lease rather than a trigger. The agent prepares the action, the harness holds it, and the lease renews only on evidence of progress — a milestone closed, a state delta observed — never on mere elapsed time. If the loop stalls into a livelock, the renewals stop, the TTL counts down, and the action lapses unexecuted. This is the exact inverse of the speculation rule from the other side of the write boundary: there, the harness commits overlapping work only when verification succeeds; here, it holds irreversible work only while progress continues. Both are the same discipline stated twice — nothing crosses the boundary on hope alone. The pattern also composes cleanly with human-in-the-loop review: a lease that is about to lapse is the natural moment to surface the pending action to a person, with the accumulated evidence of why it was prepared and what the loop has (or has not) achieved since. The alternative — fire-and-hope, with a rollback path that exists only in documentation — is how a busy, confused, technically-alive agent sends four hundred emails at 3 a.m., each one individually defensible, the aggregate an incident." data-zh="以上的一切管辖的是循环的内部经济。到了写边界，赌注才真正升高，因为外部副作用——发进真实收件箱的邮件、刷掉的卡、合并进别人清晨的 pull request——在循环活锁时不只是浪费算力；一个活锁的循环照样可能扣动它们，就像一个糊涂的进程照样握着指向生产数据库的活指针。对付它的仪器古老、物理、而且完美：死人开关——只有当人的手持续证明在场时才保持激活的那类控制。翻译到智能体：每一个不可逆的外部动作，都应该坐在一份租约后面，而不是一个扳机后面。智能体准备好动作，harness 扣住它，而租约只在进展的证据上续期——关闭了一个里程碑、观察到一个状态增量——绝不在单纯流逝的时间上续期。一旦循环停滞成活锁，续期停止，TTL 倒数，动作过期未执行。这正是写边界另一侧投机规则的镜像：那里，harness 只在验证成功时提交重叠的工作；这里，它只在进展持续时扣住不可逆的工作。两者是同一条纪律说出的两遍——任何东西都不能仅凭希望越界。这个模式与人审也天然契合：一份即将过期的租约，正是把待执行动作连同证据摆到人面前的最佳时机——为什么准备了它，以及此后循环做到了（或没做到）什么。另一条路——先开火再祈祷，回滚路径只存在于文档里——就是一个忙碌、糊涂、技术上活着的智能体在凌晨三点发出四百封邮件的方式：每一封单独看都无懈可击，合起来是一起事故。">Everything above governs the loop's internal economy. The stakes rise at the write boundary: external side effects can be fired by a loop that is livelocked, the way a confused process can still hold a live pointer to a production database. The instrument for this is old, physical, and perfect: the dead-man's switch.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrD2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE DEAD-MAN SWITCH — EXTERNAL EFFECTS GET A LEASE, NOT A TRIGGER" data-zh="死人开关——外部副作用拿到的是租约，不是扳机" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE DEAD-MAN SWITCH — EXTERNAL EFFECTS GET A LEASE, NOT A TRIGGER</text>
+<!-- agent loop -->
+<rect fill="var(--accent-dim)" height="46" rx="8" stroke="var(--accent)" stroke-width="2" width="160" x="60" y="52"></rect>
+<text data-en="agent loop" data-zh="智能体循环" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="140" y="72">agent loop</text>
+<text data-en="prepares the action" data-zh="准备好动作" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="140" y="88">prepares the action</text>
+<!-- lease box -->
+<rect fill="var(--bg-surface)" height="60" rx="8" stroke="var(--accent)" stroke-width="2" width="190" x="290" y="45"></rect>
+<text data-en="LEASE — held by harness" data-zh="租约——由 harness 持有" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="385" y="68">LEASE — held by harness</text>
+<text data-en="send email · charge card · merge PR" data-zh="发邮件 · 刷卡 · 合并 PR" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="385" y="84">send email · charge card · merge PR</text>
+<text data-en="renews ONLY on state delta" data-zh="只在状态增量上续期" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="385" y="97">renews ONLY on state delta</text>
+<path d="M228 70 L286 70" fill="none" marker-end="url(#arrD1)" stroke="var(--accent)" stroke-width="2"></path>
+<!-- renewals timeline -->
+<text data-en="renewals while progressing:" data-zh="有进展时的续期：" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="700" x="60" y="140">renewals while progressing:</text>
+<g>
+<circle cx="160" cy="136" fill="var(--accent)" r="5"></circle>
+<circle cx="200" cy="136" fill="var(--accent)" r="5"></circle>
+<circle cx="240" cy="136" fill="var(--accent)" r="5"></circle>
+</g>
+<text data-en="✓ milestone" data-zh="✓ 里程碑" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" x="166" y="152">✓ milestone</text>
+<text data-en="✓ milestone" data-zh="✓ 里程碑" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" x="206" y="152">✓ milestone</text>
+<text data-en="✓ milestone" data-zh="✓ 里程碑" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" x="246" y="152">✓ milestone</text>
+<!-- stall -->
+<text data-en="loop stalls into livelock:" data-zh="循环停滞成活锁：" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" x="330" y="140">loop stalls into livelock:</text>
+<g>
+<circle cx="480" cy="136" fill="none" r="5" stroke="var(--accent-3)" stroke-width="1.5"></circle>
+<circle cx="516" cy="136" fill="none" r="5" stroke="var(--accent-3)" stroke-width="1.5"></circle>
+<circle cx="552" cy="136" fill="none" r="5" stroke="var(--accent-3)" stroke-width="1.5"></circle>
+</g>
+<text data-en="renewals stop · TTL counts down" data-zh="续期停止 · TTL 倒数" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" x="470" y="152">renewals stop · TTL counts down</text>
+<!-- outcomes -->
+<path d="M385 108 C385 190 250 190 250 210" fill="none" marker-end="url(#arrD1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--accent-dim)" height="40" rx="8" stroke="var(--accent)" stroke-width="1.5" width="200" x="130" y="214"></rect>
+<text data-en="progress continues →" data-zh="进展持续 →" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="230" y="231">progress continues →</text>
+<text data-en="action released and executed" data-zh="动作放行并执行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="230" y="246">action released and executed</text>
+<path d="M385 108 C385 190 480 190 480 210" fill="none" marker-end="url(#arrD2)" stroke="var(--accent-3)" stroke-width="2" stroke-dasharray="5,4"></path>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,4" width="200" x="360" y="214"></rect>
+<text data-en="lease lapses →" data-zh="租约过期 →" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="460" y="231">lease lapses →</text>
+<text data-en="action cancelled · nothing left the system" data-zh="动作取消 · 没有任何东西离开系统" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="246">action cancelled · nothing left the system</text>
+<!-- naive comparison -->
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--border)" stroke-width="1" width="500" x="60" y="272"></rect>
+<text data-en="naive design: fire the action immediately, keep a rollback path in the documentation" data-zh="天真设计：立即开火，回滚路径写在文档里" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="293">naive design: fire the action immediately, keep a rollback path in the documentation</text>
+<rect fill="var(--accent-dim)" height="30" opacity="0.5" rx="8" width="500" x="60" y="310"></rect>
+<text data-en="Nothing crosses the write boundary on hope alone — not speculation, not side effects." data-zh="任何东西都不能仅凭希望越界——投机不行，副作用也不行。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="330">Nothing crosses the write boundary on hope alone — not speculation, not side effects.</text>
+</svg>
+<p class="diagram-caption" data-en="The lease pattern for irreversible work. The agent prepares an external action, but the harness holds it; the lease renews only when a state delta proves the loop is still moving toward the conditions that justified the action. A healthy loop keeps renewing and the action eventually executes under exactly the assumptions that motivated it. A livelocked loop stops producing deltas, the renewals stop, the TTL expires, and the action is cancelled without ever touching the outside world. The naive alternative — execute immediately, document a rollback — fails precisely when it matters: a livelocked or confused loop fires the action with full confidence, and no amount of documentation recalls an email. The lapsed lease is also the natural handoff point for human review, surfacing the pending action together with the evidence of what the loop has and has not achieved since preparing it." data-zh="针对不可逆工作的租约模式。智能体准备好一个外部动作，但 harness 把它扣住；租约只在状态增量证明循环仍在朝当初论证该动作的条件前进时才续期。健康的循环不断续期，动作最终恰好在其动机假设仍然成立的时刻被执行。活锁的循环不再产出增量，续期停止，TTL 到期，动作被取消，从未触碰外部世界。天真的替代方案——立即执行、文档里写一条回滚——恰恰在最要命的时刻失效：活锁或糊涂的循环会满怀信心地扣动扳机，而再厚的文档也召回不了一封邮件。过期的租约同时也是人审的天然交接点：把待执行的动作连同证据一起摆到人面前——自准备以来，这个循环做到了什么，又没做到什么。">The lease pattern for irreversible work. The agent prepares, the harness holds, and the lease renews only on state deltas. A healthy loop keeps renewing and the action executes under the assumptions that justified it. A livelocked loop stops producing deltas, the TTL expires, and the action is cancelled without ever touching the outside world.</p>
+</div>
+<p data-en="The unifying move is to make the plan itself the liveness contract. Before the run begins, the harness extracts a milestone list — from the task specification, from the agent's own proposed plan, from whatever decomposition the work naturally admits — and publishes it where both the watchdog and the human can read it. From then on, every iteration ends with one comparison: which milestones closed, which were revised, which were added. That diff is the single honest progress signal in the system, and everything else in the liveness stack hangs off it: the watchdog's stall window is a count of iterations with an empty diff, the circuit breaker's severity scales with repetition against an empty diff, the dead-man switch renews on a non-empty diff. None of this makes the agent smarter, and none of it prevents the model from wandering — wandering is what models do, and a good harness lets it happen inside a corridor. What it changes is the failure story. A loop without liveness engineering fails like the third lane of the diagram: busy, quiet, and discovered on Monday morning, with a log full of confident narration and a milestone line that never moved. A loop with it fails like the second lane: a watchdog fires, a lease lapses, the diff goes stale, and the failure arrives with evidence attached — what was attempted, what was repeated, what the world looked like at every step. The first loop dies of a disease nobody diagnosed. The second hands over the diagnosis with the corpse. For systems that are supposed to run unattended for hours and act on the real world at the end, that difference — silent exit versus instrumented surrender — is the whole engineering discipline of liveness, and it lives, like every property the model cannot perceive, in exactly one place: the harness." data-zh="统摄全局的一步，是把计划本身变成活性契约。运行开始之前，harness 抽取一份里程碑清单——从任务规格里，从智能体自己提出的方案里，从这项工作天然允许的任何分解里——并把它发布到看门狗和人类都读得到的地方。此后每轮迭代都以一次比较收尾：哪些里程碑关闭了，哪些被修订，哪些被新增。这个 diff 是整个系统中唯一诚实的进展信号，活性栈里其余的一切都挂在它上面：看门狗的停滞窗口是「diff 为空的迭代次数」，断路器的严重度随「对着空 diff 的重复」而升级，死人开关在非空 diff 上续期。这一切都不会让智能体更聪明，也都不阻止模型游荡——游荡是模型的本性，好的 harness 允许它发生在走廊之内。它改变的是失败的故事。没有活性工程的循环，像图中第三条泳道那样死去：忙碌、安静、直到周一早上才被发现，日志里满是自信的解说，里程碑线一动未动。有活性工程的循环像第二条泳道那样死去：看门狗开火，租约过期，diff 变陈，失败自带证据到场——尝试过什么、重复了什么、世界的每一步长什么样。前者死于一种无人诊断的疾病，后者把诊断书连同尸体一并奉上。对于那些要无人值守跑上数小时、最后还要对真实世界动手的系统来说，这一差别——无声退场与缴械自证——就是活性这门工程学科的全部，而它和模型感知不到的每一条属性一样，恰好只住在一个地方：harness。">The unifying move is to make the plan itself the liveness contract: publish the milestone list before the run begins, and let every iteration end with one comparison — which milestones closed, revised, or were added. That diff is the single honest progress signal, and everything in the liveness stack hangs off it.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

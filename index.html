@@ -70,6 +70,19 @@
             </div>
 
                     <div class="post-item fade-in">
+            <a href="posts/2026-11-30-busy-is-not-progress.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">November 30, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="A Busy Agent Is Not a Progressing Agent" data-zh="忙碌的智能体，不等于在前进的智能体">A Busy Agent Is Not a Progressing Agent</h2>
+                <p class="post-excerpt" data-en="Agent loops die three ways: crashes are loud, hangs trip timeouts, and livelocks stay busy forever — tokens streaming, tools returning, zero milestones closed. Timeouts can't catch the third failure because they measure silence, not direction. Liveness is a harness obligation: measure state deltas instead of activity, trip circuit breakers on repeated identical calls, and hold irreversible side effects behind a dead-man switch whose lease renews only on proof of progress." data-zh="智能体循环有三种死法：崩溃是响的，挂起会被超时逮住，而活锁永远忙碌——token 在流、工具在返回、里程碑却一个不关。超时逮不住第三种，因为它测量的是安静而不是方向。活性是 harness 的义务：用状态增量取代活动计数，在重复的同一调用上跳闸断路器，再把不可逆的副作用扣在死人开关的租约后面，只有进展的证明才能让它续期。">Agent loops die three ways: crashes are loud, hangs trip timeouts, and livelocks stay busy forever — tokens streaming, tools returning, zero milestones closed. Timeouts can't catch the third.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-11-29-speculation-is-a-harness-feature.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">November 29, 2026</span>
@@ -104,19 +117,6 @@
                 </div>
                 <h2 class="post-title" data-en="Agents Need Save Files" data-zh="智能体需要存档文件">Agents Need Save Files</h2>
                 <p class="post-excerpt" data-en="A forty-step agent run is a long, expensive, failure-prone batch job — and when it dies at step 27, the default retry policy is to re-pay everything from step zero. The mainframe answer ports cleanly: journal the transcript, ledger every tool call with an idempotency key, version the save format, and make resume a first-class code path." data-zh="一次四十步的智能体运行是一个漫长、昂贵、易失败的批处理作业——而当它死在第 27 步时，默认的重试策略是从第零步重新付费。大型主机的老答案可以干净移植：为转录记日志、给每次工具调用配上幂等键、给存档格式做版本，并把恢复做成一等公民的代码路径。">A forty-step agent run is a long, expensive, failure-prone batch job — and when it dies at step 27, the default retry policy is to re-pay everything from step zero. The mainframe answer ports.</p>
-                <span class="post-arrow">→</span>
-            </a>
-        </div>
-
-        <div class="post-item fade-in">
-            <a href="posts/2026-11-26-the-first-thousand-tokens-are-rent.html" class="post-item-inner">
-                <div class="post-meta">
-                    <span class="post-date">November 26, 2026</span>
-                    <span class="post-dot"></span>
-                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
-                </div>
-                <h2 class="post-title" data-en="The First Thousand Tokens Are Rent" data-zh="头一千个 token 是租金">The First Thousand Tokens Are Rent</h2>
-                <p class="post-excerpt" data-en="Every agent step re-pays the same fixed preamble — system prompt, tool schemas, rules — billed in full at every iteration of the loop. Prefix caching turns that rent into a one-time payment, but only if the prompt is ordered like a ledger: stable bytes first, volatile bytes last. Token order is an infrastructure decision now." data-zh="智能体的每一步都在重新支付同一笔固定前导——系统 prompt、工具 schema、规则——在循环的每一轮按全价计费。前缀缓存能把这笔租金变成一次性付款，但前提是把 prompt 排成账本：稳定的字节在前，易变的字节在后。Token 的顺序，如今是一个基础设施决策。">Every agent step re-pays the same fixed preamble — system prompt, tool schemas, rules — billed in full at every iteration of the loop. Prefix caching turns that rent into a one-time payment, but.</p>
                 <span class="post-arrow">→</span>
             </a>
         </div>
@@ -286,6 +286,19 @@ At 64K context, DFly2 boosts DeepSeek-V4.1-Flash serving throughput by up to 81%
     <section class="post-list tab-pane" id="pane-blog">
 
                 <div class="post-item fade-in">
+            <a href="posts/2026-11-30-busy-is-not-progress.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">November 30, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="A Busy Agent Is Not a Progressing Agent" data-zh="忙碌的智能体，不等于在前进的智能体">A Busy Agent Is Not a Progressing Agent</h2>
+                <p class="post-excerpt" data-en="Agent loops die three ways: crashes are loud, hangs trip timeouts, and livelocks stay busy forever — tokens streaming, tools returning, zero milestones closed. Timeouts can't catch the third failure because they measure silence, not direction. Liveness is a harness obligation: measure state deltas instead of activity, trip circuit breakers on repeated identical calls, and hold irreversible side effects behind a dead-man switch whose lease renews only on proof of progress." data-zh="智能体循环有三种死法：崩溃是响的，挂起会被超时逮住，而活锁永远忙碌——token 在流、工具在返回、里程碑却一个不关。超时逮不住第三种，因为它测量的是安静而不是方向。活性是 harness 的义务：用状态增量取代活动计数，在重复的同一调用上跳闸断路器，再把不可逆的副作用扣在死人开关的租约后面，只有进展的证明才能让它续期。">Agent loops die three ways: crashes are loud, hangs trip timeouts, and livelocks stay busy forever — tokens streaming, tools returning, zero milestones closed. Timeouts can't catch the third.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-11-29-speculation-is-a-harness-feature.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">November 29, 2026</span>
