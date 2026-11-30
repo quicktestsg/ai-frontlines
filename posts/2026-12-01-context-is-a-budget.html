@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Context Window Is a Budget, Not a Memory — AI Frontlines</title>
+<meta content="Agent quality does not decay because models forget — it decays because context fills with receipts. Every tool output is a purchase that is re-paid, in attention, on every single iteration, and unbounded tool dumps eventually crowd out the reasoning they were supposed to feed. The fix is accounting, not nostalgia: treat the context window as a budget line, make tools return summaries plus handles instead of raw payloads, re-state working state instead of trusting recency, and move the ledger to disk where storage is actually free. Compaction is not a workaround — it is amortization: pay a summarize step once so that only balances, not transaction history, ride forward." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=19" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 1, 2026" data-zh="2026年12月1日">December 1, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Context Window Is a Budget, Not a Memory" data-zh="上下文窗口是预算，不是记忆">The Context Window Is a Budget, Not a Memory</h1>
+<p class="post-header-deck" data-en="Agent quality does not decay because models forget. It decays because context fills with receipts. Every tool output appended to the window is a purchase that gets re-paid — in attention, latency, and money — on every subsequent iteration, and nothing in the loop does the accounting. A long-horizon agent that naively appends its history is a household that keeps every receipt on the kitchen table and wonders why there is no room to cook. The mental model that fixes this is blunt: the context window is a budget line, not a memory. Storage is free on disk and ruinous in attention. Tools should return summaries plus handles, not raw payloads. Working state should be re-stated each iteration instead of trusted to recency. And compaction is not a lossy workaround — it is amortization: pay one summarize step so that only balances, not transaction history, ride forward. Agents get dumber as they run longer precisely because their builders treat the most expensive resource in the system as if it were the cheapest one." data-zh="智能体的质量衰减，不是因为模型忘了，而是因为上下文被收据塞满了。每一段被追加进窗口的工具输出，都是一笔要在后续每一轮迭代里重新支付的开销——用注意力、延迟和真金白银支付——而循环里没有任何角色在做这本账。一个天真地追加自己全部历史的智能体，就像一户把所有收据都摊在餐桌上的人家，然后纳闷为什么没地方做饭了。能修复这一切的心智模型很直白：上下文窗口是一条预算线，不是一块记忆。存储在磁盘上免费，在注意力里却是天价。工具该返回摘要加句柄，而不是原始载荷。工作状态该每轮重述，而不是指望「就在最近所以记得」。压缩也不是有损的权宜之计——它是摊销：付一次摘要的成本，让结余而非流水跟着往前走。智能体跑得越久越笨，恰恰因为建造者把系统里最贵的资源当成了最便宜的来用。">Agent quality does not decay because models forget — it decays because context fills with receipts. Every tool output is a purchase re-paid in attention on every iteration, and nothing in the loop does the accounting. Treat the context window as a budget line: summaries plus handles, re-stated working state, compaction as amortization.</p>
+</header>
+<article class="post-body">
+<p data-en="There is a moment familiar to anyone who has run a long-horizon agent: hour one is brilliant, hour three is mediocre, hour six produces work that would embarrass the same model on a cold start. The intuitive explanation — the model is degrading, the provider is throttling, something upstream is broken — is almost always wrong. The model is identical. What changed is the invoice. Each iteration, the entire context window is re-processed: the system prompt, the task, every previous turn, every tool result ever returned, every intermediate thought the harness chose to keep. Attention over that window is the actual compute being purchased, and it is quadratic in the worst case, linear in the best, and never free. An agent that appends its history is not accumulating memory; it is accumulating a bill that grows monotonically while the budget — the room left for the model to actually think — shrinks toward zero. The failure is silent in the way that matters: latency creeps up, cost per iteration climbs, and answer quality sags not because the model got worse but because the fraction of the window devoted to reasoning got smaller. This is an accounting problem wearing a performance problem's clothes, and it has an accounting solution." data-zh="任何跑过长程智能体的人都熟悉这样一个时刻：第一小时才华横溢，第三小时平庸，第六小时产出的东西会让同一个模型在冷启动时都感到羞愧。直觉的解释——模型在退化、服务商在限流、上游哪里坏了——几乎总是错的。模型没有变。变的是账单。每一轮迭代，整个上下文窗口都会被重新处理一遍：系统提示、任务、此前的每一个回合、每一次返回过的工具结果、harness 决定保留的每一段中间思考。对窗口的注意力才是真正被购买的算力，最坏情况下是平方级，最好情况下是线性，从来都不免费。一个不断追加历史的智能体，积累的不是记忆，而是一张单调增长的账单——与此同时，预算，也就是留给模型真正去思考的空间——一路缩向零。这种失败在最要命的意义上是安静的：延迟悄悄爬升，每轮成本上扬，答案质量下滑——不是因为模型变差，而是因为窗口中用于推理的份额变小了。这是一个穿着性能问题外衣的记账问题，而它有一个记账解法。">There is a moment familiar to anyone who has run a long-horizon agent: hour one is brilliant, hour three is mediocre, hour six embarrasses the same model on a cold start. The model is identical. What changed is the invoice.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrB1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrB2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE BILL EVERY ITERATION PAYS — SAME BUDGET, GROWING RECEIPTS" data-zh="每轮迭代都要支付的账单——预算不变，收据渐长" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE BILL EVERY ITERATION PAYS — SAME BUDGET, GROWING RECEIPTS</text>
+<!-- iteration 1 -->
+<text data-en="iteration 1" data-zh="第 1 轮" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" x="60" y="60">iteration 1</text>
+<rect fill="var(--accent-3)" height="30" rx="4" width="90" x="60" y="66"></rect>
+<text data-en="system + task" data-zh="系统提示+任务" fill="var(--bg-surface)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="105" y="85">system + task</text>
+<rect fill="var(--accent)" height="30" rx="4" width="60" x="154" y="66"></rect>
+<text data-en="tool" data-zh="工具" fill="var(--bg-surface)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="184" y="85">tool</text>
+<rect fill="var(--accent-dim)" height="30" rx="4" stroke="var(--accent)" stroke-dasharray="4,3" stroke-width="1.5" width="346" x="218" y="66"></rect>
+<text data-en="room to think — 87%" data-zh="思考空间——87%" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="391" y="85">room to think — 87%</text>
+<!-- iteration 5 -->
+<text data-en="iteration 5" data-zh="第 5 轮" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" x="60" y="128">iteration 5</text>
+<rect fill="var(--accent-3)" height="30" rx="4" width="90" x="60" y="134"></rect>
+<rect fill="var(--text-tertiary)" height="30" opacity="0.6" rx="4" width="140" x="154" y="134"></rect>
+<text data-en="history + old tool outputs" data-zh="历史+旧工具输出" fill="var(--bg-surface)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="224" y="153">history + old tool outputs</text>
+<rect fill="var(--accent)" height="30" rx="4" width="70" x="298" y="134"></rect>
+<text data-en="new tool" data-zh="新工具" fill="var(--bg-surface)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="333" y="153">new tool</text>
+<rect fill="var(--accent-dim)" height="30" rx="4" stroke="var(--accent)" stroke-dasharray="4,3" stroke-width="1.5" width="196" x="372" y="134"></rect>
+<text data-en="room to think — 42%" data-zh="思考空间——42%" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="470" y="153">room to think — 42%</text>
+<!-- iteration 12 -->
+<text data-en="iteration 12" data-zh="第 12 轮" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" x="60" y="196">iteration 12</text>
+<rect fill="var(--accent-3)" height="30" rx="4" width="90" x="60" y="202"></rect>
+<rect fill="var(--text-tertiary)" height="30" opacity="0.6" rx="4" width="330" x="154" y="202"></rect>
+<text data-en="every receipt ever kept" data-zh="留下的每一张收据" fill="var(--bg-surface)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="319" y="221">every receipt ever kept</text>
+<rect fill="var(--accent)" height="30" rx="4" width="70" x="488" y="202"></rect>
+<text data-en="tool" data-zh="工具" fill="var(--bg-surface)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="523" y="221">tool</text>
+<rect fill="var(--accent-dim)" height="30" rx="4" stroke="var(--accent-3)" stroke-dasharray="4,3" stroke-width="1.5" width="26" x="562" y="202"></rect>
+<text data-en="6%" data-zh="6%" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" x="575" y="221">6%</text>
+<!-- annotations -->
+<path d="M330 236 C330 262 250 262 250 276" fill="none" marker-end="url(#arrB1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<text data-en="the model pays attention to all of it, every round — the same work is purchased again and again" data-zh="模型每一轮都要对全部内容付出注意力——同样的账单被一遍遍重复购买" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="296">the model pays attention to all of it, every round — the same work is purchased again and again</text>
+<rect fill="var(--accent-dim)" height="44" opacity="0.5" rx="8" width="500" x="60" y="306"></rect>
+<text data-en="The window is a fixed budget. Receipts grow. Reasoning is what gets squeezed — it is the only slice that shrinks." data-zh="窗口是固定的预算，收据在长。被挤掉的恰恰是推理——它是唯一不断缩小的那一块。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="324">The window is a fixed budget. Receipts grow. Reasoning is what gets squeezed — it is the only slice that shrinks.</text>
+<text data-en="same model · same weights · shrinking share for thought" data-zh="同一个模型 · 同样的权重 · 思考的份额在缩小" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="341">same model · same weights · shrinking share for thought</text>
+</svg>
+<p class="diagram-caption" data-en="The context bill across the life of one run. Each bar is one iteration's window, and each is a fixed width — the budget never grows. The system prompt and task are constant; what grows is the accumulated history of tool outputs kept verbatim. The dashed slice — the room the model has to actually reason about the problem — is the residual, and it is the only slice that shrinks. By iteration twelve, the agent is paying full attention price for eleven rounds of stale receipts and thinking with the six percent left over. Nothing failed; the accounting simply consumed the budget. Note the cruel asymmetry: the receipts are dead weight from the model's perspective (it already used them), while the reasoning space is live capacity. The window spends its budget on exactly the wrong ledger." data-zh="一次运行全程的上下文账单。每根条代表一轮的窗口，宽度固定——预算从不增长。系统提示和任务恒定不变；增长的是逐字保留的工具输出累积史。虚线部分——模型真正用来思考问题的空间——是残差，而且是唯一在缩小的部分。到第十二轮，智能体在为十一轮陈旧收据支付全额注意力，用剩下的百分之六思考。什么都没有坏掉；是记账本身吃光了预算。注意这层残忍的不对称：在模型看来，收据是死重（它早用过了），而推理空间是活容量。窗口把预算恰好花在了错误的那本账上。">The context bill across one run. Each bar is one iteration's window at fixed width — the budget never grows. The accumulated receipts grow, and the dashed slice — the room to actually think — is the residual. By iteration twelve the agent pays full attention price for stale receipts and thinks with six percent left over.</p>
+</div>
+<h3 data-en="Every iteration pays the whole bill again" data-zh="每一轮都把整张账单重付一遍">Every iteration pays the whole bill again</h3>
+<p data-en="The first discipline is to internalize what a token in the window actually costs. It is not a storage cost — storage is a solved problem, and disk is effectively free. It is a processing cost: every token rides through every forward pass of every subsequent turn, competing for attention against every other token. A tool result appended verbatim at iteration three is still being paid for at iteration thirty. Compare that with a normal program, where reading a file costs something once and the result sits in RAM at zero marginal cost until evicted. The context window is the only memory in the system where the marginal cost of keeping data is proportional to how long you keep it and how much you do afterward. This inverts the usual engineering instinct — in a normal program you keep things because it might be useful later; in an agent loop you keep things only when the evidence says they will be referenced again soon, and you evict on exactly the same schedule a cache would. An append-only history is a cache with no eviction policy, which is the technical definition of a leak." data-zh="第一项纪律，是想清楚窗口里的一个 token 到底值多少钱。它不是存储成本——存储是早已解决的问题，磁盘约等于免费。它是处理成本：每个 token 都要搭上后续每个回合的每一次前向传播，与所有其他 token 争夺注意力。第三轮被逐字追加的一条工具结果，到第三十轮仍在为它付费。对比一下普通程序：读文件只付出一次成本，结果躺在 RAM 里，被逐出之前边际成本为零。上下文窗口是整个系统里唯一一块这样的内存：保留数据的边际成本，与保留时长和你之后要做的事成正比。这颠覆了通常的工程直觉——普通程序里，你会因为「以后可能有用」而保留；智能体循环里，只有在证据表明很快会被再次引用时才保留，并按缓存逐出的同款时间表逐出。只增不减的历史，就是一个没有逐出策略的缓存，而这就是内存泄漏的技术定义。">The first discipline is internalizing what a token in the window costs: not storage (disk is free) but processing — every token rides through every forward pass of every subsequent turn. A tool result appended at iteration three is still being paid for at iteration thirty.</p>
+<h3 data-en="Tool output is the biggest spender" data-zh="工具输出是最大的开销项">Tool output is the biggest spender</h3>
+<p data-en="Audit a degrading agent's window and the receipts have a clear author: tool outputs, usually dumped raw. A directory listing returns two hundred entries when the task needs three. A log tail returns ten thousand lines when the question is one error. A web fetch returns the entire page when the answer is a table in the middle. The model, to its credit, usually asked for exactly what it needed — the tool was simply built to return what it had. The fix is to design tools the way a good API designs responses: a summary at the top, structured fields for what the loop actually consumes, and a handle for the rest. 'Forty-two files match, here are the five most recently modified, reference the rest by pattern.' The handle matters as much as the summary, because it converts context from storage into indexing: the bulk lives on disk where it is free, and the window holds only the pointer plus enough metadata to decide whether to dereference it. Tools that paginate, filter, and summarize at the boundary are not less powerful — they are the difference between an agent whose thousandth tool call has the same room to think as its first, and one that has been slowly burying its own reasoning capability under a landfill of JSON." data-zh="审计一个正在退化的智能体的窗口，收据的作者清清楚楚：工具输出，而且通常是原样倾倒。任务只需要三个文件，目录列表返回两百条。问题只是一个报错，日志尾部甩出一万行。答案是页面中间的一张表，网页抓取把整页都端上来。公平地说，模型通常要的正是它需要的——工具只是被造成了「有什么给什么」。修复的方式，是像优秀的 API 设计响应那样设计工具：顶部一段摘要，结构化字段装循环真正消费的内容，其余的给一个句柄。「共四十二个文件匹配，这是最近修改的五个，其余可用模式引用。」句柄与摘要同样重要，因为它把上下文从存储变成了索引：大宗数据住在免费的磁盘上，窗口里只留指针，外加足以判断要不要解引用的一点元数据。在边界上做分页、过滤、摘要的工具，并没有变弱——它们是「第一千次工具调用与第一次同样有思考空间」和「慢慢把自己的推理能力埋进 JSON 垃圾填埋场」这两种智能体的分界线。">Audit a degrading agent's window and the receipts have one author: tool outputs dumped raw. The fix is designing tools like good APIs — a summary, structured fields, and a handle for the bulk. The handle converts context from storage into indexing: the payload lives on disk where it is free.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="RECALL DECAYS WITH DISTANCE — UNLESS THE FACT IS RE-STATED" data-zh="回忆随距离衰减——除非事实被重新写入" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">RECALL DECAYS WITH DISTANCE — UNLESS THE FACT IS RE-STATED</text>
+<!-- axes -->
+<line stroke="var(--border)" stroke-width="1.5" x1="80" x2="80" y1="50" y2="270"></line>
+<line stroke="var(--border)" stroke-width="1.5" x1="80" x2="560" y1="270" y2="270"></line>
+<text data-en="usable recall →" data-zh="可用回忆 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-weight="700" transform="rotate(-90 60 160)" text-anchor="middle" x="60" y="160">usable recall →</text>
+<text data-en="iterations since the fact entered the window →" data-zh="事实进入窗口后的迭代轮数 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="320" y="290">iterations since the fact entered the window →</text>
+<!-- decaying curve: stated once -->
+<path d="M90 60 C160 62 220 120 280 170 C340 220 420 258 550 262" fill="none" stroke="var(--accent-3)" stroke-width="2.5" stroke-dasharray="7,5"></path>
+<text data-en="stated once, never repeated" data-zh="只说过一次，从未重复" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" x="300" y="120">stated once, never repeated</text>
+<!-- flat high line: re-stated in working state -->
+<path d="M90 78 L550 78" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>
+<text data-en="re-stated in the working-state block every iteration" data-zh="每轮在工作状态块里重新写入" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" x="140" y="66">re-stated in the working-state block every iteration</text>
+<!-- annotations -->
+<circle cx="200" cy="112" fill="var(--accent-3)" r="3.5"></circle>
+<circle cx="360" cy="200" fill="var(--accent-3)" r="3.5"></circle>
+<circle cx="480" cy="246" fill="var(--accent-3)" r="3.5"></circle>
+<text data-en="the fact is still in the window — but attention has moved on" data-zh="事实还在窗口里——但注意力已经走远" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="330" y="150">the fact is still in the window — but attention has moved on</text>
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="480" x="80" y="296"></rect>
+<text data-en="Presence in the window is not availability to the model. Position and repetition decide what is actually reachable." data-zh="「在窗口里」不等于「模型用得上」。位置与重复次数才决定什么真正够得着。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="320" y="320">Presence in the window is not availability to the model. Position and repetition decide what is actually reachable.</text>
+</svg>
+<p class="diagram-caption" data-en="Two facts, identical importance, identical wording. The dashed curve is a fact stated once and never repeated: still physically inside the context window, but with usable recall degrading as iterations pile on after it — the model's effective access to it falls with distance and with the volume of intervening material. The solid line is the same fact re-stated in a compact working-state block at the end of every iteration: current, adjacent, and repeated, which is precisely what attention treats as important. Nothing about the model changed between the two lines; the only difference is that one harness treats recency as free and the other pays a handful of tokens per iteration to keep the load-bearing facts at the front. That handful is the cheapest insurance in the system: it is bought at token prices and pays out in units of the agent not confidently contradicting its own earlier findings at hour five." data-zh="两个事实，同等重要，措辞相同。虚线是只说过一次、再未重复的事实：它仍然物理地待在上下文窗口里，但可用回忆随其后堆叠的迭代而衰减——模型对它的实际触达，随距离和中间材料的体量一同下坠。实线是同一个事实，每轮末尾在紧凑的工作状态块里重新写入：新鲜、贴近、被重复——这恰好是注意力判定为重要的全部条件。两条线之间，模型没有任何变化；唯一的区别是，一个 harness 把「放在最近」当作免费，另一个每轮付出一小撮 token，把承重事实顶在最前面。这一小撮是全系统最便宜的保险：按 token 计价买入，赔付单位是「智能体在第五小时没有自信满满地推翻自己早先的结论」。">Two identical facts: one stated once (dashed) decays in usable recall as iterations pile on; one re-stated in a compact working-state block each iteration (solid) stays reachable. Same model — the only difference is which harness pays a handful of tokens to keep load-bearing facts at the front.</p>
+</div>
+<h3 data-en="Recency is a tax break, not a signal" data-zh="「近」是税收优惠，不是信号">Recency is a tax break, not a signal</h3>
+<p data-en="A subtler failure hides inside the receipt pile: position bias. What sits at the end of the window is disproportionately weighted; what sits in the middle is disproportionately lost. This means an agent's most important facts — the plan, the constraints, the decisions already made and why — are exactly the items most at risk, because they were established early and then buried under everything that came after. The model does not forget them in the sense of deletion; they are present but unreachable, which is worse, because their presence suppresses the very confusion that would trigger a re-read. The countermeasure is almost embarrassingly simple and works disproportionately well: maintain a small, structured working-state block — current goal, plan, decisions and their reasons, open questions — and rewrite it at the end of every iteration, so the load-bearing facts are always both recent and repeated. Every competent harness rediscovers this pattern; the ones that skip it are the ones whose agents contradict themselves at hour four. The cost is a few dozen tokens per round. The benefit is that the agent's relationship with its own decisions stops depending on where in the pile those decisions happen to sit." data-zh="收据堆里还藏着一个更隐蔽的失败：位置偏差。窗口末尾的内容被不成比例地加权，中段的内容被不成比例地丢失。这意味着智能体最重要的那些事实——计划、约束、已经做出的决定及其理由——恰恰是风险最高的条目，因为它们成立于早期，随后被后来的一切埋住。模型并不是以删除的方式忘记它们；它们是「在场而不可及」，这更糟，因为它们的存在压制了本该触发重读的困惑。对策简单得近乎令人尴尬，却效果好得不成比例：维护一个小的、结构化的工作状态块——当前目标、计划、决定及其理由、待解问题——并在每轮迭代结束时重写一遍，让承重事实永远既新近又被重复。每个称职的 harness 都会各自重新发现这个模式；跳过它的那些，就是其智能体在第四小时自相矛盾的那些。成本是每轮几十个 token。收益是：智能体与自己决定之间的关系，不再取决于那些决定恰好埋在堆的哪个位置。">A subtler failure is position bias: what sits at the end of the window is weighted, what sits in the middle is lost. The most important facts — plan, constraints, decisions and why — were established early and buried. The fix is a small structured working-state block rewritten every iteration.</p>
+<h3 data-en="The ledger lives on disk" data-zh="总账住在磁盘上">The ledger lives on disk</h3>
+<p data-en="All of this points to the same architecture, and it is the one that every durable agent system converges on: the context window is a set of registers, and the disk is the ledger. Facts that must persist — milestones closed, files touched, results proven, promises made to the user — are written to a state file or scratchpad that survives across iterations and even across runs, where storage costs nothing and nothing decays. Each iteration, the window is assembled fresh: the constant system prompt, the current task, the compact working-state block, and only the most recent, still-relevant slice of interaction. The window stops being an archive and becomes what a CPU register file actually is — small, fast, fully rewritten, and backed by a much larger memory that is paged in on demand. This is also what makes checkpoints and resumption real rather than nominal: an agent whose only memory is the window cannot be paused, cannot be moved, and cannot be recovered after a crash, because its state has no existence outside a single growing array of tokens. An agent whose state lives on disk can be resumed tomorrow, on another machine, with a different model — the window is just the cache, and caches are rebuildable by definition." data-zh="以上一切都指向同一个架构，也是所有耐用的智能体系统最终收敛到的架构：上下文窗口是寄存器组，磁盘才是总账。必须持久的事实——已关闭的里程碑、动过的文件、已证明的结果、对用户做出的承诺——写进一个跨迭代、甚至跨运行存活的状态文件或草稿本里，那里的存储不花钱，什么也不衰减。每轮迭代，窗口被重新装配：恒定的系统提示、当前任务、紧凑的工作状态块，外加最近且仍然相关的一小段交互。窗口不再是一座档案馆，而变成了 CPU 寄存器堆本来的样子——小、快、可整体重写，背后衬着一块大得多的内存，按需换页进来。这同时也是让「检查点」和「断点续跑」从名义变成现实的东西：唯一记忆就是窗口的智能体，不能被暂停、不能被迁移、崩溃后无法恢复，因为它的状态在一串不断增长的 token 之外并无存在。状态住在磁盘上的智能体，明天可以换一台机器、换一个模型接着跑——窗口只是缓存，而缓存按定义就是可重建的。">The architecture every durable agent converges on: the context window is a set of registers, the disk is the ledger. Persistent facts go to a state file; each iteration the window is assembled fresh from the constants, the working-state block, and the recent slice. This is also what makes pausing, resumption, and recovery real.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrD2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="REGISTERS AND LEDGER — THE WINDOW AS CACHE, DISK AS TRUTH" data-zh="寄存器与总账——窗口为缓存，磁盘为真相" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">REGISTERS AND LEDGER — THE WINDOW AS CACHE, DISK AS TRUTH</text>
+<!-- context registers -->
+<rect fill="var(--bg-surface)" height="120" rx="10" stroke="var(--accent)" stroke-width="1.5" width="150" x="55" y="60"></rect>
+<text data-en="CONTEXT WINDOW" data-zh="上下文窗口" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="130" y="82">CONTEXT WINDOW</text>
+<text data-en="registers · fully rewritten" data-zh="寄存器 · 整体重写" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="130" y="96">registers · fully rewritten</text>
+<rect fill="var(--accent-dim)" height="18" rx="4" width="120" x="70" y="104"></rect>
+<text data-en="system prompt" data-zh="系统提示" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="130" y="116">system prompt</text>
+<rect fill="var(--accent-dim)" height="18" rx="4" width="120" x="70" y="126"></rect>
+<text data-en="working-state block" data-zh="工作状态块" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="130" y="138">working-state block</text>
+<rect fill="var(--accent-dim)" height="18" rx="4" width="120" x="70" y="148"></rect>
+<text data-en="recent slice" data-zh="近期切片" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="130" y="160">recent slice</text>
+<text data-en="small · expensive per token" data-zh="小 · 每 token 昂贵" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="130" y="174">small · expensive per token</text>
+<!-- ledger on disk -->
+<rect fill="var(--bg-surface)" height="120" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="255" y="60"></rect>
+<text data-en="STATE FILE ON DISK" data-zh="磁盘上的状态文件" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="330" y="82">STATE FILE ON DISK</text>
+<text data-en="append-only ledger" data-zh="只增不减的总账" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="330" y="96">append-only ledger</text>
+<line stroke="var(--accent-3)" stroke-width="1.5" x1="275" x2="385" y1="108" y2="108"></line>
+<text data-en="✓ milestone 3 closed" data-zh="✓ 里程碑 3 关闭" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" x="272" y="124">✓ milestone 3 closed</text>
+<line stroke="var(--accent-3)" stroke-width="1.5" x1="275" x2="385" y1="132" y2="132"></line>
+<text data-en="✓ auth module tested" data-zh="✓ auth 模块已测" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" x="272" y="148">✓ auth module tested</text>
+<line stroke="var(--accent-3)" stroke-width="1.5" x1="275" x2="385" y1="156" y2="156"></line>
+<text data-en="✓ decision: keep SQLite" data-zh="✓ 决定：沿用 SQLite" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" x="272" y="172">✓ decision: keep SQLite</text>
+<text data-en="free storage · nothing decays" data-zh="存储免费 · 无物衰减" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="330" y="172">free storage · nothing decays</text>
+<!-- model -->
+<rect fill="var(--bg-surface)" height="46" rx="10" stroke="var(--accent)" stroke-width="1.5" width="120" x="455" y="70"></rect>
+<text data-en="MODEL" data-zh="模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="515" y="90">MODEL</text>
+<text data-en="reads registers only" data-zh="只读寄存器" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="515" y="104">reads registers only</text>
+<!-- arrows -->
+<path d="M213 96 C235 96 235 90 251 90" fill="none" marker-end="url(#arrD2)" stroke="var(--accent-3)" stroke-width="2"></path>
+<text data-en="writes facts" data-zh="写入事实" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="232" y="80">writes facts</text>
+<path d="M251 150 C235 150 235 144 215 146" fill="none" marker-end="url(#arrD1)" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="rebuilds registers" data-zh="重建寄存器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="232" y="168">rebuilds registers</text>
+<path d="M211 110 C330 40 440 40 453 85" fill="none" marker-end="url(#arrD1)" stroke="var(--accent)" stroke-width="2"></path>
+<!-- compaction box -->
+<rect fill="var(--bg-surface)" height="60" rx="10" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6,4" width="420" x="100" y="230"></rect>
+<text data-en="COMPACTION = AMORTIZATION" data-zh="压缩 = 摊销" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="252">COMPACTION = AMORTIZATION</text>
+<text data-en="pay one summarize step → carry forward balances, not transaction history" data-zh="付一次摘要成本 → 带走结余，而非流水" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="272">pay one summarize step → carry forward balances, not transaction history</text>
+<rect fill="var(--accent-dim)" height="36" opacity="0.5" rx="8" width="420" x="100" y="296"></rect>
+<text data-en="A cache backed by a ledger can be rebuilt. An archive with no ledger cannot be resumed, only restarted." data-zh="有总账背书的缓存可以重建。没有总账的档案馆无法续跑，只能重来。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="318">A cache backed by a ledger can be rebuilt. An archive with no ledger cannot be resumed, only restarted.</text>
+</svg>
+<p class="diagram-caption" data-en="The registers-and-ledger architecture. During each iteration, the harness writes durable facts to an append-only state file — milestones closed, tests proven, decisions and their reasons — where storage is free and nothing decays. Before the next iteration, the harness rebuilds the context window from the constants, the current working-state block, and the recent slice: small, fully rewritten, expensive per token. The model only ever reads the registers, never the archive. Compaction, shown at the bottom, is the maintenance move: when the ledger's interaction history grows, one summarize step converts it into balances — conclusions, not transcripts — which ride forward in the working-state block. Nothing here is exotic; it is how every storage hierarchy in computing has always worked. The novelty is only that agent builders keep having to rediscover it, because the window feels like memory and is priced like compute." data-zh="寄存器加总账的架构。每轮迭代中，harness 把需要持久的事实写入只增不减的状态文件——已关闭的里程碑、已证明的测试、决定及其理由——那里的存储免费，无物衰减。下一轮开始前，harness 用常量、当前工作状态块和近期切片重建上下文窗口：小、整体重写、每 token 昂贵。模型永远只读寄存器，从不读档案。底部的压缩是维护动作：当交互史变长，一次摘要把它转换成结余——结论而非转录——由工作状态块带往前方。这里没有任何玄妙之处；这正是计算机里每一层存储体系一直以来的运作方式。新颖的只是：智能体的建造者们不得不反复重新发现它，因为窗口摸起来像记忆，标价却像算力。">The registers-and-ledger architecture. The harness writes durable facts to an append-only state file (free storage, nothing decays) and rebuilds the window each iteration from constants, working state, and the recent slice. The model only reads the registers. Compaction converts history into balances — conclusions, not transcripts.</p>
+</div>
+<h3 data-en="Compaction is amortization" data-zh="压缩是摊销">Compaction is amortization</h3>
+<p data-en="Compaction has a reputation as a lossy hack, something you do when the window overflows and you are willing to lose detail to keep running. Framed that way, it will always be deferred until it hurts. Framed as amortization, it becomes scheduled maintenance with a clear payback calculation. The ledger's raw transaction history is needed at full fidelity only in the recent window; beyond that horizon, what matters is the balance — the conclusions, the closed items, the standing decisions. A compaction step that runs periodically converts transcript into balance at a cost of one summarize call, and the return is a permanent reduction in the per-iteration bill for every remaining iteration of the run. On any run longer than a few dozen iterations, that trade is heavily positive, and the longer the horizon, the better it gets — the exact opposite of an emergency measure. The one real hazard is losing the wrong details, and that is guarded not by hoarding everything but by hoarding the right things: the working-state block and the state file carry the load-bearing facts at full fidelity, so compaction is free to be aggressive about the rest. An agent that compacts well gets the economics of a small window with the continuity of a long memory; an agent that refuses to compact gets the economics of a long window with the usable memory of a small one. There is no third option — the window's budget is fixed, and every architecture is just a different answer to the question of what deserves to keep paying rent." data-zh="压缩的名声是一个有损的黑活：窗口溢出了才去做，愿意丢细节换继续跑。按这个框架，它永远会被拖到疼了才动手。换成摊销的框架，它就成了有明确回本计算的例行保养。总账里的原始流水，只有近期窗口内才需要全保真；越过这条地平线，要紧的是结余——结论、已关闭项、仍然生效的决定。周期性运行的压缩步骤，以一次摘要调用的成本把转录转换成结余，回报是本次运行剩余所有迭代的单轮账单永久性降低。在长于几十轮的任何运行里，这笔交易都大幅为正，而且视野越长越划算——与应急措施恰好相反。唯一真正的风险是丢了不该丢的细节，而守护它的办法不是囤积一切，而是囤积正确的东西：工作状态块和状态文件以全保真承载承重事实，压缩对其余部分大可以下重手。压缩做得好的智能体，拿到的是小窗口的经济性和长记忆的连续性；拒绝压缩的智能体，拿到的是长窗口的经济性和小窗口的可用记忆。没有第三个选项——窗口的预算是固定的，每种架构都只是对「什么东西配继续交租」这个问题的一份不同答卷。">Compaction framed as a lossy hack gets deferred until it hurts. Framed as amortization, it is scheduled maintenance: one summarize call converts transcript into balance, permanently lowering the per-iteration bill for every remaining iteration. The working-state block carries the load-bearing facts, so compaction is free to be aggressive about the rest.</p>
+<p data-en="The unifying principle is the one that separates agent systems that survive long horizons from those that merely survive demos: price the context window honestly. It is not memory; it is a per-iteration rental of attention, and every token in it is a tenant whose rent comes due every round. The strong designs all share the same instincts — tools that summarize at the boundary and hand back handles instead of payloads, working state that is rewritten rather than remembered, a ledger on disk that the window merely caches, and compaction scheduled by arithmetic rather than by crisis. None of this makes the model smarter, and none of it needs to. The model was never the component that got worse over the run; the window was the component that got fuller, and fullness is a choice the harness makes every time it decides what to append. Long-horizon competence is mostly the discipline to keep choosing the smallest thing that works — because the agent that is still thinking clearly at hour six is not the one with the biggest memory, but the one whose receipts never got to vote on how its budget was spent." data-zh="统摄一切的原则，也是把「活过长视野的智能体系统」与「只活得了演示的系统」区分开的那一条：给上下文窗口一个诚实的定价。它不是记忆；它是按轮租用的注意力，窗口里的每个 token 都是一个房客，房租每轮到期。强大的设计共享同一组直觉——工具在边界上做摘要、递回句柄而非载荷；工作状态被重写而不是被指望记住；总账放在磁盘上，窗口只是它的缓存；压缩由算术而非危机来排期。这一切都不会让模型变聪明，也无需如此。模型从来不是运行中变差的那个组件；窗口才是变得越来越满的组件，而「满」是 harness 每次决定追加什么时亲手做出的选择。长视野的能力，主要是持续选最小可用之物的纪律——因为第六小时仍在清晰思考的智能体，不是记忆最大的那个，而是其收据从未获得预算投票权的那个。">The unifying principle: price the context window honestly. It is a per-iteration rental of attention, and every token is a tenant whose rent comes due every round. Long-horizon competence is mostly the discipline to keep choosing the smallest thing that works.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
