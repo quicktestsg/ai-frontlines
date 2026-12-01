@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Merge Is the Hard Half — AI Frontlines</title>
+<meta content="Parallel agents are a one-line config now. Splitting work is trivially cheap. The expensive half is what happens when the lanes come back — the merge. Most teams never design a merge policy; they get one by accident, usually last-writer-wins, and discover it when two agents return contradictory drafts of the same artifact." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 2, 2026" data-zh="2026年12月2日">December 2, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Merge Is the Hard Half" data-zh="合并，才是难的那一半">The Merge Is the Hard Half</h1>
+<p class="post-header-deck" data-en="Splitting a task across parallel agents is a one-line config. Every framework has a fan-out primitive; every model is happy to spawn subagents; the tokens are cheap and the lanes run fast. What almost no framework gives you is the other half — the moment the lanes come back. Three agents return three drafts, and now something has to decide what the artifact actually is. That something is a merge policy, and in most systems it was never designed. It was inherited, silently, from a race condition. The split is the easy half. The merge is where the engineering lives." data-zh="把一个任务拆给多个并行智能体，如今是一行配置。每个框架都有 fan-out 原语，每个模型都乐于孵化子智能体，token 便宜，各条跑道跑得飞快。但几乎没有框架给你另一半——跑道跑完、结果回来的那一刻。三个智能体交回三份草稿，现在必须有某个东西来决定：产物到底是什么。那个东西叫合并策略，而在大多数系统里，它从未被设计过。它来自一场竞态，被无声地继承了下来。拆分是容易的那一半。工程的重头，在合并。">Splitting a task across parallel agents is a one-line config. What almost no framework gives you is the other half — the moment the lanes come back. Three agents return three drafts, and now something has to decide what the artifact actually is.</p>
+</header>
+<article class="post-body">
+<p data-en="Watch how parallel agent work is actually built. A task arrives. Someone decides it is too big for one run, so it is split — by file, by section, by search query, by whatever axis is lying around. Lanes are spawned. Each lane gets its slice, its own context window, its own tool budget. They run, and because models are fast now, they finish close together. Then the outputs are combined, and the combining is where the system either works or quietly rots. Two lanes disagree about the API version. One lane's section contradicts another's. One lane found a fact the others missed and now the document says two things at once. Nobody planned for this, because the demo never had two lanes disagree — the demo had three lanes doing three obviously disjoint things, which is the only case where merging is free." data-zh="看看并行智能体工作实际上是怎么搭建的。一个任务来了。有人判断它对一次运行来说太大，于是拆分——按文件、按章节、按搜索词、按手边任何可用的轴。跑道被孵化出来。每条跑道拿到自己的切片、自己的上下文窗口、自己的工具预算。它们开跑，又因为如今的模型足够快，差不多同时结束。然后输出被合并，而合并这一步，正是系统要么正常运转、要么悄悄腐烂的地方。两条跑道在 API 版本上各执一词。一条跑道的章节与另一条自相矛盾。一条跑道发现了一个其他跑道都漏掉的事实，于是文档同时说了两件事。没人对此做过计划，因为 demo 里从来没有两条跑道意见不合——demo 里是三条跑道干三件明显不相干的事，而那是唯一一种合并免费的情形。">Watch how parallel agent work is actually built. A task arrives, someone decides it is too big for one run, so it is split by whatever axis is lying around. Lanes are spawned, they run, and because models are fast now, they finish close together. Then the outputs are combined, and the combining is where the system either works or quietly rots.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 380" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrM2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrM3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE HALF NOBODY DESIGNS" data-zh="没人设计的那一半" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE HALF NOBODY DESIGNS</text>
+<!-- task box -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="140" x="240" y="44"></rect>
+<text data-en="one big task" data-zh="一个大任务" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="310" y="66">one big task</text>
+<!-- split node -->
+<path d="M310 78 L310 96" fill="none" marker-end="url(#arrM1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="30" rx="7" stroke="var(--accent-2)" stroke-width="1.5" width="76" x="272" y="98"></rect>
+<text data-en="split" data-zh="拆分" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="118">split</text>
+<text data-en="one line of config" data-zh="一行配置" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="146">one line of config</text>
+<!-- fan out to lanes -->
+<path d="M285 128 C210 160 150 170 130 190" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M310 128 L310 190" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M335 128 C410 160 470 170 490 190" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- lane A -->
+<rect fill="var(--bg-surface)" height="42" rx="8" stroke="var(--accent)" stroke-width="1.5" width="96" x="82" y="192"></rect>
+<text data-en="agent A" data-zh="智能体 A" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="130" y="210">agent A</text>
+<text data-en="draft 1" data-zh="草稿 1" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="130" y="226">draft 1</text>
+<!-- lane B -->
+<rect fill="var(--bg-surface)" height="42" rx="8" stroke="var(--accent)" stroke-width="1.5" width="96" x="262" y="192"></rect>
+<text data-en="agent B" data-zh="智能体 B" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="210">agent B</text>
+<text data-en="draft 2" data-zh="草稿 2" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="226">draft 2</text>
+<!-- lane C -->
+<rect fill="var(--bg-surface)" height="42" rx="8" stroke="var(--accent)" stroke-width="1.5" width="96" x="442" y="192"></rect>
+<text data-en="agent C" data-zh="智能体 C" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="490" y="210">agent C</text>
+<text data-en="draft 3" data-zh="草稿 3" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="490" y="226">draft 3</text>
+<!-- conflict between lanes -->
+<path d="M178 213 C240 250 380 250 442 213" fill="none" marker-end="url(#arrM3)" stroke="var(--accent-3)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<text data-en="disagreement — unhandled" data-zh="分歧——无人处理" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="256">disagreement — unhandled</text>
+<!-- converge into merge -->
+<path d="M130 234 C130 280 250 292 280 300" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M310 234 L310 296" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M490 234 C490 280 370 292 340 300" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- merge node, emphasized -->
+<rect fill="var(--accent-dim)" height="44" rx="10" stroke="var(--accent)" stroke-width="2.5" width="130" x="245" y="302"></rect>
+<text data-en="MERGE?" data-zh="合并？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle" x="310" y="322">MERGE?</text>
+<text data-en="policy: undefined" data-zh="策略：未定义" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="340">policy: undefined</text>
+<text data-en="the split is config — the merge is engineering" data-zh="拆分是配置——合并是工程" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="368">the split is config — the merge is engineering</text>
+</svg>
+<p class="diagram-caption" data-en="The split node is one line of configuration. The lanes are cheap. The disagreements between lanes — the dashed line — are handled by nothing, because nothing was designed to handle them. And the merge node at the bottom, the one that decides what the artifact becomes, has no policy. That is the half that makes or breaks parallel agents." data-zh="拆分节点是一行配置。跑道很便宜。跑道之间的分歧——那根虚线——没有任何东西在处理，因为从来没人设计过处理它的机制。而底部那个决定产物最终形态的合并节点，没有策略。正是这一半，决定并行智能体的成败。">The split node is one line of configuration. The lanes are cheap. The disagreements between lanes are handled by nothing, because nothing was designed to handle them. And the merge node — the one that decides what the artifact becomes — has no policy.</p>
+</div>
+<h3 data-en="Splitting is cheap; agreeing is expensive" data-zh="拆分很便宜；达成一致很贵">Splitting is cheap; agreeing is expensive</h3>
+<p data-en="The economics are deceptive. Splitting a task multiplies token spend linearly — three lanes cost three times one lane, which feels expensive but is actually the cheapest part of the operation, because tokens are a commodity and lanes run in parallel wall-clock-wise. Merging multiplies something else entirely: human attention. When two lanes disagree, a human has to read both outputs, understand the disagreement, decide which is right, and then fix the artifact. That cost does not scale with the number of tokens. It scales with the number of unresolved conflicts, and conflicts grow with the ambiguity of the task, not its size. A ten-thousand-line migration partitioned by module produces almost no conflicts. A one-page strategy memo split three ways produces three incompatible strategies. The lesson is uncomfortable: whether parallelism pays has almost nothing to do with how big the task is, and everything to do with how partitionable its output space is." data-zh="这笔经济账具有欺骗性。拆分让 token 开销线性增长——三条跑道的成本是单条的三倍，感觉很贵，但实际上是整个操作里最便宜的部分，因为 token 是大宗商品，而跑道在墙钟时间上是并行的。合并则让另一样东西翻倍：人的注意力。当两条跑道意见不合，必须有一个人读两份输出、理解分歧、判断谁对、然后修复产物。这个成本不随 token 数量增长，而是随未解决的冲突数量增长——而冲突随任务的模糊程度增长，不是随任务规模增长。按模块切分的一万行代码迁移几乎不产生冲突。一页纸的战略备忘录拆成三份，产出三种互不兼容的战略。这个教训令人不适：并行划不划算，几乎与任务多大无关，而与它的输出空间可不可划分有关。">The economics are deceptive. Splitting multiplies token spend linearly — the cheapest part, because tokens are a commodity. Merging multiplies human attention, which scales with the number of unresolved conflicts, and conflicts grow with the ambiguity of the task, not its size.</p>
+<p data-en="There is a subtlety worth pausing on. When parallel lanes disagree, the disagreement is not noise. Three lanes running the same model on the same slice are three samples from the same distribution — a form of self-consistency. Disagreement between them is information: it marks the regions of the task where the model is uncertain, where the prompt was ambiguous, where the ground truth is genuinely contested. A well-designed merge policy reads that signal. A badly designed one destroys it, by overwriting whatever arrived last or averaging everything into mush. The worst merge policies do not just fail to resolve conflicts — they erase the only diagnostics the parallelism produced for free." data-zh="有一个值得停下来的细节。当并行跑道意见不合时，分歧不是噪音。三条跑道在同一个切片上跑同一个模型，是从同一个分布里抽取的三个样本——一种 self-consistency。它们之间的分歧是信息：它标出了模型不确定的区域、prompt 含糊的区域、以及真值本身就存在争议的区域。一个设计良好的合并策略会读取这个信号。一个设计糟糕的策略会摧毁它——要么用最后到达的结果覆盖一切，要么把所有输出平均成一滩烂泥。最糟的合并策略不只是没能解决冲突，它抹掉了并行化免费产出的唯一诊断数据。">When parallel lanes disagree, the disagreement is not noise. Three lanes on the same slice are three samples from the same distribution. Disagreement marks where the model is uncertain, where the prompt was ambiguous, where the ground truth is contested. A well-designed merge policy reads that signal. A bad one destroys it.</p>
+<h3 data-en="The three merge policies — and the default nobody chose" data-zh="三种合并策略——以及没人选过的那个默认值">The three merge policies — and the default nobody chose</h3>
+<p data-en="In practice, every parallel agent system ends up with one of three merge policies, whether or not anyone chose it. The first is last-writer-wins: outputs are applied in completion order, and whatever finished last overwrites whatever finished first. Almost no one selects this on purpose. It emerges from race conditions, from appending to shared state, from the naivest possible combiner. It is worse than it sounds, because completion order correlates with slowness, not quality — the lane that hit the most retries, the most tool errors, the most confusion is the lane that arrives last and wins. Last-writer-wins silently promotes the most troubled run to the position of authority. The artifacts it loses are not logged, not diffed, not noticed. It is data loss with a straight face." data-zh="在实践中，每个并行智能体系统最终都会落入三种合并策略之一，不管有没有人主动选过。第一种是「后来者胜」（last-writer-wins）：输出按完成顺序被应用，最后完成的覆盖最先完成的。几乎没有人是故意选它的。它从竞态条件里长出来，从对共享状态的追加写入里长出来，从最天真的合并器里长出来。它比听起来更糟，因为完成顺序与慢相关，与质量无关——重试最多、工具报错最多、最困惑的那条跑道，恰恰是最后到达并获胜的那条。后来者胜，无声地把最坎坷的一次运行推上了权威的位置。它丢掉的产物没有被记录、没有被 diff、没有被察觉。这是一张绷着脸的数据丢失。">The first policy is last-writer-wins: outputs applied in completion order, and whatever finished last overwrites whatever finished first. Almost no one selects this on purpose — it emerges from race conditions. It is worse than it sounds, because completion order correlates with slowness, not quality.</p>
+<p data-en="The second is majority vote: when lanes disagree, the position held by the majority wins. This works genuinely well for one narrow class of outputs — verifiable facts with a single correct answer, where three independent lookups that agree two-to-one are very likely right. And it fails everywhere else. Three agents each write a valid refactoring of the same function; only one can be applied; voting over them is meaningless, because there is no shared scale on which drafts are commensurable. Majority vote merges opinions. It cannot merge artifacts. Applying it to synthesis tasks produces the worst of both worlds: a confident-looking output that is none of the three things any lane actually built, and a voting record that pretends to be a quality signal. Vote when the answer space is discrete and verifiable. Never vote over prose, never vote over code, never vote over plans." data-zh="第二种是多数投票：当跑道意见不合时，多数派的立场获胜。它对一类很窄的输出真的有效——有唯一正确答案、可验证的事实；三次独立查询结果二比一一致，大概率是对的。而在其他所有地方，它都失败。三个智能体各自对同一个函数写了一份有效的重构，但只有一份能被应用，对它们投票毫无意义，因为草稿之间不存在可比较的公共标尺。多数投票合并的是观点，合并不了产物。把它用在综合型任务上，会得到两个世界的最坏叠加：一份看起来笃定、却不是任何一条跑道真正构建之物的输出，外加一份伪装成质量信号的投票记录。答案空间离散且可验证时才投票。永远不要对文章投票，不要对代码投票，不要对计划投票。">The second is majority vote. It works for verifiable facts with a single correct answer, and fails everywhere else. Three agents each write a valid refactoring; only one can be applied; voting is meaningless. Majority vote merges opinions. It cannot merge artifacts.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrP2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+<marker id="arrP3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THREE MERGE POLICIES" data-zh="三种合并策略" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="24">THREE MERGE POLICIES</text>
+<!-- COLUMN 1: LWW -->
+<text data-en="① LAST WRITER WINS" data-zh="① 后来者胜" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="110" y="52">LAST WRITER WINS</text>
+<line stroke="var(--accent-3)" stroke-width="1.2" x1="95" x2="95" y1="66" y2="120"></line>
+<line stroke="var(--accent-3)" stroke-width="1.2" x1="110" x2="110" y1="66" y2="120"></line>
+<line stroke="var(--accent-3)" stroke-width="1.2" x1="125" x2="125" y1="66" y2="120"></line>
+<path d="M125 120 C125 135 110 138 110 146" fill="none" marker-end="url(#arrP1)" stroke="var(--accent-3)" stroke-width="1.8"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.5" width="70" x="75" y="148"></rect>
+<text data-en="draft 3" data-zh="草稿 3" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="110" y="168">draft 3</text>
+<line stroke="var(--accent-3)" stroke-width="1" stroke-dasharray="2,2" x1="88" x2="100" y1="80" y2="92"></line>
+<line stroke="var(--accent-3)" stroke-width="1" stroke-dasharray="2,2" x1="103" x2="115" y1="80" y2="92"></line>
+<text data-en="drafts 1 &amp; 2: overwritten, unlogged" data-zh="草稿 1、2：被覆盖，无记录" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="110" y="200">drafts 1 &amp; 2: overwritten, unlogged</text>
+<text data-en="winner = slowest lane" data-zh="赢家 = 最慢的跑道" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="110" y="224">winner = slowest lane</text>
+<text data-en="silent data loss" data-zh="无声的数据丢失" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="110" y="242">silent data loss</text>
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="205" x2="205" y1="40" y2="250"></line>
+<!-- COLUMN 2: VOTE -->
+<text data-en="② MAJORITY VOTE" data-zh="② 多数投票" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="52">MAJORITY VOTE</text>
+<line stroke="var(--accent-2)" stroke-width="1.2" x1="280" x2="280" y1="66" y2="120"></line>
+<line stroke="var(--accent-2)" stroke-width="1.2" x1="310" x2="310" y1="66" y2="120"></line>
+<line stroke="var(--accent-2)" stroke-width="1.2" x1="340" x2="340" y1="66" y2="120"></line>
+<path d="M280 120 C280 135 300 138 302 146" fill="none" marker-end="url(#arrP2)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<path d="M310 120 L310 146" fill="none" marker-end="url(#arrP2)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<path d="M340 120 C340 135 320 138 318 146" fill="none" marker-end="url(#arrP2)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-2)" stroke-width="1.5" width="76" x="272" y="148"></rect>
+<text data-en="2 : 1 → pick" data-zh="2 : 1 → 取多数" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="168">2 : 1 → pick</text>
+<text data-en="works for facts, breaks for synthesis" data-zh="事实可用，综合必断" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="200">works for facts, breaks for synthesis</text>
+<text data-en="merges opinions," data-zh="能合并观点，" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="224">merges opinions,</text>
+<text data-en="not artifacts" data-zh="合并不了产物" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="242">not artifacts</text>
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="405" x2="405" y1="40" y2="250"></line>
+<!-- COLUMN 3: SCHEMA -->
+<text data-en="③ STRUCTURAL MERGE" data-zh="③ 结构化合并" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="52">STRUCTURAL MERGE</text>
+<line stroke="var(--accent)" stroke-width="1.2" x1="470" x2="470" y1="66" y2="112"></line>
+<line stroke="var(--accent)" stroke-width="1.2" x1="510" x2="510" y1="66" y2="112"></line>
+<line stroke="var(--accent)" stroke-width="1.2" x1="550" x2="550" y1="66" y2="112"></line>
+<!-- schema grid: 3 columns, 3 rows, each lane fills one column -->
+<g>
+<rect fill="var(--bg-surface)" height="54" rx="6" stroke="var(--accent)" stroke-width="1.2" width="26" x="462" y="118"></rect>
+<rect fill="var(--accent-dim)" height="54" rx="6" stroke="var(--accent)" stroke-width="1.2" width="26" x="490" y="118"></rect>
+<rect fill="var(--bg-surface)" height="54" rx="6" stroke="var(--accent)" stroke-width="1.2" width="26" x="518" y="118"></rect>
+<line stroke="var(--border)" stroke-width="1" x1="462" x2="544" y1="136" y2="136"></line>
+<line stroke="var(--border)" stroke-width="1" x1="462" x2="544" y1="154" y2="154"></line>
+</g>
+<text data-en="each lane owns disjoint cells" data-zh="每条跑道各占不重叠的格" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="510" y="192">each lane owns disjoint cells</text>
+<text data-en="merge = union, not arbitration" data-zh="合并 = 求并集，而非仲裁" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="216">merge = union, not arbitration</text>
+<text data-en="conflict impossible by construction" data-zh="冲突在构造上不可能" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="510" y="234">conflict impossible by construction</text>
+<!-- verdict bar -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="560" x="30" y="262"></rect>
+<text data-en="The policy on the right is not a smarter combiner — it is a constraint imposed before the lanes ever run. Conflicts are prevented upstream, not adjudicated downstream." data-zh="右边的策略并不是一个更聪明的合并器——它是在跑道开跑之前就施加的约束。冲突在上游被预防，而不是在下游被裁决。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="288">The policy on the right is not a smarter combiner — it is a constraint imposed before the lanes ever run.</text>
+</svg>
+<p class="diagram-caption" data-en="Left: last-writer-wins, the default that emerges from race conditions — the slowest, most troubled lane overwrites everything, and the discarded drafts leave no trace. Middle: majority vote, which is sound for discrete verifiable facts and meaningless for synthesis — drafts are not commensurable. Right: structural merge, where the output schema gives each lane disjoint ownership, so merging is a union rather than an arbitration, and conflict is impossible by construction." data-zh="左：后来者胜，从竞态条件里长出来的默认值——最慢、最坎坷的跑道覆盖一切，被丢弃的草稿不留痕迹。中：多数投票，对离散可验证的事实可靠，对综合毫无意义——草稿之间没有公共标尺。右：结构化合并，输出 schema 给每条跑道划分互不重叠的所有权，于是合并是求并集而不是仲裁，冲突在构造上就不可能发生。">Left: last-writer-wins — the slowest lane overwrites everything, and discarded drafts leave no trace. Middle: majority vote — sound for discrete facts, meaningless for synthesis. Right: structural merge — disjoint ownership makes merging a union, and conflict impossible by construction.</p>
+</div>
+<p data-en="The third policy is structural merge, and it is not really a combiner at all — it is a constraint imposed on the outputs before the lanes ever run. Each lane is required to produce the same schema, and each lane is assigned ownership of a disjoint region of that schema: this lane writes the API section, that lane writes the pricing section, the third writes the risks. When outputs come back, merging is a union operation. Nothing is overwritten, nothing is voted on, nothing needs to be commensurable, because nothing overlaps. Conflict between lanes is not adjudicated — it is prevented, structurally, the same way a good database schema prevents two transactions from writing the same row without a lock. The merge becomes O(1) in human attention. Nobody has to read two drafts and pick; there is only ever one draft per cell." data-zh="第三种策略是结构化合并，而它其实根本不是一个合并器——它是在跑道开跑之前就施加在输出上的约束。每条跑道被要求产出相同的 schema，并且被分配该 schema 中一块互不重叠的区域：这条跑道写 API 部分，那条写定价部分，第三条写风险部分。输出回来时，合并是一次求并集。没有任何东西被覆盖，没有任何东西被投票，也没有任何东西需要可通约，因为没有任何东西重叠。跑道之间的冲突不需要被裁决——它被结构性地预防了，就像一个好的数据库 schema 预防两个事务不加锁地写同一行。合并对人力的开销变成 O(1)。没有人需要读两份草稿再挑一份；每个格子里，永远只有一份草稿。">The third policy is structural merge, and it is not really a combiner at all — it is a constraint imposed on the outputs before the lanes ever run. Each lane produces the same schema, and each owns a disjoint region. Merging becomes a union operation. Conflict is not adjudicated — it is prevented, structurally.</p>
+<blockquote data-en="A merge policy is not a function you write at the end. It is a constraint you impose at the beginning. The shape of the outputs decides the shape of the merge — and the shape of the merge decides whether the split was ever worth making." data-zh="合并策略不是你在最后写的一个函数。它是你在开头施加的一条约束。输出的形状决定合并的形状——而合并的形状，决定这次拆分到底值不值得做。">A merge policy is not a function you write at the end. It is a constraint you impose at the beginning. The shape of the outputs decides the shape of the merge — and the shape of the merge decides whether the split was ever worth making.</blockquote>
+<h3 data-en="Design the merge before the split" data-zh="先设计合并，再设计拆分">Design the merge before the split</h3>
+<p data-en="Here is the inversion that separates systems that parallelize well from systems that merely parallelize often. Most teams start with the question 'how do we divide this task' — by file, by section, by query — and treat the merge as whatever glue is needed at the end. The teams that get parallel agents right start at the other end: they design the merged artifact first. What does the final object look like? What are its parts? Which parts depend on each other, and which are truly independent? Only then do they draw the split — and the split falls out of the merge structure naturally, because the boundaries between lanes are just the boundaries between independently-owned regions of the artifact. The split is not a decision about work. It is a decision about ownership, and ownership is a property of the output, not of the input." data-zh="这里是把「并行做得好」与「只是频繁并行」区分开来的那次反转。大多数团队从「我们怎么把这个任务切开」开始——按文件、按章节、按查询——并把合并当作最后需要的随便什么胶水。把并行智能体做对的团队，从另一头开始：先设计合并后的产物。最终的对象长什么样？它有哪些部分？哪些部分相互依赖，哪些真正独立？然后才画拆分——而拆分从合并结构中自然地掉出来，因为跑道之间的边界，就是产物中独立所有区域之间的边界。拆分不是关于工作的决策。它是关于所有权的决策，而所有权是输出的属性，不是输入的。">Most teams start with 'how do we divide this task' and treat the merge as glue. The teams that get parallel agents right design the merged artifact first: what does the final object look like, which parts are truly independent. The split falls out of the merge structure naturally — the boundaries between lanes are the boundaries between independently-owned regions.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="DESIGN THE MERGE FIRST — THE SPLIT FOLLOWS" data-zh="先设计合并——拆分随之而来" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">DESIGN THE MERGE FIRST — THE SPLIT FOLLOWS</text>
+<!-- wrong direction: top-down from task -->
+<text data-en="THE WRONG FIRST QUESTION" data-zh="错误的第一个问题" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="155" y="54">THE WRONG FIRST QUESTION</text>
+<rect fill="var(--bg-surface)" height="28" rx="6" stroke="var(--accent-3)" stroke-width="1.5" width="110" x="100" y="64"></rect>
+<text data-en="how do we split?" data-zh="怎么拆？" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="83">how do we split?</text>
+<path d="M155 92 L155 106" fill="none" marker-end="url(#arrS2)" stroke="var(--text-tertiary)" stroke-width="1.3"></path>
+<rect fill="none" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.2" stroke-dasharray="3,2" width="120" x="95" y="108"></rect>
+<text data-en="merge: glue, later" data-zh="合并：以后再说" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="126">merge: glue, later</text>
+<text data-en="arbitrary boundaries →" data-zh="任意边界 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="155" y="156">arbitrary boundaries →</text>
+<text data-en="arbitrary conflicts" data-zh="任意冲突" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="155" y="172">arbitrary conflicts</text>
+<!-- right direction: bottom-up from contract -->
+<text data-en="THE RIGHT FIRST QUESTION" data-zh="正确的第一个问题" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="54">THE RIGHT FIRST QUESTION</text>
+<!-- contract at bottom of right side -->
+<rect fill="var(--accent-dim)" height="44" rx="9" stroke="var(--accent)" stroke-width="2.2" width="170" x="380" y="268"></rect>
+<text data-en="MERGED ARTIFACT" data-zh="合并后的产物" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="465" y="288">MERGED ARTIFACT</text>
+<text data-en="schema · ownership regions" data-zh="schema · 所有权分区" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="465" y="304">schema · ownership regions</text>
+<!-- lanes derive from it -->
+<path d="M415 268 C400 236 392 226 386 216" fill="none" marker-end="url(#arrS1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M465 268 L465 216" fill="none" marker-end="url(#arrS1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M515 268 C530 236 538 226 544 216" fill="none" marker-end="url(#arrS1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="32" rx="7" stroke="var(--accent-2)" stroke-width="1.5" width="82" x="345" y="184"></rect>
+<text data-en="lane 1" data-zh="跑道 1" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="386" y="204">lane 1</text>
+<rect fill="var(--bg-surface)" height="32" rx="7" stroke="var(--accent-2)" stroke-width="1.5" width="82" x="424" y="184"></rect>
+<text data-en="lane 2" data-zh="跑道 2" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="204">lane 2</text>
+<rect fill="var(--bg-surface)" height="32" rx="7" stroke="var(--accent-2)" stroke-width="1.5" width="82" x="503" y="184"></rect>
+<text data-en="lane 3" data-zh="跑道 3" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="544" y="204">lane 3</text>
+<text data-en="boundaries = ownership edges" data-zh="边界 = 所有权边界" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="465" y="160">boundaries = ownership edges</text>
+<text data-en="nothing overlaps → nothing to arbitrate" data-zh="没有重叠 → 无需仲裁" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="465" y="140">nothing overlaps → nothing to arbitrate</text>
+<text data-en="split: derived, not decided" data-zh="拆分：推导而来，不是拍板决定" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="108" fill-opacity="0.9">split: derived, not decided</text>
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="310" x2="310" y1="44" y2="320"></line>
+</svg>
+<p class="diagram-caption" data-en="On the left, the usual order: pick a split axis first, leave the merge as glue to figure out later, and inherit arbitrary conflicts from arbitrary boundaries. On the right, the inverted order: design the merged artifact — its schema and its ownership regions — and the lanes derive from it. The boundaries between lanes stop being decisions about work and become edges of the ownership map. Nothing overlaps, so nothing needs to be arbitrated." data-zh="左边，是通常的顺序：先挑一条拆分轴，把合并留作以后再想的胶水，然后从任意边界继承任意冲突。右边，是反转后的顺序：先设计合并后的产物——它的 schema 和所有权分区——跑道由它推导而来。跑道之间的边界不再是对工作的决策，而成为所有权地图的边。没有重叠，便无需仲裁。">On the left, the usual order: pick a split axis first, leave the merge as glue, inherit arbitrary conflicts. On the right, the inverted order: design the merged artifact and its ownership regions, and the lanes derive from it. Nothing overlaps, so nothing needs to be arbitrated.</p>
+</div>
+<p data-en="This also gives the honest test for whether a task should be parallelized at all. A task is parallelizable to the degree that its output space can be partitioned into regions that do not need to see each other while being written. A code migration partitioned by module qualifies: the interfaces between modules are contracts, stable across lanes, so each lane can work blind to the others. A research report partitioned by sub-question mostly qualifies, if the sub-questions are genuinely independent. A strategy memo does not qualify: every paragraph needs to agree with every other paragraph, the output space is one tightly-coupled region, and splitting it just manufactures disagreement that someone then has to reconcile. For tightly-coupled tasks, the winning architecture is not more lanes — it is one lane with better context, or a sequence of lanes where each builds on the last. Parallelism is not a speed knob. It is a fit between the shape of the task and the shape of the output, and forcing it where it does not fit costs more in reconciliation than it saves in wall-clock." data-zh="这也给出了一项任务到底该不该并行的诚实检验标准：一个任务的可并行程度，等于它的输出空间能被划分成多少「在写入期间无需看到彼此」的区域。按模块切分的代码迁移是合格的：模块之间的接口是契约，在各条跑道上稳定不变，于是每条跑道可以无视其他跑道独立工作。按子问题切分的研究报告大体合格——只要子问题真的相互独立。战略备忘录不合格：每一段都需要与每一段一致，输出空间是一整块紧耦合区域，把它切开只会制造分歧，然后还得有人去调和。对于紧耦合的任务，能赢的架构不是更多跑道，而是一条带更好上下文的跑道，或者一条跑道接一条跑道的串行接力。并行不是一个速度旋钮。它是任务形状与输出形状之间的适配关系，在不适配的地方强行并行，调和的代价会超过墙钟时间省下的那点收益。">A task is parallelizable to the degree that its output space can be partitioned into regions that do not need to see each other while being written. A code migration by module qualifies. A strategy memo does not — every paragraph must agree with every other, and splitting it just manufactures disagreement someone must then reconcile.</p>
+<h3 data-en="The schema is the treaty" data-zh="Schema 就是条约">The schema is the treaty</h3>
+<p data-en="When parallel agents share an output schema with ownership rules, the schema does quiet diplomatic work. It is a treaty: each lane knows, before it starts, exactly what it owns and what it does not touch. Interfaces between regions are declared up front, so lanes agree on the shared vocabulary without ever communicating. And when a conflict does occur — a lane wrote outside its region, or two lanes disagree about a boundary value — the conflict surfaces at the level of a cell, not the level of an artifact. A cell-level conflict is a bug report: small, addressable, debuggable, with a location. An artifact-level conflict — two complete drafts of the same thing, pick one — is a war: no location, no diff small enough to reason about, and a human forced into the loop as the tiebreaker. The schema does not eliminate disagreement. It shrinks the blast radius of disagreement from the whole deliverable down to a coordinate, and that shrinkage is the entire difference between a parallel system a team can operate and one it can only babysit." data-zh="当并行智能体共享一个带所有权规则的输出 schema 时，这个 schema 在做安静的外交工作。它是一份条约：每条跑道在开跑之前就知道自己拥有什么、不碰什么。区域之间的接口被预先声明，于是各跑道在从未通信的情况下，对共享词汇达成了一致。而当冲突真的发生——一条跑道写出了自己的区域，或两条跑道在边界值上各执一词——冲突呈现在「格子」的层面，而不是「产物」的层面。格子级冲突是一份 bug 报告：小、可定位、可调试、有地址。产物级冲突——同一份东西的完整草稿各一份，二选一——是一场战争：没有地址，没有小到能推理的 diff，还被强行拉进一个人来当决胜裁判。schema 没有消灭分歧。它把分歧的爆炸半径，从整份交付物缩小到一个坐标，而这个缩小，正是一个团队「能运维」与「只能 babysit」的并行系统之间的全部差别。">When parallel agents share an output schema with ownership rules, the schema does quiet diplomatic work. It is a treaty: each lane knows what it owns before it starts. Conflicts surface at the level of a cell, not an artifact — a cell-level conflict is a bug report with a location; an artifact-level conflict is a war with a human forced in as the tiebreaker.</p>
+<p data-en="There is a cost asymmetry worth internalizing. Adjudication — routing a disagreement to a judge model or a human — requires re-establishing the full context of both lanes: what they read, what they built, why they disagreed. It is a fresh context window per conflict, and the cost grows with the size of the disagreement. Structural merge — a union over disjoint schema regions — requires a dictionary update. It is O(1) in the size of the outputs, and O(0) in the number of disagreements, because there are none to process. Teams that parallelize aggressively without a schema pay the adjudication cost over and over, and usually conclude that parallel agents are unreliable. Teams that parallelize with a schema pay almost nothing at the merge, and conclude the opposite. Both teams are describing their own merge policy and calling it a property of the technology. The technology has many properties. The merge policy is not one of them — it is the part the builders own, and the part that decides everything about how the parallel half feels from the outside: a system that composes, or a system that argues with itself and needs a grown-up to break the tie." data-zh="有一个值得内化的成本不对称。裁决——把分歧交给一个裁判模型或一个人——需要重建两条跑道的全部上下文：它们读了什么、建了什么、为什么意见不合。这是每场冲突一个全新的上下文窗口，成本随分歧规模增长。结构化合并——对互不重叠的 schema 区域求并集——只需要一次字典更新。它相对输出规模是 O(1)，相对分歧数量是 O(0)，因为根本没有分歧要处理。没有 schema 而激进并行的团队，一次又一次地支付裁决成本，然后得出结论：并行智能体不可靠。带着 schema 并行的团队，在合并处几乎什么都不用付，然后得出相反的结论。两个团队都在描述自己的合并策略，却把它称为这项技术的属性。这项技术有很多属性。合并策略不是其中之一——它是建造者所拥有的那部分，也是决定并行这一半在外界眼中是什么手感的那部分：一个会组合的系统，还是一个跟自己吵架、需要大人来打破平局的系统。">Adjudication — routing a disagreement to a judge or a human — re-establishes the full context of both lanes. It is a fresh context window per conflict. Structural merge is a dictionary update — O(1) in the size of outputs, O(0) in disagreements. Teams without a schema pay adjudication costs repeatedly and conclude parallel agents are unreliable. Teams with a schema conclude the opposite. Both are describing their own merge policy and calling it a property of the technology.</p>
+<p data-en="So before the next fan-out, run the check in order. Can the merged artifact be given a schema? Can that schema be partitioned into regions that do not reference each other while being written? If yes, assign ownership, draw the lanes along the ownership edges, and let the merge be a union. If no, do not split the task — spend the effort on one better-prepared lane instead, or a sequence of them. And whatever else happens, never accept a merge policy that nobody chose. A race condition is not an architecture. It is the absence of one, wearing the clothes of throughput. The split was always the easy half. The merge is the half that decides whether the parallelism was real or whether it was just three agents generating work for a fourth one — the human — to do at the end." data-zh="所以在下一次 fan-out 之前，按顺序跑一遍检查。合并后的产物能给出一个 schema 吗？这个 schema 能被划分成写入期间互不引用的区域吗？如果能，就分配所有权、沿所有权边界画跑道、让合并是一次求并集。如果不能，就别拆这个任务——把精力花在一条准备更充分的跑道上，或者一条接力序列上。而无论发生什么，永远不要接受一个没人选过的合并策略。竞态条件不是架构。它是架构的缺席，穿着吞吐量的外衣。拆分从来是容易的那一半。合并，才是决定这次并行是真并行、还是三个智能体在替第四个智能体——那个最后收拾残局的人——生成工作的那一半。">So before the next fan-out, run the check in order. Can the merged artifact be given a schema, and can that schema be partitioned into regions that do not reference each other while being written? If yes, assign ownership and let the merge be a union. If no, do not split the task. And whatever else happens, never accept a merge policy nobody chose. A race condition is not an architecture — it is the absence of one, wearing the clothes of throughput.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
