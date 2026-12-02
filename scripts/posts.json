@@ -1,5 +1,14 @@
 [
 {
+  "date": "2026-12-03",
+  "slug": "retries-are-opinions",
+  "title_en": "Retries Are Opinions",
+  "title_zh": "重试，即立场",
+  "read_time": 9,
+  "excerpt_en": "Every agent loop fails, and what the harness does next is its most revealing code. A retry policy is an encoded belief about which layer is at fault — transient failures deserve retries, deterministic ones deserve escalation, and semantic ones need a validator just to become visible. Classify before retrying, fence every side effect with idempotency, and let the retry budget state its claim out loud.",
+  "excerpt_zh": "每个智能体循环都会失败，而 harness 接下来做什么，是它最能暴露真相的代码。重试策略是一条被编码的信念——关于哪一层出了错：暂时性失败值得重试，确定性失败应该上抛，语义性失败需要校验器才能显形。先分类再重试，用幂等性给每个副作用加栅栏，让重试预算把它的主张大声说出来。"
+},
+{
   "date": "2026-12-02",
   "slug": "the-merge-is-the-hard-half",
   "title_en": "The Merge Is the Hard Half",

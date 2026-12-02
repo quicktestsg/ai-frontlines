@@ -70,6 +70,19 @@
             </div>
 
                     <div class="post-item fade-in">
+            <a href="posts/2026-12-03-retries-are-opinions.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 3, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="Retries Are Opinions" data-zh="重试，即立场">Retries Are Opinions</h2>
+                <p class="post-excerpt" data-en="Every agent loop fails, and what the harness does next is its most revealing code. A retry policy is an encoded belief about which layer is at fault — transient failures deserve retries, deterministic ones deserve escalation, and semantic ones need a validator just to become visible. Classify before retrying, fence every side effect with idempotency, and let the retry budget state its claim out loud." data-zh="每个智能体循环都会失败，而 harness 接下来做什么，是它最能暴露真相的代码。重试策略是一条被编码的信念——关于哪一层出了错：暂时性失败值得重试，确定性失败应该上抛，语义性失败需要校验器才能显形。先分类再重试，用幂等性给每个副作用加栅栏，让重试预算把它的主张大声说出来。">Every agent loop fails, and what the harness does next is its most revealing code. A retry policy is an encoded belief about which layer is at fault — transient failures deserve retries,.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-02-the-merge-is-the-hard-half.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 2, 2026</span>
@@ -108,19 +121,6 @@
             </a>
         </div>
 
-        <div class="post-item fade-in">
-            <a href="posts/2026-11-29-speculation-is-a-harness-feature.html" class="post-item-inner">
-                <div class="post-meta">
-                    <span class="post-date">November 29, 2026</span>
-                    <span class="post-dot"></span>
-                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
-                </div>
-                <h2 class="post-title" data-en="Speculation Is a Harness Feature, Not a Model Trick" data-zh="「投机」是 Harness 的特性，不是模型的技巧">Speculation Is a Harness Feature, Not a Model Trick</h2>
-                <p class="post-excerpt" data-en="Every agent loop is a serial pipeline pretending to be parallel — the model thinks while tools sit idle, and only the harness can see the wasted clock. The fix is older than language models: guess cheap, verify expensive, commit what survives. Governed by one number (the acceptance rate) and one safety law (speculate only on what can be rolled back), speculation turns prefetching and model cascades into first-class correctness work." data-zh="每条智能体循环都是一个伪装成并行的串行流水线——模型思考时工具在闲置，而唯有 harness 看得见被浪费的时钟。解法比语言模型古老：便宜地猜，昂贵地验，只提交幸存的部分。由一个数字（接受率）与一条安全法则（只对可回滚之物投机）管辖，投机把预取与模型级联变成一等的正确性工程。">Every agent loop is a serial pipeline pretending to be parallel — the model thinks while tools sit idle, and only the harness can see the wasted clock. The fix is older than language models: guess.</p>
-                <span class="post-arrow">→</span>
-            </a>
-        </div>
-
         </div>
 
         <div class="preview-section">
@@ -134,6 +134,123 @@
             <div class="news-list">
 
                         <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Anthropic<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@AnthropicAI · Dec 3</span>
+                </div>
+                <span class="news-badge" style="background:#D4A574">Anthropic</span>
+            </div>
+            <div class="tweet-body" data-en="How is AI use connected to people’s wellbeing?
+
+We ran a paid observational study that surveyed ~2,000 Claude users about their life satisfaction, capabilities, relationships, and self-knowledge. Then we followed up with ~600 of them six months later and compared their answers" data-zh="AI 的使用与人们的幸福感有何关联？我们开展了一项付费观察研究，调查约 2,000 名 Claude 用户的生活满意度、能力、人际关系与自我认知，并在六个月后回访其中约 600 人，对比他们的答案。">How is AI use connected to people’s wellbeing?
+
+We ran a paid observational study that surveyed ~2,000 Claude users about their life satisfaction, capabilities, relationships, and self-knowledge. Then we followed up with ~600 of them six months later and compared their answers</div>
+            <div class="tweet-footer">
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    983
+                </a>
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1695024885070737408/-M-HSH5P_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Google DeepMind</span>
+                    <span class="tweet-handle">@GoogleDeepMind · Dec 3</span>
+                </div>
+                <span class="news-badge" style="background:#4285F4">Google</span>
+            </div>
+            <div class="tweet-body" data-en="We’re releasing two new Gemini Audio models:
+
+🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks.
+
+🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. https://t.co/SnIh3XvMrY" data-zh="我们发布两款全新 Gemini 语音模型：Gemini 4 Live——快速自然的语音对话，并可选思考模式处理复杂任务；Gemini 4 Live Translate——覆盖 70+ 种语言，更快速、更准确的实时口语翻译。">We’re releasing two new Gemini Audio models:
+
+🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks.
+
+🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. https://t.co/SnIh3XvMrY</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYjKM8EXIAAD36p.jpg">
+            <img src="https://pbs.twimg.com/media/HYjKM8EXIAAD36p.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    2.6K
+                </a>
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@OpenAI · Dec 2</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide.
+
+Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.
+
+Rolling out now in ChatGPT.
+
+https://t.co/us2OBydGs3 https://t.co/bWkD4T198c" data-zh="Dots 现已面向全球 Plus、Pro、Business 和 Enterprise 计划开放——是的，包括欧盟、英国、冰岛、挪威、瑞士和列支敦士登。正在 ChatGPT 中陆续推出。">Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide.
+
+Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.
+
+Rolling out now in ChatGPT.
+
+https://t.co/us2OBydGs3 https://t.co/bWkD4T198c</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYipmHoawAAqYaN.jpg">
+            <img src="https://pbs.twimg.com/media/HYipmHoawAAqYaN.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    11.9K
+                </a>
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
             <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/1970775077181411328/W8XKaUIh_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
@@ -169,97 +286,6 @@ Stronger performance with the Loop Transformer architecture. Pricing remains the
             </div>
         </article>
 
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@OpenAI · Dec 2</span>
-                </div>
-                <span class="news-badge" style="background:#10A37F">OpenAI</span>
-            </div>
-            <div class="tweet-body" data-en="GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use. 
-
-To help security teams put those capabilities to work, we&#x27;re funding up to $25 million in AWS credits for cyber use cases in essential-services sectors, as part of our" data-zh="GPT-6.2 Cyber 是 OpenAI 全新模型，具备前所未有的网络安全能力和更高效的 token 利用。为帮助安全团队将能力落地，OpenAI 将面向关键服务领域的网络安全用例提供最高 2500 万美元的 AWS 抵扣额度，早期访问通道涵盖 OpenAI API、Codex 和 Amazon Bedrock。">GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use. 
-
-To help security teams put those capabilities to work, we&#x27;re funding up to $25 million in AWS credits for cyber use cases in essential-services sectors, as part of our</div>
-            <div class="tweet-footer">
-                <a href="https://x.com/OpenAI/status/2127923202923860274" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/OpenAI/status/2127923202923860274" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/OpenAI/status/2127923202923860274" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    3.4K
-                </a>
-                <a href="https://x.com/OpenAI/status/2127923202923860274" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/2064231947149377536/Ab70PxT5_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">Qwen<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@Alibaba_Qwen · Dec 2</span>
-                </div>
-                <span class="news-badge" style="background:#FF6B35">Qwen</span>
-            </div>
-            <div class="tweet-body" data-en="Qwen3.8-27B earned 13000+ likes in its first month, a new Hub record. We are grateful to all the developers for building with us! Thank you <a href=&quot;https://x.com/ClementDelangue&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@ClementDelangue</a> and the <a href=&quot;https://x.com/huggingface&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@huggingface</a> team. 🤗" data-zh="Qwen3.8-27B 上线首月收获 13000+ 点赞，创下 Hugging Face Hub 新纪录。感谢所有开发者与我们一同构建！谢谢 <a href=&quot;https://x.com/ClementDelangue&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@ClementDelangue</a> 和 <a href=&quot;https://x.com/huggingface&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@huggingface</a> 团队 🤗">Qwen3.8-27B earned 13000+ likes in its first month, a new Hub record. We are grateful to all the developers for building with us! Thank you <a href="https://x.com/ClementDelangue" target="_blank" rel="noopener">@ClementDelangue</a> and the <a href="https://x.com/huggingface" target="_blank" rel="noopener">@huggingface</a> team. 🤗</div>
-            <div class="tweet-footer">
-                <a href="https://x.com/Alibaba_Qwen/status/2127795835341840412" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/Alibaba_Qwen/status/2127795835341840412" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/Alibaba_Qwen/status/2127795835341840412" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    608
-                </a>
-                <a href="https://x.com/Alibaba_Qwen/status/2127795835341840412" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/2064231947149377536/Ab70PxT5_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">Qwen<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@Alibaba_Qwen · Dec 2</span>
-                </div>
-                <span class="news-badge" style="background:#FF6B35">Qwen</span>
-            </div>
-            <div class="tweet-body" data-en="Speech synthesis model Qwen-Audio-3.1-TTS-Plus has ranked #1 on both the Provider Voices and Controlled Voice leaderboards, excelling in native voice synthesis and voice cloning. Try it out! 🎙️" data-zh="语音合成模型 Qwen-Audio-3.1-TTS-Plus 在 Provider Voices 与 Controlled Voice 两个榜单上均排名第一，原生语音合成与声音克隆表现突出。快来体验！🎙️">Speech synthesis model Qwen-Audio-3.1-TTS-Plus has ranked #1 on both the Provider Voices and Controlled Voice leaderboards, excelling in native voice synthesis and voice cloning. Try it out! 🎙️</div>
-            <div class="tweet-footer">
-                <a href="https://x.com/Alibaba_Qwen/status/2127794931947516291" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/Alibaba_Qwen/status/2127794931947516291" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/Alibaba_Qwen/status/2127794931947516291" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    322
-                </a>
-                <a href="https://x.com/Alibaba_Qwen/status/2127794931947516291" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
             </div>
         </div>
     </section>
@@ -268,6 +294,19 @@ To help security teams put those capabilities to work, we&#x27;re funding up to 
     <section class="post-list tab-pane" id="pane-blog">
 
                 <div class="post-item fade-in">
+            <a href="posts/2026-12-03-retries-are-opinions.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 3, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="Retries Are Opinions" data-zh="重试，即立场">Retries Are Opinions</h2>
+                <p class="post-excerpt" data-en="Every agent loop fails, and what the harness does next is its most revealing code. A retry policy is an encoded belief about which layer is at fault — transient failures deserve retries, deterministic ones deserve escalation, and semantic ones need a validator just to become visible. Classify before retrying, fence every side effect with idempotency, and let the retry budget state its claim out loud." data-zh="每个智能体循环都会失败，而 harness 接下来做什么，是它最能暴露真相的代码。重试策略是一条被编码的信念——关于哪一层出了错：暂时性失败值得重试，确定性失败应该上抛，语义性失败需要校验器才能显形。先分类再重试，用幂等性给每个副作用加栅栏，让重试预算把它的主张大声说出来。">Every agent loop fails, and what the harness does next is its most revealing code. A retry policy is an encoded belief about which layer is at fault — transient failures deserve retries,.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-02-the-merge-is-the-hard-half.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 2, 2026</span>
@@ -1874,6 +1913,123 @@ To help security teams put those capabilities to work, we&#x27;re funding up to 
         <div class="news-list">
 
                     <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Anthropic<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@AnthropicAI · Dec 3</span>
+                </div>
+                <span class="news-badge" style="background:#D4A574">Anthropic</span>
+            </div>
+            <div class="tweet-body" data-en="How is AI use connected to people’s wellbeing?
+
+We ran a paid observational study that surveyed ~2,000 Claude users about their life satisfaction, capabilities, relationships, and self-knowledge. Then we followed up with ~600 of them six months later and compared their answers" data-zh="AI 的使用与人们的幸福感有何关联？我们开展了一项付费观察研究，调查约 2,000 名 Claude 用户的生活满意度、能力、人际关系与自我认知，并在六个月后回访其中约 600 人，对比他们的答案。">How is AI use connected to people’s wellbeing?
+
+We ran a paid observational study that surveyed ~2,000 Claude users about their life satisfaction, capabilities, relationships, and self-knowledge. Then we followed up with ~600 of them six months later and compared their answers</div>
+            <div class="tweet-footer">
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    983
+                </a>
+                <a href="https://x.com/AnthropicAI/status/2128191064435802542" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1695024885070737408/-M-HSH5P_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Google DeepMind</span>
+                    <span class="tweet-handle">@GoogleDeepMind · Dec 3</span>
+                </div>
+                <span class="news-badge" style="background:#4285F4">Google</span>
+            </div>
+            <div class="tweet-body" data-en="We’re releasing two new Gemini Audio models:
+
+🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks.
+
+🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. https://t.co/SnIh3XvMrY" data-zh="我们发布两款全新 Gemini 语音模型：Gemini 4 Live——快速自然的语音对话，并可选思考模式处理复杂任务；Gemini 4 Live Translate——覆盖 70+ 种语言，更快速、更准确的实时口语翻译。">We’re releasing two new Gemini Audio models:
+
+🔵 Gemini 4 Live: Fast, natural voice conversations, plus optional thinking for complex tasks.
+
+🔵 Gemini 4 Live Translate: Quicker, more accurate spoken translation across 70+ languages. https://t.co/SnIh3XvMrY</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYjKM8EXIAAD36p.jpg">
+            <img src="https://pbs.twimg.com/media/HYjKM8EXIAAD36p.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    2.6K
+                </a>
+                <a href="https://x.com/GoogleDeepMind/status/2128176059686248660" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@OpenAI · Dec 2</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide.
+
+Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.
+
+Rolling out now in ChatGPT.
+
+https://t.co/us2OBydGs3 https://t.co/bWkD4T198c" data-zh="Dots 现已面向全球 Plus、Pro、Business 和 Enterprise 计划开放——是的，包括欧盟、英国、冰岛、挪威、瑞士和列支敦士登。正在 ChatGPT 中陆续推出。">Dots are now included in Plus, Pro, Business, and Enterprise plans worldwide.
+
+Yes, even for the EU, the UK, Iceland, Norway, Switzerland, and Liechtenstein.
+
+Rolling out now in ChatGPT.
+
+https://t.co/us2OBydGs3 https://t.co/bWkD4T198c</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HYipmHoawAAqYaN.jpg">
+            <img src="https://pbs.twimg.com/media/HYipmHoawAAqYaN.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    11.9K
+                </a>
+                <a href="https://x.com/OpenAI/status/2128136924430991456" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
             <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/1970775077181411328/W8XKaUIh_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">

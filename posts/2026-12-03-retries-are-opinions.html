@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Retries Are Opinions — AI Frontlines</title>
+<meta content="Every agent loop fails. What the harness does in the next second is the most revealing code it owns: retry the call, escalate the failure, or pretend nothing happened. A retry policy is not plumbing. It is an encoded belief about which layer is at fault — and most systems encode a belief nobody ever wrote down." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 3, 2026" data-zh="2026年12月3日">December 3, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Retries Are Opinions" data-zh="重试，即立场">Retries Are Opinions</h1>
+<p class="post-header-deck" data-en="Every agent loop fails eventually. A tool times out, a model returns malformed JSON, a rate limit bites. What the harness does in the next second is the most revealing code in the whole system: retry the call, escalate the failure, or quietly continue as if nothing happened. A retry policy is not plumbing. It is an encoded belief about which layer is at fault — and in most harnesses, that belief was never written down by anyone. It was defaulted into existence by a decorator in a dependency." data-zh="每个智能体循环终有失败的时候。工具超时、模型返回畸形 JSON、限流咬一口。接下来的那一秒钟里 harness 做什么，是整个系统里最能暴露真相的代码：重试这次调用、把失败往上抛、还是装作无事发生悄悄继续。重试策略不是管道胶水。它是一条被编码的信念——关于「哪一层出了错」的判断。而在大多数 harness 里，这条信念从来没有人写下来过。它是被某个依赖库里的装饰器，默认出来的。">Every agent loop fails eventually. What the harness does in the next second is the most revealing code in the whole system. A retry policy is not plumbing — it is an encoded belief about which layer is at fault, and in most harnesses that belief was defaulted into existence.</p>
+</header>
+<article class="post-body">
+<p data-en="Look at any production agent loop and count the layers: the network, the model provider, the model itself, the tool shim, the tool's backend, the harness glue between them. When a step fails, the failure arrives as an exception or a bad output, and it carries almost no information about where it came from. The harness has to guess. The guess is usually invisible — it lives in a retry decorator with exponential backoff and jitter, applied uniformly to everything, copied from a blog post about microservices. And that uniformity is the tell. Retrying a flaky network hop and retrying a model that confidently returned the wrong answer are completely different operations. Treating them identically is not neutrality. It is an opinion — a claim that all failures are equally transient — and it is almost always wrong." data-zh="看任何一个生产环境的智能体循环，数一数层次：网络、模型服务商、模型本身、工具封装、工具背后的后端、以及把它们粘在一起的 harness 胶水层。当某一步失败，失败以异常或坏输出的形式到达，却几乎不携带任何关于自己来自哪一层的信息。harness 必须去猜。这个猜测通常不可见——它住在一个带指数退避和抖动的重试装饰器里，被均匀地套在所有东西上，从一篇讲微服务的博客抄来。而这种均匀性本身就是破绽。重试一个抽风的网络跳转，和重试一个自信地给出错误答案的模型，是两种完全不同的操作。把它们同等对待不是中立。它是一种立场——主张所有失败都同样是暂时性的——而它几乎总是错的。">Look at any production agent loop and count the layers: network, provider, model, tool shim, tool backend, harness glue. A failure arrives carrying almost no information about where it came from, and the harness has to guess. The guess usually lives in a retry decorator with exponential backoff, applied uniformly to everything. Retrying a flaky network hop and retrying a model that confidently returned the wrong answer are completely different operations. Treating them identically is not neutrality — it is an opinion, and it is almost always wrong.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 400" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrR1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrR2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrR3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="ONE FAILURE, THREE VERDICTS" data-zh="同一次失败，三种裁决" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ONE FAILURE, THREE VERDICTS</text>
+<!-- failure source -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="150" x="235" y="44"></rect>
+<text data-en="step failed" data-zh="步骤失败" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="310" y="66">step failed</text>
+<!-- classification node -->
+<path d="M310 78 L310 96" fill="none" marker-end="url(#arrR1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="30" rx="7" stroke="var(--accent-2)" stroke-width="1.5" width="110" x="255" y="98"></rect>
+<text data-en="what broke?" data-zh="坏在哪一层？" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="118">what broke?</text>
+<!-- three branches -->
+<path d="M255 128 C170 150 120 160 100 182" fill="none" marker-end="url(#arrR2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M310 128 L310 182" fill="none" marker-end="url(#arrR1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<path d="M365 128 C450 150 500 160 520 182" fill="none" marker-end="url(#arrR3)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- branch 1: transient -->
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent)" stroke-width="1.5" width="120" x="52" y="184"></rect>
+<text data-en="transient" data-zh="暂时性" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="112" y="204">transient</text>
+<text data-en="timeout · 503 · flux" data-zh="超时 · 503 · 抖动" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="112" y="222">timeout · 503 · flux</text>
+<!-- branch 2: config -->
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="120" x="250" y="184"></rect>
+<text data-en="deterministic" data-zh="确定性" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="204">deterministic</text>
+<text data-en="401 · schema · bug" data-zh="401 · schema · 缺陷" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="222">401 · schema · bug</text>
+<!-- branch 3: semantic -->
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="448" y="184"></rect>
+<text data-en="semantic" data-zh="语义性" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="508" y="204">semantic</text>
+<text data-en="wrong, no error" data-zh="错了，但无报错" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="508" y="222">wrong, no error</text>
+<!-- verdicts -->
+<path d="M112 236 L112 262" fill="none" marker-end="url(#arrR2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M310 236 L310 262" fill="none" marker-end="url(#arrR1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<path d="M508 236 L508 262" fill="none" marker-end="url(#arrR3)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="40" rx="9" stroke="var(--accent)" stroke-width="2" width="130" x="47" y="264"></rect>
+<text data-en="RETRY" data-zh="重试" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="112" y="280">RETRY</text>
+<text data-en="fresh attempt helps" data-zh="新一次尝试有用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="112" y="296">fresh attempt helps</text>
+<rect fill="var(--bg-surface)" height="40" rx="9" stroke="var(--text-tertiary)" stroke-width="1.5" width="130" x="245" y="264"></rect>
+<text data-en="ESCALATE" data-zh="上抛" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="280">ESCALATE</text>
+<text data-en="retry = same result" data-zh="重试 = 同样结果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="296">retry = same result</text>
+<rect fill="var(--accent-dim)" height="40" rx="9" stroke="var(--accent-3)" stroke-width="2" width="130" x="443" y="264"></rect>
+<text data-en="RE-SAMPLE?" data-zh="重新采样？" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="508" y="280">RE-SAMPLE?</text>
+<text data-en="a bet, not a fix" data-zh="是下注，不是修复" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="508" y="296">a bet, not a fix</text>
+<!-- bottom caption inside svg -->
+<text data-en="the retry decorator collapses all three into one branch" data-zh="重试装饰器把三者折叠成了同一个分支" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="340">the retry decorator collapses all three into one branch</text>
+<text data-en="backoff does not know what it is backing off from" data-zh="退避并不知道自己在对什么退避" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="364">backoff does not know what it is backing off from</text>
+</svg>
+<p class="diagram-caption" data-en="A failure can be transient (the world hiccuped), deterministic (the request is wrong and will stay wrong), or semantic (no error at all — the answer is simply not true). Only the first deserves an unchanged retry. The second deserves escalation, and the third is not even visible to error handling. The universal retry decorator routes all three down the same branch, which is why agent loops can spend minutes and dollars re-executing a request that was never going to succeed." data-zh="一次失败可能是暂时性的（世界打了个嗝）、确定性的（请求本身错了，而且会一直错下去）、或语义性的（压根没有报错——只是答案不对）。只有第一种值得原样重试。第二种应该上抛，而第三种在错误处理的眼里根本不存在。万能重试装饰器把三者送进同一个分支，这正是智能体循环能花掉几分钟和几美元、去反复执行一个永远不会成功的请求的原因。">A failure can be transient, deterministic, or semantic. Only the first deserves an unchanged retry. The second deserves escalation, and the third is not even visible to error handling. The universal retry decorator routes all three down the same branch.</p>
+</div>
+<h3 data-en="Retry is resample. Replay is waste." data-zh="重试是重新采样；重放是浪费。">Retry is resample. Replay is waste.</h3>
+<p data-en="The distinction worth building on is this: a model call is stochastic, a tool call usually is not. Retrying a stochastic call is drawing a new sample from a distribution — the second attempt is genuinely different from the first, and for tasks where the model is near the boundary of its ability, resampling is a legitimate strategy. This is the mechanic underneath self-consistency voting: run the loop three times, keep what agrees. A retry of a model call is not a repair. It is a second draw, and it should be treated as one — logged as a sample, not silently overwritten as the truth. Retrying a deterministic tool call is the opposite: an exact replay. The same request, the same bug, the same 401, arriving again after a polite exponential delay. The backoff interval does not negotiate with a stack trace. A deterministic failure repeated N times is not persistence; it is a loop that has stopped reading its own errors." data-zh="值得据此构建的区别是：模型调用是随机的，而工具调用通常不是。重试一次随机调用，是从一个分布里再抽一个样本——第二次尝试与第一次确实不同，而且在模型接近自身能力边界的任务上，重采样是正当策略。这正是 self-consistency 投票背后的机制：循环跑三次，保留达成共识的部分。对模型调用的重试不是修复，而是第二次抽取，也应当被如此对待——记为一个样本，而不是被无声覆盖成真相。重试一个确定性工具调用则恰恰相反：一次精确重放。同样的请求、同样的缺陷、同样的 401，在一段礼貌的指数延迟之后再次到达。退避间隔不会和 stack trace 谈判。一个被重复 N 次的确定性失败不叫锲而不舍；它叫一个不再阅读自身错误信息的循环。">A model call is stochastic; a tool call usually is not. Retrying a stochastic call is drawing a new sample — legitimate, even valuable, near the boundary of model ability. Retrying a deterministic tool call is an exact replay: same request, same bug, same 401. Backoff does not negotiate with a stack trace. A deterministic failure repeated N times is not persistence — it is a loop that has stopped reading its own errors.</p>
+<p data-en="The interesting trap sits in between: semantic failures dressed as successes. The model returns well-formed JSON, the tool returns HTTP 200, and the step is wrong — the fact is stale, the price is from the wrong region, the file path points at a directory that was renamed. Error handling never fires, because nothing errored. A harness that only retries on exceptions is blind to its most dangerous failure class, the one where the loop confidently continues and the damage compounds downstream. The defense is not more retries. It is validators — cheap, executable checks that convert wrongness into an error, so the failure becomes visible and classifiable at all. Before a retry policy can have an opinion, something has to make the failure legible. Most harnesses skip that step, and their retry decorator sits there, idle, while the loop poisons itself at full speed." data-zh="真正有意思的陷阱在两者之间：穿着成功外衣的语义性失败。模型返回了格式完好的 JSON，工具返回了 HTTP 200，而这一步是错的——事实是陈旧的，价格取错了地区，文件路径指向一个已被改名的目录。错误处理从未触发，因为什么都没有报错。只在异常时重试的 harness，对最危险的失败类型是瞎的——那一类循环自信地继续、损害在下游不断复利的失败。防御手段不是更多重试，而是校验器——便宜的、可执行的检查，把「错」转换成一个 error，让失败至少变得可见、可归类。在一个重试策略能够拥有立场之前，得先有什么东西让失败变得可读。大多数 harness 跳过了这一步，于是它们的重试装饰器闲坐在那里，而循环全速地毒害自己。">The interesting trap sits in between: semantic failures dressed as successes. The model returns well-formed JSON, the tool returns HTTP 200, and the step is wrong. Error handling never fires, because nothing errored. A harness that only retries on exceptions is blind to its most dangerous failure class. The defense is not more retries — it is validators that convert wrongness into an error, so the failure becomes classifiable at all.</p>
+<h3 data-en="The side-effect fence" data-zh="副作用栅栏">The side-effect fence</h3>
+<p data-en="Retries are safe only where the failed step left no trace. The moment a step has side effects, retrying it stops being an availability decision and becomes a correctness decision, because the retry re-executes the effect. The canonical example never changes: an email tool that succeeded on the backend but timed out on the response. The exception says retry; the world says the mail already went. A blind retry sends it twice. Multiply by a loop that runs thousands of steps a day and the system is now spamming, double-charging, and creating duplicate records as a function of its own unreliability — the flakier the network, the more damage the retry policy does. This is why idempotency is not a backend nicety in agent systems; it is the load-bearing wall of the retry architecture. Idempotency keys on every mutating tool, operation tags the agent can pass through, backends that deduplicate. Where an effect cannot be made idempotent, the fence has to move: the harness must confirm state before re-issuing — query first, then act, never assume the failure means nothing happened." data-zh="重试只在失败步骤没有留下痕迹的地方是安全的。一旦步骤带有副作用，重试它就不再是可用性决策，而变成了正确性决策——因为重试会把效果再执行一遍。那个经典例子从未变过：一个邮件工具在后端成功了，却在返回响应时超时。异常说要重试；世界说邮件已经发出。盲重试，它就发了两遍。乘以一个每天跑几千步的循环，这个系统就开始随自身的不稳定而发垃圾邮件、重复扣款、制造重复记录——网络越抽风，重试策略造成的损害越大。这就是为什么在智能体系统里，幂等性不是后端的锦上添花；它是重试架构的承重墙。每个会改状态的工具都上幂等键，智能体能透传的操作标签，会去重的后端。当一个效果无法被做成幂等时，栅栏必须挪位置：harness 在重新发起之前必须先确认状态——先查询，再行动，永远不要假设「失败等于什么都没发生」。">Retries are safe only where the failed step left no trace. The moment a step has side effects, retrying re-executes the effect. The canonical example: an email tool that succeeded on the backend but timed out on the response. The exception says retry; the world says the mail already went. Idempotency is not a backend nicety in agent systems — it is the load-bearing wall of the retry architecture.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrF1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrF2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="WHERE THE EFFECT LIVES" data-zh="效果发生在哪一侧" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="24">WHERE THE EFFECT LIVES</text>
+<!-- left scenario: blind retry -->
+<text data-en="blind retry" data-zh="盲重试" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="160" y="54">blind retry</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--text-tertiary)" stroke-width="1.5" width="86" x="117" y="64"></rect>
+<text data-en="agent step" data-zh="智能体步骤" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="160" y="84">agent step</text>
+<path d="M160 94 L160 118" fill="none" marker-end="url(#arrF1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="106" x="107" y="120"></rect>
+<text data-en="send email →" data-zh="发送邮件 →" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="160" y="138">send email →</text>
+<text data-en="timeout on reply" data-zh="响应超时" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="160" y="150">timeout on reply</text>
+<path d="M160 154 L160 176" fill="none" marker-end="url(#arrF1)" stroke-dasharray="4,3" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="exception → retry" data-zh="异常 → 重试" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="170">exception → retry</text>
+<rect fill="var(--accent-dim)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="2" width="106" x="107" y="178"></rect>
+<text data-en="sent ×2" data-zh="已发送 ×2" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="160" y="200">sent ×2</text>
+<text data-en="customer gets the mail twice" data-zh="客户收到两封邮件" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="160" y="234">customer gets the mail twice</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="310" x2="310" y1="44" y2="300"></line>
+<!-- right scenario: fenced retry -->
+<text data-en="fenced retry" data-zh="带栅栏的重试" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="460" y="54">fenced retry</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--text-tertiary)" stroke-width="1.5" width="86" x="417" y="64"></rect>
+<text data-en="agent step" data-zh="智能体步骤" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="460" y="84">agent step</text>
+<path d="M460 94 L460 118" fill="none" marker-end="url(#arrF2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="34" rx="7" stroke="var(--accent)" stroke-width="2" width="116" x="402" y="120"></rect>
+<text data-en="idempotency key" data-zh="幂等键" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="460" y="138">idempotency key</text>
+<text data-en="key = intent-hash" data-zh="key = 意图哈希" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="460" y="150">key = intent-hash</text>
+<path d="M460 154 L460 176" fill="none" marker-end="url(#arrF2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="106" x="407" y="178"></rect>
+<text data-en="backend" data-zh="后端" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="460" y="196">backend</text>
+<text data-en="dedupe on key" data-zh="按键去重" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="460" y="208">dedupe on key</text>
+<rect fill="var(--accent-dim)" height="34" rx="7" stroke="var(--accent)" stroke-width="2" width="106" x="407" y="222"></rect>
+<text data-en="sent ×1" data-zh="已发送 ×1" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="460" y="244">sent ×1</text>
+<text data-en="retry arrives, effect does not" data-zh="重试到达，效果不会" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="460" y="262">retry arrives, effect does not</text>
+<text data-en="the fence converts a replay into a no-op" data-zh="栅栏把一次重放转换成一个 no-op" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="316">the fence converts a replay into a no-op</text>
+</svg>
+<p class="diagram-caption" data-en="Left: the tool's backend succeeded but the response timed out, the exception handler retries, and the effect executes twice — the retry policy has manufactured a correctness bug out of a network blip. Right: the same flow behind an idempotency fence. The retry arrives at the backend, the key matches, and the effect is a no-op. The harness is free to retry aggressively precisely because the fence guarantees that replays cannot multiply effects." data-zh="左边：工具后端已成功，但响应超时，异常处理器发起重试，效果被执行两次——重试策略把一次网络抖动亲手制造成了一个正确性缺陷。右边：同样的流程，放在幂等栅栏之后。重试到达后端，键匹配成功，效果是一次 no-op。harness 之所以可以放心地激进重试，恰恰因为栅栏保证了重放不会让效果翻倍。">Left: the backend succeeded, the response timed out, the retry re-executes the effect — the retry policy has manufactured a correctness bug out of a network blip. Right: the same flow behind an idempotency fence. The retry arrives, the key matches, and the effect is a no-op.</p>
+</div>
+<h3 data-en="The budget is the diagnosis" data-zh="预算就是诊断">The budget is the diagnosis</h3>
+<p data-en="Once failures are classified and effects are fenced, the remaining design surface is the retry budget — how many attempts, at what backoff, spent where. This is where the opinion becomes visible, because a budget is an allocation, and allocations encode beliefs. A loop that grants a model call five retries and a tool call one is asserting that the model is flaky and the tools are solid. A loop that grants everything three retries with fixed backoff is asserting nothing, which is itself an assertion: that the system was never profiled. The honest approach is to spend the budget where the failure actually lives, which requires knowing where the failure actually lives, which requires the loop to record its failures with enough fidelity to classify them. Retry counts by failure class, per layer, over time. That table is the diagnosis. It says the provider's 429s cluster at the top of the hour, the tool's auth token expires every forty minutes, the model's malformed-JSON rate triples when the context passes 150K. Each of those wants a different response — pacing, refresh, and compaction respectively — and none of them is 'more backoff.'" data-zh="当失败被分类、效果被栅栏拦住之后，剩下的设计面就是重试预算——多少次尝试、什么退避曲线、花在哪里。这正是立场变得可见的地方，因为预算是一种分配，而分配编码了信念。一个给模型调用五次重试、给工具调用一次的循环，是在断言「模型不稳定、工具很可靠」。一个给所有东西三次重试、固定退避的循环，什么也没断言——而这本身就是一种断言：这个系统从未被剖析过。诚实的做法是把预算花在失败真正所在的地方，而这需要先知道失败真正在哪，也就需要循环以足够的保真度记录自己的失败。按失败类别、按层次、随时间统计的重试计数表。那张表就是诊断。它说服务商的 429 聚集在整点，工具的 auth token 每四十分钟过期一次，模型的畸形 JSON 比率在上下文超过 150K 后翻三倍。它们各自想要不同的应对——分别是配速、刷新和压缩——而它们中没有一个是「更多退避」。">Once failures are classified and effects are fenced, the remaining design surface is the retry budget. A budget is an allocation, and allocations encode beliefs: a loop that grants model calls five retries and tool calls one is asserting that the model is flaky and the tools are solid. A loop that grants everything the same fixed backoff is asserting that the system was never profiled.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrB1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="WHAT THE BUDGET SAYS ABOUT THE SYSTEM" data-zh="预算透露了它对系统的看法" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="24">WHAT THE BUDGET SAYS ABOUT THE SYSTEM</text>
+<!-- axis -->
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="70" x2="70" y1="50" y2="240"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="70" x2="600" y1="240" y2="240"></line>
+<text data-en="retry share" data-zh="重试占比" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="38" y="150" transform="rotate(-90 38 150)">retry share</text>
+<!-- naive stack -->
+<text data-en="naive: uniform ×3" data-zh="天真：一律 ×3" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="180" y="56">naive: uniform ×3</text>
+<rect fill="var(--accent-3)" fill-opacity="0.55" height="60" rx="4" width="36" x="100" y="180"></rect>
+<rect fill="var(--accent-3)" fill-opacity="0.55" height="60" rx="4" width="36" x="140" y="180"></rect>
+<rect fill="var(--accent-3)" fill-opacity="0.55" height="60" rx="4" width="36" x="180" y="180"></rect>
+<text data-en="net" data-zh="网络" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="118" y="254">net</text>
+<text data-en="model" data-zh="模型" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="158" y="254">model</text>
+<text data-en="tools" data-zh="工具" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="198" y="254">tools</text>
+<text data-en="belief: none was chosen" data-zh="信念：从未被选择" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="158" y="278">belief: none was chosen</text>
+<!-- profiled stack -->
+<text data-en="profiled: by failure class" data-zh="剖析后：按失败类别" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="450" y="56">profiled: by failure class</text>
+<rect fill="var(--accent)" fill-opacity="0.75" height="20" rx="4" width="36" x="380" y="220"></rect>
+<rect fill="var(--accent-2)" fill-opacity="0.75" height="120" rx="4" width="36" x="420" y="120"></rect>
+<rect fill="var(--accent-3)" fill-opacity="0.4" height="40" rx="4" width="36" x="460" y="200"></rect>
+<text data-en="net 2%" data-zh="网络 2%" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="398" y="254">net 2%</text>
+<text data-en="model 70%" data-zh="模型 70%" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="438" y="254">model 70%</text>
+<text data-en="tools 12%" data-zh="工具 12%" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="478" y="254">tools 12%</text>
+<text data-en="belief: resampling pays near the model's edge" data-zh="信念：在模型能力边缘，重采样有价值" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="450" y="278">belief: resampling pays near the model's edge</text>
+<!-- arrow between stacks -->
+<path d="M250 150 C300 130 320 120 360 130" fill="none" marker-end="url(#arrB1)" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="5,3"></path>
+<text data-en="profile the failures first" data-zh="先给失败做画像" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="305" y="110">profile the failures first</text>
+</svg>
+<p class="diagram-caption" data-en="Left: the uniform policy — every layer gets the same three retries, which reads as fairness but is actually the absence of a model. Right: a budget allocated after profiling, where the failures actually live. In this hypothetical loop, most retry-worthy failures are stochastic model behavior, so most of the budget goes there as deliberate resampling; the network is reliable and gets almost none; tools get a small slice fenced by idempotency. The shape of the budget is a claim about the system, and the claim can be wrong — which is exactly why it should be written down, and tested, instead of inherited from a decorator." data-zh="左边：均匀策略——每一层都得到同样的三次重试，看似公平，实则是模型的缺席。右边：先剖析、再按失败真实所在分配的预算。在这个假想循环里，大多数值得重试的失败是随机的模型行为，于是预算大头作为有意的重采样放在那里；网络很可靠，几乎不给；工具拿一小块，用幂等栅栏围住。预算的形状是一条关于系统的断言，而断言可能是错的——这恰恰是它应该被写下来、被测试，而不是从装饰器里继承的原因。">Left: the uniform policy — every layer gets the same three retries, which reads as fairness but is actually the absence of a model. Right: a budget allocated after profiling, where the failures actually live. The shape of the budget is a claim about the system — and the claim can be wrong, which is exactly why it should be written down and tested.</p>
+</div>
+<p data-en="There is a final symmetry worth naming. A retry policy is a theory of the system's failure modes, executed thousands of times a day. Theories should be cheap to test and expensive to hold by accident. The test is embarrassingly simple: inject each failure class deliberately — a timeout, a 401, a stale-but-plausible answer — and watch what the loop does. If the timeout gets retried and the 401 gets retried too, the loop is paying to relearn its own configuration every time. If the plausible-wrong answer sails through untouched, the loop has no theory of its most dangerous failure at all. Five minutes of fault injection will surface more architecture than an afternoon of reading the code, because the retry paths are where the harness's unexamined assumptions go to execute themselves. Opinions are fine in a system. Silent ones, running in a tight loop with a budget attached, are not." data-zh="还有一层最后的对称关系值得点破。重试策略是关于系统失败模式的一个理论，每天被执行成千上万次。理论应当测起来便宜、凭直觉长期持有很昂贵。测试简单得令人尴尬：故意注入每一种失败类型——一个超时、一个 401、一个陈旧却貌似合理的答案——然后观察循环做什么。如果超时被重试，401 也被重试，这个循环就在为「每次都重新发现自己的配置」付费。如果貌似合理的错误答案毫发无损地穿过，这个循环对自己最危险的失败压根没有理论。五分钟的故障注入，能比一下午读代码暴露更多架构，因为重试路径正是 harness 里那些未经检验的假设去执行它们自己的地方。系统里有观点没问题。无声的观点，带着预算在紧凑循环里狂奔，才是问题。">A retry policy is a theory of the system's failure modes, executed thousands of times a day. The test is simple: inject each failure class deliberately and watch what the loop does. If the 401 gets retried alongside the timeout, the loop is paying to relearn its own configuration. If the plausible-wrong answer sails through, the loop has no theory of its most dangerous failure at all.</p>
+<p data-en="So the practice, condensed: classify before retrying — transient gets a retry, deterministic gets an escalation, semantic gets a validator that makes it visible. Fence every effect that mutates the world, so a replay can never multiply. Profile the failures before sizing the budget, and let the allocation state its claim out loud where it can be argued with. And run the fault injections on schedule, because drift is real: providers change, tools change, context lengths grow, and last quarter's opinion about where failures live is now quietly wrong. A retry is never just a retry. It is a vote on what broke — and a system that casts the same vote every time, regardless of the evidence, is not resilient. It is just repetitive." data-zh="所以，把实践浓缩成几句：先分类再重试——暂时性给重试，确定性给上抛，语义性给一个让它显形的校验器。给每一个改变世界的操作加上栅栏，让重放永远无法翻倍。先剖析失败再定预算，让分配把它的主张大声说出来，大声到可以被反驳。并且定期跑故障注入，因为漂移是真实的：服务商会变、工具会变、上下文长度在增长，上个季度关于失败住在哪里的立场，此刻已经悄悄错了。一次重试从来不只是一次重试。它是关于「什么坏了」的一张选票——而一个无视证据、每次都投同一票的系统，不叫有韧性。它只是机械重复。">Classify before retrying: transient gets a retry, deterministic gets an escalation, semantic gets a validator that makes it visible. Fence every mutating effect. Profile the failures before sizing the budget, and let the allocation state its claim out loud. Run the fault injections on schedule, because last quarter's opinion about where failures live is now quietly wrong. A retry is never just a retry — it is a vote on what broke.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
