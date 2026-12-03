@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Warm Path — AI Frontlines</title>
+<meta content="An agent's first run pays full price for every token. The second run should pay pennies — but only if the harness was designed for it. Prompt-cache affinity, stable prefixes, and session routing are not infrastructure niceties. They are the difference between a system that gets cheaper as it runs and one that pays cold-start prices forever." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 4, 2026" data-zh="2026年12月4日">December 4, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Warm Path" data-zh="热路径">The Warm Path</h1>
+<p class="post-header-deck" data-en="Every provider now discounts cached prefix tokens by an order of magnitude — and most agent systems collect that discount approximately never. The reason is not the cache. It is the harness. An agent loop that reorders its context between turns, routes requests to whatever replica answers first, and rebuilds its system prompt per call is engineered to be cold on every single step. Cold is a design, just not a deliberate one. The deliberate alternative is a warm path: a context layout that puts stable things first, a router that treats cache affinity as a first-class scheduling signal, and a budget that recognizes the second run of anything as a different product than the first." data-zh="各家服务商如今都把缓存命中的前缀 token 打到一折——而大多数智能体系统几乎从未领到过这笔折扣。原因不在缓存，而在 harness。一个在轮次之间重排上下文、把请求发给「谁先空闲发给谁」的副本、每次调用都重拼 system prompt 的智能体循环，是被设计成每一步都冷的。冷是一种设计——只是不是有意的设计。有意的替代方案是一条热路径：把稳定内容排在最前面的上下文布局、把缓存亲和当作一等调度信号的路由器、以及一个承认「任何事情的第二次运行都是另一种产品」的预算。">Every provider discounts cached prefix tokens by an order of magnitude — and most agent systems collect that discount approximately never. The reason is not the cache. It is the harness.</p>
+</header>
+<article class="post-body">
+<p data-en="The mechanics are worth stating plainly, because they are newer than most architecture diagrams assume. When a model processes a prompt, the attention computation for every token depends on every token before it. That dependency structure is exactly why long prompts are expensive — and exactly why they are cacheable. The key-value tensors computed for a given prefix do not change if the prefix does not change. Providers caught on: identical prefixes can be held in memory and reused, and the reuse is sold back at a tenth of the price or less, sometimes with faster time-to-first-token as well. The precondition is brutal in its simplicity: the prefix must match, byte for byte, from position zero. One changed character at position 400 invalidates everything after position 400. The cache is a prefix tree, and an agent loop that mutates the front of its context is pruning that tree on every turn." data-zh="这些机制值得直白地讲清楚，因为它比大多数架构图所假设的要新。模型处理一个 prompt 时，每个 token 的 attention 计算都依赖于它之前的每一个 token。正是这种依赖结构让长 prompt 变得昂贵——也正是它让缓存成为可能。为一个给定前缀算出的 key-value 张量，在前缀不变时也不变。服务商们想明白了这一点：相同的前缀可以驻留内存被复用，而这种复用会以一折甚至更低的价格卖回给你，有时还附赠更快的首 token 延迟。前提条件简单到残酷：前缀必须逐字节匹配，从第零位开始。第 400 位改一个字符，第 400 位之后的一切全部作废。缓存是一棵前缀树，而一个不断改动上下文开头的智能体循环，是在每一轮都修剪这棵树。">The KV tensors computed for a given prefix do not change if the prefix does not change. Providers sell that reuse back at a tenth of the price — with one brutal precondition: the prefix must match byte for byte, from position zero. The cache is a prefix tree, and an agent loop that mutates the front of its context prunes that tree on every turn.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 380" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrW1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrW2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrW3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="ONE PREFIX, TWO HARNESSES" data-zh="同一个前缀，两种 harness" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ONE PREFIX, TWO HARNESSES</text>
+<!-- left: cold harness -->
+<text data-en="cold harness" data-zh="冷 harness" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="160" y="56">cold harness</text>
+<rect fill="var(--bg-surface)" height="70" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="200" x="60" y="66"></rect>
+<rect fill="var(--accent-3)" fill-opacity="0.35" height="70" rx="8" width="60" x="60" y="66"></rect>
+<text data-en="timestamp" data-zh="时间戳" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="90" y="88">timestamp</text>
+<text data-en="moved to top" data-zh="被挪到开头" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="90" y="104">moved to top</text>
+<text data-en="system · tools · history" data-zh="系统 · 工具 · 历史" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="195" y="100">system · tools · history</text>
+<path d="M160 136 L160 162" fill="none" marker-end="url(#arrW3)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="46" rx="9" stroke="var(--accent-3)" stroke-width="2" width="140" x="90" y="164"></rect>
+<text data-en="CACHE MISS" data-zh="缓存未命中" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="160" y="184">CACHE MISS</text>
+<text data-en="byte 1 diverged" data-zh="第 1 个字节就分叉了" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="200">byte 1 diverged</text>
+<path d="M160 210 L160 234" fill="none" marker-end="url(#arrW3)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="40" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="140" x="90" y="236"></rect>
+<text data-en="full price ×N turns" data-zh="全价 × N 轮" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="160" y="256">full price ×N turns</text>
+<text data-en="no discount, ever" data-zh="永远没有折扣" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="160" y="270">no discount, ever</text>
+<text data-en="the clock rewrites the prefix every turn" data-zh="时钟每轮都重写前缀" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="322">the clock rewrites the prefix every turn</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="310" x2="310" y1="46" y2="330"></line>
+<!-- right: warm harness -->
+<text data-en="warm harness" data-zh="热 harness" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="460" y="56">warm harness</text>
+<rect fill="var(--bg-surface)" height="70" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="200" x="360" y="66"></rect>
+<rect fill="var(--accent)" fill-opacity="0.25" height="70" rx="8" width="130" x="360" y="66"></rect>
+<text data-en="frozen: system · tools · facts" data-zh="冻结：系统 · 工具 · 事实" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="425" y="100">frozen: system · tools · facts</text>
+<text data-en="appended only" data-zh="只追加" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="510" y="100">new turns</text>
+<path d="M460 136 L460 162" fill="none" marker-end="url(#arrW2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="46" rx="9" stroke="var(--accent)" stroke-width="2" width="140" x="390" y="164"></rect>
+<text data-en="CACHE HIT" data-zh="缓存命中" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="460" y="184">CACHE HIT</text>
+<text data-en="frozen prefix reused" data-zh="冻结前缀被复用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="200">frozen prefix reused</text>
+<path d="M460 210 L460 234" fill="none" marker-end="url(#arrW2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="40" rx="9" stroke="var(--accent)" stroke-width="1.5" width="140" x="390" y="236"></rect>
+<text data-en="~1/10 price ×N turns" data-zh="约 1/10 价格 × N 轮" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="460" y="256">~1/10 price ×N turns</text>
+<text data-en="discount compounds" data-zh="折扣随轮次复利" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="460" y="270">discount compounds</text>
+<text data-en="append-only turns keep the tree intact" data-zh="只追加的轮次让前缀树完好" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="322">append-only turns keep the tree intact</text>
+</svg>
+<p class="diagram-caption" data-en="Two harnesses, identical task, identical model. Left: the context is rebuilt per turn with volatile data — a timestamp, a shuffled tool list, a re-rendered summary — near the front, so the prefix diverges at byte one and the cache never engages. Every turn of a fifty-turn loop pays full prefill price. Right: the same content re-laid so everything stable sits at the front and everything volatile is appended at the end. The frozen prefix matches the previous turn's cache exactly, the hit rate approaches the fraction of tokens that are stable, and the effective price of the loop drops accordingly. Nothing about the model changed. The discount was purchased with layout discipline." data-zh="两个 harness，同样的任务，同样的模型。左边：上下文每轮被重建，且易变数据——时间戳、被打乱的工具列表、重新渲染的摘要——排在靠前的位置，于是前缀在第一个字节就分叉，缓存永远不启动。一个五十轮的循环，每一轮都支付全额 prefill 价格。右边：同样的内容被重新布局，一切稳定的排在前面，一切易变的追加在末尾。冻结前缀与上一轮的缓存完全一致，命中率趋近于稳定 token 的占比，循环的有效价格随之下降。模型没有任何改变。这笔折扣是用布局纪律买来的。">Left: volatile data near the front means the prefix diverges at byte one — every turn pays full prefill price. Right: stable content first, volatile content appended last. Nothing about the model changed. The discount was purchased with layout discipline.</p>
+</div>
+<h3 data-en="Stability zones" data-zh="稳定分区">Stability zones</h3>
+<p data-en="The design principle that falls out of this is a context layout ordered by rate of change, not by narrative importance. A useful mental model is three zones. The frozen zone: system prompt, tool schemas, retrieved reference documents, the task contract — bytes that are identical across every turn of the session and ideally across every session of the workload. The slow zone: the running summary, the distilled state, the decisions log — things that change, but change rarely, and can be versioned so that a change is a deliberate, expensive event rather than background churn. The volatile zone: the current tool outputs, the latest observations, the scratchpad — appended, never rewritten. The pathologies all live in violations of this order. A 'helpful' framework injects the current date and a UUID into the system prompt — frozen zone, position zero, guaranteed miss. A summarizer rewrites the history in place each turn — the slow zone churning every step, invalidating everything downstream of it. Each of these is a one-line convenience that quietly multiplies the cost of every subsequent call." data-zh="由此落地的设计原则是：上下文的排序依据应该是变化频率，而不是叙事重要性。一个好用的心智模型是三个分区。冻结区：system prompt、工具 schema、检索到的参考文档、任务契约——在一次会话的每一轮之间、理想情况下在整个工作负载的所有会话之间都逐字节相同的内容。慢速区：滚动摘要、蒸馏后的状态、决策日志——会变，但变得少，而且可以被版本化，让每次变更成为一次刻意而昂贵的事件，而不是背景噪音。易变区：当前的工具输出、最新的观察、草稿区——只追加，永不改写。所有病理都住在这套秩序的违反处。一个「贴心」的框架把当前日期和一个 UUID 注入 system prompt——冻结区，第零位，必然未命中。一个摘要器每轮就地重写历史——慢速区每步都在翻腾，把它下游的一切作废。这些都是一行代码的便利，却在悄悄乘上之后每一次调用的成本。">Order the context by rate of change, not narrative importance. Frozen zone: system prompt, tool schemas, reference documents — identical across turns. Slow zone: summaries and state, changing rarely and deliberately. Volatile zone: current observations, appended, never rewritten. The pathologies are all violations of this order — a timestamp in the system prompt, a summarizer rewriting history in place. Each is a one-line convenience that multiplies the cost of every subsequent call.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrZ1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE CONTEXT WINDOW, ORDERED BY RATE OF CHANGE" data-zh="上下文窗口：按变化频率排序" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE CONTEXT WINDOW, ORDERED BY RATE OF CHANGE</text>
+<!-- the three zones as horizontal bands -->
+<rect fill="var(--accent)" fill-opacity="0.22" height="64" rx="8" stroke="var(--accent)" stroke-width="1.5" width="440" x="70" y="46"></rect>
+<text data-en="FROZEN ZONE" data-zh="冻结区" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" letter-spacing="1" x="88" y="70">FROZEN ZONE</text>
+<text data-en="system · tool schemas · reference docs · task contract" data-zh="system · 工具 schema · 参考文档 · 任务契约" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="88" y="90">system · tool schemas · reference docs · task contract</text>
+<text data-en="changes: never · cache: permanent hit" data-zh="变化：从不 · 缓存：永久命中" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="88" y="104">changes: never · cache: permanent hit</text>
+<rect fill="var(--accent-2)" fill-opacity="0.18" height="64" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="440" x="70" y="118"></rect>
+<text data-en="SLOW ZONE" data-zh="慢速区" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" letter-spacing="1" x="88" y="142">SLOW ZONE</text>
+<text data-en="running summary · distilled state · decision log" data-zh="滚动摘要 · 蒸馏状态 · 决策日志" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="88" y="162">running summary · distilled state · decision log</text>
+<text data-en="changes: rarely, versioned, deliberately" data-zh="变化：很少，有版本，刻意为之" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="88" y="176">changes: rarely, versioned, deliberately</text>
+<rect fill="var(--accent-3)" fill-opacity="0.15" height="64" rx="8" stroke="var(--accent-3)" stroke-dasharray="4,3" stroke-width="1.5" width="440" x="70" y="190"></rect>
+<text data-en="VOLATILE ZONE" data-zh="易变区" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" letter-spacing="1" x="88" y="214">VOLATILE ZONE</text>
+<text data-en="current tool outputs · latest observations · scratchpad" data-zh="当前工具输出 · 最新观察 · 草稿区" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="88" y="234">current tool outputs · latest observations · scratchpad</text>
+<text data-en="changes: every turn · append-only, never rewritten" data-zh="变化：每轮 · 只追加，从不改写" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="88" y="248">changes: every turn · append-only, never rewritten</text>
+<!-- price gradient annotation -->
+<path d="M530 110 C560 130 560 190 530 210" fill="none" marker-end="url(#arrZ1)" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="5,3"></path>
+<text data-en="token price" data-zh="token 价格" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="565" y="144">token price</text>
+<text data-en="falls ↓" data-zh="下降 ↓" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="565" y="158">falls ↓</text>
+<text data-en="every byte rewritten near the front taxes every byte after it" data-zh="靠近前部每改写一个字节，都向它之后的每个字节征税" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="296">every byte rewritten near the front taxes every byte after it</text>
+</svg>
+<p class="diagram-caption" data-en="The context window as a stack of stability zones. The frozen zone is byte-identical across turns and sessions, so its cache value is permanent. The slow zone changes on an explicit, versioned cadence — a rewrite here is an event that gets scheduled and paid for knowingly. The volatile zone is where the loop actually lives, appended turn by turn. The economics run opposite to instinct: the cheapest tokens are the oldest ones, so every byte rewritten near the front of the context taxes every byte after it. A compaction pass that rewrites the summary in place at position 500K does more financial damage than a thousand appended observations at the tail." data-zh="把上下文窗口看作一叠稳定分区。冻结区在轮次与会话之间逐字节相同，所以它的缓存价值是永久的。慢速区按显式、有版本的节奏变化——在这里的一次重写是一个被排期、被明知付费的事件。易变区才是循环真正生活的地方，一轮一轮追加。这套经济学与直觉相反：最便宜的 token 是最老的 token，于是靠近前部每改写一个字节，都向它之后的每个字节征税。一次在 500K 位置就地重写摘要的压缩 pass，比在尾部追加一千条观察造成的经济损失更大。">The economics run opposite to instinct: the cheapest tokens are the oldest ones. A compaction pass that rewrites the summary in place at position 500K does more financial damage than a thousand appended observations at the tail.</p>
+</div>
+<h3 data-en="Affinity is routing" data-zh="亲和即路由">Affinity is routing</h3>
+<p data-en="Layout discipline buys the hit; routing discipline collects it. A prefix cache is physical — the KV tensors live in the memory of one specific machine, and a request that lands elsewhere starts over. This makes the load balancer an economic instrument, not just an availability one. A round-robin or least-connections policy distributes a session's turns across every replica in the fleet, which is the same thing as distributing that session's cache value into the shredder. The alternative is affinity: hash the session, route to the node that holds its history, and treat a cache-bearing node as a warm resource with a real eviction story — because these caches are bounded, and a long-running agent fleet on small nodes will evict itself into coldness unless the scheduler knows what it is protecting. None of this is exotic. It is the same reasoning that kept sticky sessions alive in the stateful-server era, rediscovered because the state quietly moved back into the serving tier — it just happens to be attention keys now instead of shopping carts. The teams that internalized this treat a cache eviction on a hot session as an operational event worth alerting on. The teams that did not are paying full price while their dashboards show a perfectly healthy, perfectly cold fleet." data-zh="布局纪律买到命中，路由纪律才能兑现。前缀缓存是物理的——KV 张量住在某一台具体机器的内存里，落到别处的请求只能从头开始。这使负载均衡器成为一件经济工具，而不仅是可用性工具。轮询或最少连接策略会把一个会话的各轮分散到机群里的每个副本上，这等同于把该会话的缓存价值直接送进碎纸机。替代方案是亲和：对会话做哈希，路由到持有其历史的节点，并把携带缓存的节点当作一种有真实淘汰故事的热资源——因为这些缓存有上限，而一个跑在小节点上的长寿命智能体机群，若调度器不知道自己在保护什么，就会把自己淘汰成冷的。这些都不玄乎。它就是让有状态服务器时代的 sticky session 活到今天的同一套逻辑，只是被重新发现——因为状态悄悄搬回了服务层，只不过现在装的是 attention 键，而不是购物车。想通了这一点的团队，会把热点会话上的缓存淘汰当作值得告警的运维事件。没想通的那些团队，一边支付全价，一边看着仪表盘上一片健康、也一片冰冷的机群。">The load balancer is an economic instrument, not just an availability one. Round-robin distributes a session's cache value into the shredder. The alternative is affinity: hash the session, route to the node that holds its history, and alert when a hot session's cache gets evicted.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrA1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrA2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrA3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="TWO ROUTERS, SAME FLEET" data-zh="同样的机群，两种路由器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">TWO ROUTERS, SAME FLEET</text>
+<!-- left: round robin -->
+<text data-en="round-robin" data-zh="轮询" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="160" y="54">round-robin</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--text-tertiary)" stroke-width="1.5" width="120" x="100" y="62"></rect>
+<text data-en="turn 1 → node A" data-zh="第 1 轮 → 节点 A" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="160" y="84">turn 1 → node A</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--text-tertiary)" stroke-width="1.5" width="120" x="100" y="104"></rect>
+<text data-en="turn 2 → node B" data-zh="第 2 轮 → 节点 B" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="160" y="126">turn 2 → node B</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--text-tertiary)" stroke-width="1.5" width="120" x="100" y="146"></rect>
+<text data-en="turn 3 → node C" data-zh="第 3 轮 → 节点 C" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="160" y="168">turn 3 → node C</text>
+<path d="M160 180 L160 204" fill="none" marker-end="url(#arrA1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="42" rx="9" stroke="var(--accent-3)" stroke-width="2" width="150" x="85" y="206"></rect>
+<text data-en="three cold starts" data-zh="三次冷启动" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="160" y="226">three cold starts</text>
+<text data-en="cache built, never reused" data-zh="缓存建好了，从未被用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="242">cache built, never reused</text>
+<text data-en="perfectly balanced, perfectly cold" data-zh="完美均衡，也完美冰冷" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="160" y="290">perfectly balanced, perfectly cold</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="310" x2="310" y1="44" y2="320"></line>
+<!-- right: affinity -->
+<text data-en="session affinity" data-zh="会话亲和" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="460" y="54">session affinity</text>
+<rect fill="var(--accent-dim)" height="34" rx="7" stroke="var(--accent-2)" stroke-width="2" width="150" x="385" y="62"></rect>
+<text data-en="hash(session) = node A" data-zh="哈希(会话) = 节点 A" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="460" y="84">hash(session) = node A</text>
+<rect fill="var(--bg-surface)" height="84" rx="7" stroke="var(--accent)" stroke-width="1.5" width="150" x="385" y="104"></rect>
+<text data-en="turns 1 → N · node A" data-zh="第 1 → N 轮 · 节点 A" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="460" y="126">turns 1 → N · node A</text>
+<text data-en="turn 1: miss, builds cache" data-zh="第 1 轮：未命中，建缓存" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="146">turn 1: miss, builds cache</text>
+<text data-en="turns 2+: hit, ~1/10 price" data-zh="第 2 轮起：命中，约 1/10 价" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="164">turns 2+: hit, ~1/10 price</text>
+<path d="M460 188 L460 204" fill="none" marker-end="url(#arrA2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="42" rx="9" stroke="var(--accent)" stroke-width="2" width="150" x="385" y="206"></rect>
+<text data-en="one cold start, N-1 hits" data-zh="一次冷启动，N−1 次命中" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="460" y="226">one cold start, N-1 hits</text>
+<text data-en="the loop warms itself" data-zh="循环把自己跑热" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="242">the loop warms itself</text>
+<path d="M545 130 C580 100 580 60 545 46" fill="none" marker-end="url(#arrA3)" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<text data-en="eviction = alert" data-zh="淘汰 = 告警" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="565" y="96">eviction = alert</text>
+</svg>
+<p class="diagram-caption" data-en="Same fleet, same sessions, different routers. Left: round-robin load balancing sends each turn of a session to a different replica. Every replica dutifully builds the prefix cache for that session, and every subsequent turn lands somewhere else, so the value is written and never read — three cold starts for three turns, at full prefill cost, while the fleet reports excellent balance. Right: session affinity. The first turn pays the cold price and populates the cache; every following turn lands on the node that holds it and pays the discounted rate. Because caches are bounded, affinity must come with an eviction policy and an alert: a hot session knocked out of its cache is a silent tenfold price increase on the next turn, and a system that does not surface it will never learn why its costs spike." data-zh="同样的机群、同样的会话，不同的路由器。左边：轮询负载均衡把一个会话的每一轮发往不同副本。每个副本都尽职地为该会话建好前缀缓存，而之后的每一轮都落在别处——价值只写不读，三轮三次冷启动，全额 prefill 成本，机群却报告负载均衡非常优秀。右边：会话亲和。第一轮支付冷价并填充缓存；之后每一轮都落在持有它的节点上，按折扣价计费。由于缓存有上限，亲和必须配套淘汰策略与告警：一个被踢出缓存的热点会话，意味着下一轮悄然十倍涨价——不把它暴露出来的系统，永远不知道自己的成本为什么尖峰。">Round-robin writes the cache and never reads it — cold start every turn, while the fleet reports excellent balance. Affinity pays the cold price once, then collects. A hot session knocked out of its cache is a silent tenfold price increase on the next turn.</p>
+</div>
+<h3 data-en="Precompute the inevitable" data-zh="把必然预计算掉">Precompute the inevitable</h3>
+<p data-en="There is a third layer to the warm path that goes beyond caching what already happened: warming what is about to. An agent loop is repetitive by design — the same system prompt, the same tool schemas, the same retrieved corpus for a given workload. All of that can be precomputed before any user shows up, so the first request of the day is not the first request the cache has ever seen. Batch warmers that replay a representative prefix on schedule, before TTL expiry, keep the fleet's frozen zones resident around the clock. Tool output that is slow and stable — a schema dump, a price table, a repository map — can be rendered once and injected as immutable text rather than fetched per turn. And speculative preparation applies at the loop level too: the moment a step begins that will predictably require a large document in the next turn, the harness can request the prefill of that document's segment in parallel, overlapping retrieval latency with the current generation instead of serializing them. None of this makes the model smarter. It changes which fraction of the work the loop pays for twice — and the answer should trend toward zero in a system that runs the same shape of task every day." data-zh="热路径还有第三层，超越了「缓存已发生的事」：预热即将发生的事。智能体循环在设计上就是重复的——同一个 system prompt、同一套工具 schema、同一个工作负载对应同一个检索语料。这一切都可以在任何用户出现之前被预计算，让当天的第一个请求不是缓存见过的第一个请求。定时批量预热器在 TTL 到期之前回放一段代表性前缀，让整个机群的冻结区全天驻留。慢而稳定的工具输出——一份 schema dump、一张价格表、一幅仓库地图——可以渲染一次后作为不可变文本注入，而不是每轮现取。投机式准备在循环层面同样成立：当一步开始、且可预测地意味着下一轮将需要某份大文档时，harness 可以并行请求预填充该文档片段，把检索延迟与当前生成重叠起来，而不是把它们串行。这些都不会让模型更聪明。它改变的是「循环会为哪一部分工作付两次钱」——而在一个每天跑同样形状任务的系统里，这个比例应当趋向于零。">Batch warmers that replay a representative prefix before TTL expiry keep the fleet's frozen zones resident around the clock. Stable tool output can be rendered once and injected as immutable text. When a step predictably requires a large document next turn, prefill it in parallel and overlap retrieval with generation. None of this makes the model smarter — it changes which fraction of the work the loop pays for twice.</p>
+<p data-en="The resistance to all of this usually arrives dressed as engineering virtue: the layout is 'more flexible', the reordering is 'smarter context management', the per-request prompt assembly is 'cleaner abstraction'. Some of that is even true, and it is still the wrong trade. Flexibility that rewrites the prefix every turn is not flexibility in the places that matter — the frozen zone barely changes across a whole product's lifetime, and the volatile zone is appended anyway. What actually varies is the middle, and the middle can be versioned. The deeper point is that the warm path is a commitment device. It forces the design to declare, up front, what is stable and what is not — a declaration with value far beyond the discount. A team that cannot say which parts of its context are frozen does not really know what its agent's task contract is. Discovering that inability by reading a cache-metrics dashboard is a lot cheaper than discovering it by watching a fifty-turn loop explain a database schema to the model, in full, one more time, for the four-hundredth session in a row." data-zh="对这一切的抗阻，通常穿着工程美德的衣服到来：这样布局「更灵活」，重排是「更聪明的上下文管理」，每次请求现拼 prompt 是「更干净的抽象」。其中一些甚至是真的，但它仍然是错误的交易。每轮重写前缀的灵活性，并不是在要紧的地方灵活——冻结区在整个产品生命周期里都几乎不变，易变区本来就在尾部追加。真正变化的只有中间层，而中间层可以被版本化。更深的一层是：热路径是一种承诺机制。它强迫设计在一开始就声明，什么是稳定的、什么不是——这个声明的价值远超折扣本身。一个说不出自己上下文里哪些部分是冻结的团队，其实并不知道自己的智能体任务契约是什么。通过看缓存命中率仪表盘来发现这种无知，比眼睁睁看着一个五十轮的循环、在连续第 400 个会话里、再一次向模型完整讲解一遍数据库 schema，要便宜得多。">The resistance arrives dressed as engineering virtue: 'more flexible', 'smarter context management', 'cleaner abstraction'. But the frozen zone barely changes across a product's lifetime, and the volatile zone is appended anyway. The warm path is a commitment device — it forces the design to declare what is stable and what is not, and that declaration has value far beyond the discount.</p>
+<p data-en="Condensed, the practice: lay the context out in stability zones, with the immutable at the front and the volatile appended at the tail, and treat any rewrite near the front as a budgeted event. Pin the injected dynamism — dates, IDs, request tags — to the tail, where it invalidates nothing. Route by session hash so cache value follows the session, and alert on evictions of hot sessions, because they are silent price spikes. Warm the fleet on a schedule, precompute the stable tool output, overlap the prefetch with the generation. Then instrument it: cache hit rate by zone, price per turn over the life of a session, cold-start count per hundred turns. A system on the warm path gets cheaper and faster as it runs, which is the correct direction for a loop that executes the same shape of work a thousand times a day. A system on the cold path does the opposite — it pays the introduction price for every single conversation, forever, and calls that scale." data-zh="把实践浓缩：把上下文按稳定分区排布，不可变的在前、易变的追加在后，并把任何靠近前部的重写当作一次要记账的事件。把注入的动态项——日期、ID、请求标签——钉在尾部，那里什么也不会作废。按会话哈希路由，让缓存价值跟着会话走，并对热点会话的淘汰告警，因为那是无声的价格尖峰。按日程预热机群，预计算稳定的工具输出，把预取与生成重叠。然后给它装上仪表：按分区的缓存命中率、一个会话生命周期内的每轮价格、每百轮的冷启动次数。走在热路径上的系统，越跑越便宜、越跑越快——对一个每天执行一千次同形状工作的循环来说，这才是正确的方向。走在冷路径上的系统则相反——它为每一次对话永远支付初次见面价，然后把那叫做规模。">Lay the context out in stability zones. Pin injected dynamism to the tail. Route by session hash and alert on hot evictions. Warm the fleet on a schedule, precompute the stable output, overlap prefetch with generation. A system on the warm path gets cheaper and faster as it runs — a system on the cold path pays the introduction price for every conversation, forever, and calls that scale.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
