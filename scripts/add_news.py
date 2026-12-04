@@ -32,8 +32,7 @@ import build_index
 # Format: (url, label, badge_color)
 # Duplicate tweet IDs are automatically skipped.
 # Leave empty [] to just rebuild from existing cache.
-NEW_TWEETS = [
-]
+NEW_TWEETS = []
 
 
 # (list cleared after each run — add new tweets here before running)

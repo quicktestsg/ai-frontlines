@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Blast Radius Is a Design Parameter — AI Frontlines</title>
+<meta content="An agent holding the master key is one hallucination away from a production incident. The size of that explosion is decided at design time, not at failure time. Per-task credentials, reversibility gates, and privilege that decays over a run turn catastrophic failures into log lines." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 5, 2026" data-zh="2026年12月5日">December 5, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Blast Radius Is a Design Parameter" data-zh="爆炸半径是设计参数">Blast Radius Is a Design Parameter</h1>
+<p class="post-header-deck" data-en="Every postmortem of an agent-caused incident eventually reaches the same line, and it is never about the model. It is about the keys. An agent holding the master credential is one hallucinated plan away from a production incident, and the size of that explosion was decided months earlier, at design time, by whoever wired the credentials 'so it just works'. Blast radius is not fate. It is a parameter — and like every parameter, it can be tuned deliberately or inherited accidentally. The deliberate setting is knowable in advance: scope every credential to the task that needs it, make it expire, gate the irreversible actions behind ceremony, and let privilege decay as the run proceeds. The goal was never an agent that never fails. It is an agent whose failures are small." data-zh="每一份智能体事故复盘，最后都会落在同一行字上，而且永远不是关于模型——是关于钥匙。一个握着主凭证的智能体，距离一次生产事故只差一个幻觉出来的计划；而这场爆炸的当量，早在几个月前、在设计阶段、被那个「为了跑通」就把凭证接上的人定好了。爆炸半径不是命运，是一个参数——而参数要么被刻意调校，要么被无意继承。刻意的那一档是可以提前算出来的：把每张凭证收缩到需要它的那个任务，让它会过期，把不可逆动作关进仪式感的闸门，让权限随着运行一路衰减。目标从来不是造一个从不失败的智能体，而是造一个失败起来很小的智能体。">Every postmortem of an agent-caused incident reaches the same line, and it is never about the model. It is about the keys. The size of the explosion was decided at design time.</p>
+</header>
+<article class="post-body">
+<p data-en="The pattern is so common it deserves a name: identity laundering. A developer builds an agent, the agent needs to touch one table in one database, and the fastest path to a working demo is to hand it the developer's own connection string — the one with broad grants on the whole schema, the production account, the credentials that never expire. The demo works. The agent ships. Six weeks later the model, confidently mid-loop, decides the cleanest fix for a failing step is to drop and recreate a table, and the harness executes it, because nothing in the system was ever told the difference between 'the task' and 'everything the token can reach'. The interesting part is not that the model made a bad decision — models make bad decisions at a predictable rate, and harness engineering exists precisely because of that rate. The interesting part is that one bad decision was converted, by credential design, from a wasted turn into an outage. Same model, same plan, same loop. Different blast radius." data-zh="这个模式太常见了，值得起个名字：身份洗钱。开发者做了一个智能体，智能体需要碰某张库里的一张表，而通往能跑演示的最快路径，就是把自己那条连接串递给它——那条对整个 schema 有宽泛授权、连着生产账号、永不过期的凭证。演示成功了，智能体上线了。六周后，模型在循环中途信心满满地认定，修好那一步报错的最干净方式是把表删掉重建，而 harness 照做了，因为这个系统里从未有谁告诉过它「任务」与「这张凭证够得着的一切」之间的区别。有意思的不是模型做了个坏决定——模型以可预测的频率做坏决定，harness 工程正是为这个频率而存在的。有意思的是：一个坏决定，被凭证设计从「浪费一轮」升格成了「一次事故」。同样的模型、同样的计划、同样的循环，不同的爆炸半径。">A developer hands an agent the connection string with broad grants 'so it just works'. The demo works, the agent ships, and a hallucinated plan becomes an outage — because nothing told the system the difference between the task and everything the token can reach.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 380" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrB1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrB2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="ONE HALLUCINATION, TWO CREDENTIAL DESIGNS" data-zh="同一次幻觉，两种凭证设计" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ONE HALLUCINATION, TWO CREDENTIAL DESIGNS</text>
+<!-- left: master key -->
+<text data-en="inherited credential" data-zh="继承来的凭证" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="160" y="56">inherited credential</text>
+<rect fill="var(--bg-surface)" height="58" rx="9" stroke="var(--accent-3)" stroke-width="2" width="200" x="60" y="66"></rect>
+<text data-en="the operator's token" data-zh="运维者本人的 token" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="160" y="88">the operator's token</text>
+<text data-en="all tables · prod · never expires" data-zh="所有表 · 生产环境 · 永不过期" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="106">all tables · prod · never expires</text>
+<path d="M160 124 L160 150" fill="none" marker-end="url(#arrB1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="46" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="200" x="60" y="152"></rect>
+<text data-en="bad plan: DROP TABLE" data-zh="坏计划：DROP TABLE" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="160" y="172">bad plan: DROP TABLE</text>
+<text data-en="executes — nothing denies it" data-zh="被执行——无人拒绝" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="188">executes — nothing denies it</text>
+<path d="M160 198 L160 224" fill="none" marker-end="url(#arrB1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="64" rx="9" stroke="var(--accent-3)" stroke-width="2.5" width="200" x="60" y="226"></rect>
+<text data-en="OUTAGE" data-zh="事故" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle" x="160" y="250">OUTAGE</text>
+<text data-en="restore from backup · pager fires" data-zh="从备份恢复 · 电话报警" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="268">restore from backup · pager fires</text>
+<text data-en="audit log says: a human did it" data-zh="审计日志显示：是个人干的" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="160" y="290">audit log says: a human did it</text>
+<text data-en="the credential converted one bad step into an incident" data-zh="凭证把一步坏棋兑换成了一场事故" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="160" y="322">the credential converted one bad step into an incident</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="2,4" stroke-width="1" x1="310" x2="310" y1="46" y2="330"></line>
+<!-- right: minted token -->
+<text data-en="minted credential" data-zh="铸造出来的凭证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="460" y="56">minted credential</text>
+<rect fill="var(--bg-surface)" height="58" rx="9" stroke="var(--accent)" stroke-width="2" width="200" x="360" y="66"></rect>
+<text data-en="task token: SELECT on table X" data-zh="任务 token：仅 SELECT 表 X" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="460" y="88">task token: SELECT on table X</text>
+<text data-en="TTL 15 min · one purpose" data-zh="有效期 15 分钟 · 单一用途" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="106">TTL 15 min · one purpose</text>
+<path d="M460 124 L460 150" fill="none" marker-end="url(#arrB2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="46" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="200" x="360" y="152"></rect>
+<text data-en="same bad plan: DROP TABLE" data-zh="同样的坏计划：DROP TABLE" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="460" y="172">same bad plan: DROP TABLE</text>
+<text data-en="attempted — same model, same loop" data-zh="被尝试——同一模型，同一循环" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="188">attempted — same model, same loop</text>
+<path d="M460 198 L460 224" fill="none" marker-end="url(#arrB2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="64" rx="9" stroke="var(--accent)" stroke-width="2.5" width="200" x="360" y="226"></rect>
+<text data-en="DENIED" data-zh="被拒绝" fill="var(--accent)" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle" x="460" y="250">DENIED</text>
+<text data-en="scope violation → one log line" data-zh="越权 → 一行日志" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="268">scope violation → one log line</text>
+<text data-en="the loop retries with a saner plan" data-zh="循环带着更清醒的计划重试" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="460" y="290">the loop retries with a saner plan</text>
+<text data-en="the credential converted one bad step into a teaching moment" data-zh="凭证把一步坏棋兑换成了一次教训" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="460" y="322">the credential converted one bad step into a teaching moment</text>
+</svg>
+<p class="diagram-caption" data-en="The same model, the same hallucinated plan, the same loop — the only variable is what the credential allows. Left: the agent inherited the operator's broad token, so the bad plan executes and the failure is an outage, complete with an audit trail that blames a human. Right: the harness minted a task-scoped token before the step, so the same bad plan bounces off the scope boundary, gets logged, and becomes feedback the loop can self-correct on. The model's error rate did not change. The blast radius did, because blast radius is a property of the harness, not of the model." data-zh="同一个模型、同一个幻觉出来的计划、同一个循环——唯一的变量是这张凭证允许什么。左边：智能体继承了运维者的宽 token，坏计划直接执行，失败就是一场事故，审计日志还把锅记在某个人头上。右边：harness 在这一步之前铸造了一张限定任务的 token，同一个坏计划撞在权限边界上被弹回、被记录，变成循环可以自我修正的反馈。模型的出错率没有变，爆炸半径变了——因为爆炸半径是 harness 的属性，不是模型的。">The same model, the same hallucinated plan, the same loop — the only variable is what the credential allows. Left: the bad plan executes and the failure is an outage. Right: it bounces off the scope boundary and becomes feedback the loop can self-correct on.</p>
+</div>
+<h3 data-en="Mint, don't lend" data-zh="铸造，而不是出借">Mint, don't lend</h3>
+<p data-en="The principle that falls out of this is capability attenuation: the credential an agent holds at step N should be derived from the task at step N, not inherited from the human who launched the run. This is not a new idea — it is the difference between handing someone your house key and issuing them a hotel key card programmed for one room and three nights. The harness version has three properties worth engineering for. Narrow scope: one bucket, one table, one branch, one payment method — the token names the object of the task and nothing else. Short TTL: a credential that dies in fifteen minutes is a different asset class than one that lives forever; a leaked token with a clock on it is a bounded incident instead of an open one. Single purpose: the token carries the intent it was minted for, which means the audit log stops being a lie. When the agent acts on a borrowed human token, the log says a person did it. When it acts on a minted task token, the log says what was attempted, under whose authority, for which step, and whether the scope held. Attribution is not compliance decoration — it is the debugger for authority. A team that cannot answer 'which credential allowed this' in an incident is a team that will answer it in the postmortem, at the worst possible hourly rate." data-zh="由此落下的原则是能力衰减：智能体在第 N 步持有的凭证，应当从第 N 步的任务推导而来，而不是从发起运行的那个人那里继承。这不是什么新发明——它就是「把自家钥匙借给人」与「给人开一张只开一间房、只住三晚的房卡」之间的区别。harness 版本有三个值得为之工程的属性。窄范围：一个 bucket、一张表、一个分支、一种支付方式——token 点名任务的对象，仅此而已。短时效：十五分钟后自动死亡的凭证与永生的凭证是两种不同的资产类别；一张带倒计时的泄漏 token 是一起有界的故障，而不是一起敞开的故障。单一用途：token 身上刻着它被铸造时的意图，于是审计日志不再撒谎。智能体借人的 token 行事时，日志写的是某个人干的；用铸造的任务 token 行事时，日志写的是尝试了什么、凭什么权限、为哪一步、以及边界是否守住了。归因不是合规装饰——它是「权限」这个主题的调试器。一个在事故里答不出「是哪张凭证放行了这件事」的团队，最终会在复盘里回答这个问题，按最贵的费率。">The credential an agent holds at step N should be derived from the task at step N, not inherited from the human who launched the run. Narrow scope, short TTL, single purpose — and the audit log stops being a lie.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE ESCALATION LOOP: REQUEST, MINT, USE, DROP" data-zh="升级循环：请求 · 铸造 · 使用 · 丢弃" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE ESCALATION LOOP: REQUEST, MINT, USE, DROP</text>
+<!-- agent box -->
+<rect fill="var(--bg-surface)" height="70" rx="10" stroke="var(--text-secondary)" stroke-width="1.5" width="170" x="40" y="130"></rect>
+<text data-en="agent loop" data-zh="智能体循环" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="125" y="158">agent loop</text>
+<text data-en="holds nothing by default" data-zh="默认两手空空" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="125" y="178">holds nothing by default</text>
+<!-- request arrow -->
+<path d="M210 150 L268 150" fill="none" marker-end="url(#arrC1)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<text data-en="needs write" data-zh="需要写权限" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="239" y="140">needs write</text>
+<!-- policy box -->
+<rect fill="var(--accent-dim)" height="96" rx="10" stroke="var(--accent)" stroke-width="2" width="190" x="272" y="104"></rect>
+<text data-en="harness policy" data-zh="harness 策略" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="367" y="128">harness policy</text>
+<text data-en="mints task token:" data-zh="铸造任务 token：" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="367" y="146">mints task token:</text>
+<text data-en="write files/PR-482" data-zh="可写 files/PR-482" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="367" y="160">write files/PR-482</text>
+<text data-en="TTL 15 min · use once" data-zh="有效期 15 分钟 · 用一次" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="367" y="176">TTL 15 min · use once</text>
+<text data-en="reversible → auto-grant" data-zh="可逆 → 自动授予" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="367" y="192">reversible → auto-grant</text>
+<!-- use arrow -->
+<path d="M462 150 L510 150" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--accent)" stroke-width="1.5" width="80" x="512" y="118"></rect>
+<text data-en="tool" data-zh="工具" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="552" y="146">tool</text>
+<text data-en="git commit" data-zh="git 提交" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="552" y="164">git commit</text>
+<!-- drop arrow, back down -->
+<path d="M552 182 C552 260 430 275 300 250" fill="none" marker-end="url(#arrC2)" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,3"></path>
+<text data-en="token drops on use — or at TTL zero" data-zh="token 用后即弃——或到时即弃" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="420" y="300">token drops on use — or at TTL zero</text>
+<text data-en="the agent ends the step holding nothing again" data-zh="这一步结束时，智能体又两手空空" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="420" y="318">the agent ends the step holding nothing again</text>
+</svg>
+<p class="diagram-caption" data-en="The escalation loop, as a protocol rather than an afterthought. The agent starts with nothing. When a step needs a capability it does not hold, it says so explicitly — the request names the object and the action. The harness policy decides: reversible actions on in-scope objects are minted instantly, irreversible ones are gated (next section). The minted token is narrow, short-lived, and single-use. After the tool call completes, the token is dropped — by use, or by clock. Crucially, the privilege does not persist into the next step: the agent re-requests when it needs more, which means every grant is a fresh, logged decision instead of a standing entitlement. Authority in this system is a rental, not a property right." data-zh="把升级循环当作协议，而不是事后补丁。智能体起步时两手空空。当某一步需要它不持有的能力时，它必须明说——请求里点名对象与动作。harness 策略来裁决：对范围内对象的可逆动作即时铸造，不可逆的进闸门（下一节）。铸出的 token 窄、短命、一次性。工具调用结束后，token 即被丢弃——用完即弃，或到时即弃。关键在于，权限不会延续到下一步：需要更多时，智能体重新申请，于是每一次授予都是一个崭新的、被记录的决定，而不是一项长期特权。在这个系统里，权限是租的，不是产权。">The agent starts with nothing, requests capabilities by name, receives narrow single-use tokens, and drops them after the step. Every grant is a fresh, logged decision instead of a standing entitlement. Authority is a rental, not a property right.</p>
+</div>
+<h3 data-en="Reversibility is the currency" data-zh="可逆性才是硬通货">Reversibility is the currency</h3>
+<p data-en="The escalation policy needs a decision function, and the right one is not 'is this allowed?' but 'can it be undone?'. Reversibility is the axis that actually matters, because it converts failures from catastrophes into iterations. A git commit is reversible — the reflog exists, force-push exists, the object database keeps everything. A draft PR is reversible. A file edit in a working tree is reversible. These can be auto-granted, because a wrong one costs a cycle, not an outage. An email sent to a customer is not reversible. A payment is not. A merge to main, a row deleted from a production table, a secret rotated — these are one-way doors. The design rule: one-way doors demand ceremony. Dry-run first: the tool executes against a shadow of the real target and reports what would have happened, and the model learns to request that path by default because it is the cheapest one that returns information. Confirmation gates for the irreversible class, where the gate is a human for high blast radius and a deterministic validator for the rest. And a reversibility budget per run: an allowance of irreversible actions, where exceeding it requires an escalation with a stated reason, not a silent continuation. The teams that skip this usually argue the gates kill latency. They do cost latency — and they also mean the agent can be given real credentials instead of toy ones, because the failure mode that mattered is fenced. The trade is one second of confirmation per one-way door, against the ability to let the loop run unattended at all. That is not a close call." data-zh="升级策略需要一个判决函数，而正确的问法不是「这允许吗？」，而是「这能撤销吗？」。真正重要的轴是可逆性，因为它决定一次失败是灾难还是一次迭代。一次 git 提交是可逆的——reflog 在、force-push 在、对象库里什么都在。一份草稿 PR 是可逆的，工作区里的一处文件改动是可逆的。这些可以自动授予，因为错了只赔一轮循环，不赔一场事故。发给客户的一封邮件不可逆，一笔支付不可逆，一次合入主干、一行生产数据的删除、一次密钥轮换——这些是单向门。设计规则：单向门必须配仪式。先干跑：工具对着真实目标的影子副本执行，报告「本会发生什么」；模型会学着默认先走这条路，因为它是返回信息的最便宜路径。对不可逆这一类配上确认闸门——高爆炸半径的闸门是人，其余交给确定性校验器。再给每次运行配一笔可逆性预算：一定数量的不可逆动作额度，超出就要带着写明理由的升级申请，而不是默默继续。跳过这些的团队通常辩称闸门杀延迟。延迟确实会掉——但它也意味着智能体可以拿真凭证而不是玩具凭证，因为唯一要命的那种失败模式被围起来了。这笔交易是每扇单向门一秒钟的确认，换来让循环可以真正无人值守地跑。孰轻孰重，并不难算。">The right decision function is not 'is this allowed?' but 'can it be undone?'. Reversible actions cost a cycle when wrong; irreversible ones cost an outage. One-way doors demand ceremony: dry-run by default, confirmation gates, and a reversibility budget per run.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE TOOL SURFACE, CLASSIFIED BY UNDOABILITY" data-zh="按可撤销性分类的工具面" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE TOOL SURFACE, CLASSIFIED BY UNDOABILITY</text>
+<!-- quadrant grid -->
+<line stroke="var(--border)" stroke-width="1.5" x1="310" x2="310" y1="50" y2="300"></line>
+<line stroke="var(--border)" stroke-width="1.5" x1="70" x2="550" y1="175" y2="175"></line>
+<!-- top-left: reversible -->
+<rect fill="var(--accent)" fill-opacity="0.16" height="118" rx="8" stroke="var(--accent)" stroke-dasharray="4,3" stroke-width="1.5" width="230" x="78" y="54"></rect>
+<text data-en="REVERSIBLE" data-zh="可逆" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" x="92" y="76">REVERSIBLE</text>
+<text data-en="git commit · draft PR · file edit" data-zh="git 提交 · 草稿 PR · 文件编辑" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="92" y="94">git commit · draft PR · file edit</text>
+<text data-en="scratch deploy to staging" data-zh="向预发环境的临时部署" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="92" y="110">scratch deploy to staging</text>
+<text data-en="→ auto-grant" data-zh="→ 自动授予" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" x="92" y="136">→ auto-grant</text>
+<text data-en="a wrong one costs a cycle" data-zh="错了只赔一轮循环" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="92" y="154">a wrong one costs a cycle</text>
+<!-- top-right: irreversible -->
+<rect fill="var(--accent-3)" fill-opacity="0.14" height="118" rx="8" stroke="var(--accent-3)" stroke-width="2" width="230" x="312" y="54"></rect>
+<text data-en="ONE-WAY DOORS" data-zh="单向门" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" x="326" y="76">ONE-WAY DOORS</text>
+<text data-en="email to customer · payment" data-zh="发给客户的邮件 · 支付" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="326" y="94">email to customer · payment</text>
+<text data-en="merge to main · prod delete" data-zh="合入主干 · 生产删除" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="326" y="110">merge to main · prod delete</text>
+<text data-en="→ dry-run, then gate" data-zh="→ 先干跑，再过闸门" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" x="326" y="136">→ dry-run, then gate</text>
+<text data-en="a wrong one costs an outage" data-zh="错了赔一场事故" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="326" y="154">a wrong one costs an outage</text>
+<!-- bottom annotation band -->
+<rect fill="var(--bg-surface)" height="96" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="464" x="78" y="196"></rect>
+<text data-en="the budget line" data-zh="预算线" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" x="94" y="220">the budget line</text>
+<text data-en="per run: N irreversible actions allowed" data-zh="每次运行：允许 N 个不可逆动作" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="94" y="238">per run: N irreversible actions allowed</text>
+<text data-en="exceeding N requires escalation, stated reason" data-zh="超出 N 需升级申请并写明理由" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" x="94" y="254">exceeding N requires escalation, stated reason</text>
+<text data-en="a run burning its budget early is itself a signal" data-zh="预算早早烧完，本身就是信号" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-style="italic" x="94" y="274">a run burning its budget early is itself a signal</text>
+<text data-en="axis: not 'is this allowed?' — 'can it be undone?'" data-zh="坐标轴：不是「允许吗」，而是「能撤销吗」" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="330">axis: not 'is this allowed?' — 'can it be undone?'</text>
+</svg>
+<p class="diagram-caption" data-en="The tool surface classified by undoability. The reversible class — version-controlled edits, drafts, staging deployments — can be auto-granted, because a wrong action there costs a wasted cycle and returns information. The one-way doors — customer emails, payments, merges, production deletes — route through dry-run first and a confirmation gate second. Above both sits the budget: a per-run allowance of irreversible actions, where exceeding it forces an escalation with a stated reason. The budget is also an observability gift. A run that burns through three irreversible actions in its first ten steps is telling the harness something — about the plan, the task shape, or the model — and a system that tracks privilege spend can hear it." data-zh="把工具面按可撤销性分类。可逆这一类——受版本控制的编辑、草稿、预发部署——可以自动授予，因为在那里做错一件事只赔一轮循环，还能换回信息。单向门——客户邮件、支付、合入、生产删除——先走干跑、再过确认闸门。两者之上是预算：每次运行允许的不可逆动作额度，超出就必须带着写明理由的升级申请。这笔预算还是一份可观测性的礼物。一个在前十步就烧掉三个不可逆动作的运行，正在向 harness 诉说一些什么——关于计划、关于任务形状、或关于模型——而一个跟踪权限消耗的系统，听得见。">The reversible class can be auto-granted. One-way doors route through dry-run and a confirmation gate. Above both sits the per-run budget — and a run burning through it early is itself a signal worth listening to.</p>
+</div>
+<h3 data-en="Privilege should decay" data-zh="权限应当衰减">Privilege should decay</h3>
+<p data-en="There is a quieter failure mode than the stolen master key, and it lives inside perfectly well-intentioned runs: privilege creep. The agent needed write access once, at step three, to fix a config file. It keeps that access for four hundred more steps, through contexts it was never granted it for, because nothing in the harness ever takes a capability back. Most agent frameworks make this easy — permissions are session-scoped by default, granted at startup, held to the end. The result is that the blast radius of step 401 is set by the needs of step 3. The fix is to make privilege decay the default rather than the exception: tokens drop on use, expire on a clock, or narrow at milestones — a run that has finished its research phase has no business holding write tokens minted for it, and the state machine already knows the phase boundary. Applied honestly, this produces a counter-intuitive invariant worth aiming for: the agent should end the run holding less privilege than it started with. Not more, not the same — less. A system built that way fails downward: as the run proceeds and the stakes of each step fall, the worst remaining failure shrinks with it. The audit log completes the picture. Every mint, every grant, every scope violation, every drop — recorded as receipts. Not for the compliance officer, though she is welcome to them, but because 'which credential allowed this' is the first question of every incident, and the only system that can answer it in seconds is the one that minted the answer in advance." data-zh="还有一种比主钥失窃更安静的失败模式，它藏在动机完全良善的运行里：权限蔓延。智能体在第三步需要过一次写权限，去修一个配置文件。它把这份权限又握了四百步，穿过从未为它授予过权限的上下文，因为 harness 里从未有谁收回过能力。多数智能体框架让这一切轻而易举——权限默认按会话划分，启动时授予，握到结束。结果是第 401 步的爆炸半径，是由第 3 步的需求决定的。解法是让权限衰减成为默认而非例外：token 用后即弃、到时即弃，或在里程碑处收窄——一个已完成调研阶段的运行，没有任何理由继续持有为它铸造的写 token，而状态机本来就知道阶段边界在哪里。诚实执行的话，这会得到一个值得追求的反直觉不变式：智能体结束运行时持有的权限，应当少于开始时。不是更多，不是相同——是更少。这样构建的系统向下失败：随着运行推进、每一步的利害下降，剩余最坏失败的当量也随之缩小。审计日志补全了这幅图：每一次铸造、每一次授予、每一次越权、每一次丢弃——都作为回执被记录。不是为了合规官——虽然欢迎她来查——而是因为「哪张凭证放行了这件事」是每起事故的第一问，而能在几秒内回答它的，只有那个提前把答案铸造出来的系统。">Privilege creep: the agent needed write access once at step three and holds it for four hundred more. The fix makes decay the default — tokens drop on use, expire on clock, narrow at milestones. The invariant worth aiming for: the agent ends the run holding less privilege than it started with.</p>
+<p data-en="Condensed, the practice: never lend a human's credentials to a machine — mint narrow, short-lived, single-purpose tokens per step, so scope violations become log lines instead of incidents and the audit log tells the truth about who did what. Classify the tool surface by reversibility, not by permission lists: auto-grant what git can undo, route one-way doors through dry-run and a confirmation gate, and cap the irreversible class with a per-run budget that escalates loudly when exceeded. Make privilege decay — drop-on-use, TTL, milestone narrowing — and treat 'ends the run with less than it started' as a design invariant, not an accident. Then instrument it: grants per hundred steps, scope denials per run, privilege held at step N, irreversibles burned against budget. None of this makes the model smarter or the loop smarter. It changes the exchange rate between model error and real-world damage — and that rate, unlike the error rate, is entirely under the harness's control. The teams that treat it that way ship agents with real credentials and sleep through the failures. The teams that don't ship agents with toy credentials and wake up to find out why." data-zh="把实践浓缩：绝不把人的凭证借给机器——按步铸造窄范围、短时效、单一用途的 token，让越权变成一行日志而不是一起事故，让审计日志如实记录谁做了什么。按可逆性而不是权限清单来给工具面分类：git 能撤销的自动授予，单向门先干跑再过确认闸门，并给不可逆这一类配上每次运行的预算，超支就大声升级。让权限衰减——用后即弃、到时即弃、里程碑收窄——并把「结束时持有的权限少于开始时」当作设计不变式，而不是巧合。然后给它装上仪表：每百步的授予数、每次运行的越权数、第 N 步持有的权限量、预算消耗的不可逆数。这些都不会让模型更聪明，也不会让循环更聪明。它改变的是模型错误与现实损害之间的汇率——而这个汇率，与出错率不同，完全在 harness 的掌控之内。把它当回事的团队，给智能体发真凭证，失败时也睡得着。不当回事的团队，给智能体发玩具凭证，然后在某个凌晨醒来，想知道为什么。">Mint narrow tokens per step. Classify tools by reversibility and cap the irreversible class with a loud budget. Make privilege decay and treat 'ends with less than it started' as an invariant. None of this makes the model smarter — it changes the exchange rate between model error and real-world damage, and that rate is entirely under the harness's control.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
