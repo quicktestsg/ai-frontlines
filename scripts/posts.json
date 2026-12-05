@@ -1,5 +1,14 @@
 [
 {
+  "date": "2026-12-06",
+  "slug": "tools-run-twice",
+  "title_en": "Every Tool Call Runs Twice Eventually",
+  "title_zh": "每个工具调用，最终都会被执行两次",
+  "read_time": 8,
+  "excerpt_en": "Agents get retried, restarted, replayed — and sometimes the model just forgets it already acted. Exactly-once execution is a lie, and agent systems inherited the lie without the idempotence design behind it. Inject the key in the harness, tier your tools, and make the second call a log line instead of an incident.",
+  "excerpt_zh": "智能体会被重试、被重启、被重放——有时模型只是忘了自己已经动过手。exactly-once 执行是一个谎言，而智能体系统继承了谎言、却扔掉了背后的幂等设计。在 harness 里注入幂等键，给工具分层，让第二次调用只是一行日志，而不是一场事故。"
+},
+{
   "date": "2026-12-05",
   "slug": "blast-radius",
   "title_en": "Blast Radius Is a Design Parameter",

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Every Tool Call Runs Twice Eventually — AI Frontlines</title>
+<meta content="Agents get retried. Networks flake, harnesses restart, users hit refresh, models repeat themselves. Every tool with a side effect will eventually be executed twice with the same arguments — and the teams that treat that as an exception write incident reports about it forever. The teams that treat it as a guarantee design for it." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 6, 2026" data-zh="2026年12月6日">December 6, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Every Tool Call Runs Twice Eventually" data-zh="每个工具调用，最终都会被执行两次">Every Tool Call Runs Twice Eventually</h1>
+<p class="post-header-deck" data-en="Agents get retried. Networks flake, harnesses restart, users hit refresh, contexts get replayed after a crash — and sometimes the model simply calls the same tool again because it never saw the first result. Every tool with a side effect will, eventually, be executed twice with the same arguments. This is not an anomaly to prevent. It is a property of the system to design for. The teams that treat double-execution as an exception write incident reports about it forever. The teams that treat it as a guarantee make it boring." data-zh="智能体会被重试。网络抖动，harness 重启，用户按下刷新，崩溃之后上下文被重放——有时模型只是因为没看到第一次的结果，就把同一个工具又调了一遍。每一个有副作用的工具，最终都会带着同样的参数被执行两次。这不是需要阻止的异常，而是需要为之设计的系统属性。把重复执行当作例外的团队，会永远在写事故报告；把它当作必然的团队，会让它变得无聊到不值得记录。">Agents get retried. Networks flake, harnesses restart, users hit refresh — and sometimes the model simply calls the same tool again because it never saw the first result.</p>
+</header>
+<article class="post-body">
+<p data-en="There is a piece of folklore from distributed systems that every backend engineer learns and every agent engineer has, so far, managed to avoid: exactly-once execution does not exist. Not over a network, not across a process restart, not anywhere a caller and a callee are separated by something that can fail between the request and the answer. What exists instead is at-least-once delivery — the message will arrive, and if the sender is not sure it arrived, the message will arrive again. The whole discipline of building reliable distributed systems is not about preventing duplicate delivery. It is about making duplicate delivery harmless. That discipline has a name for the property that makes it possible: idempotence. And it is the single most under-imported idea in agent engineering." data-zh="分布式系统里有一条每个后端工程师都学过、而每个智能体工程师至今都成功躲开了的民间智慧：exactly-once 执行并不存在。只要调用方和被调用方之间隔着任何可能在「请求已到达、应答未返回」之间出故障的东西——网络、进程、重启——它就不存在。真实存在的是 at-least-once 投递：消息会到达；而如果发送方不确定它到达了，消息会再到达一次。构建可靠分布式系统的全部功夫，不在于阻止重复投递，而在于让重复投递变得无害。让这成为可能的那个性质，有一个名字：幂等性。而它，是智能体工程里最被低估、最没有被引进的一个概念。">There is a piece of folklore from distributed systems that every backend engineer learns and every agent engineer has, so far, managed to avoid: exactly-once execution does not exist.</p>
+<p data-en="Agents are distributed systems. This is not a metaphor. The caller is a language model, which is the least reliable dispatcher ever put in production — it forgets what it just did, it repeats itself under context pressure, it re-derives a plan from scratch when its history gets summarized. The callee is a tool, which sits behind a network boundary, a timeout, and a retry policy written by someone who was optimizing for throughput, not for your ticketing system. Between them is the harness, which will cheerfully re-run the whole loop when a request fails mid-flight, when a session resumes from a checkpoint, or when a cron job fires a second time because the first run hung. Any one of these paths produces the same terminal state: a tool that mutates the world gets called twice with the same arguments, and nobody downstream is prepared for it." data-zh="智能体就是分布式系统。这不是比喻。调用方是一个语言模型——有史以来被部署到生产环境里最不可靠的调度器：它会忘记自己刚做过什么，会在上下文压力下重复自己，会在历史被摘要之后从头重新推导一遍计划。被调用方是一个工具，隔着一条网络边界、一个超时、和一个由某个为吞吐量（而非为你的工单系统）优化的人写下的重试策略。夹在中间的是 harness——它会在请求中途失败时、在会话从检查点恢复时、在 cron 因为第一次运行挂起而再次触发时，兴高采烈地把整个循环重跑一遍。这些路径中的任何一条，都会导向同一个终局：一个会改变世界的工具，带着同样的参数被调用了两次，而下游没有任何人为此做好准备。">Agents are distributed systems. This is not a metaphor. The caller is a language model, which is the least reliable dispatcher ever put in production.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrI1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrI2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrI3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE FIVE ROADS TO A DUPLICATE CALL" data-zh="通往重复调用的五条路" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE FIVE ROADS TO A DUPLICATE CALL</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="130" x="245" y="44"></rect>
+<text data-en="tool call fires" data-zh="工具调用发出" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="310" y="65">tool call fires</text>
+<path d="M310 78 L310 96" fill="none" marker-end="url(#arrI1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<path d="M245 96 C170 110 120 130 100 150" fill="none" marker-end="url(#arrI2)" stroke="var(--accent)" stroke-width="1.3"></path>
+<path d="M282 96 C255 112 220 128 210 150" fill="none" marker-end="url(#arrI2)" stroke="var(--accent)" stroke-width="1.3"></path>
+<path d="M310 96 L310 150" fill="none" marker-end="url(#arrI2)" stroke="var(--accent)" stroke-width="1.3"></path>
+<path d="M338 96 C365 112 405 128 435 150" fill="none" marker-end="url(#arrI2)" stroke="var(--accent)" stroke-width="1.3"></path>
+<path d="M375 96 C450 110 520 130 545 150" fill="none" marker-end="url(#arrI2)" stroke="var(--accent)" stroke-width="1.3"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="112" x="34" y="152"></rect>
+<text data-en="network timeout" data-zh="网络超时" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="90" y="171">network timeout</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="112" x="150" y="152"></rect>
+<text data-en="retry policy" data-zh="重试策略" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="206" y="171">retry policy</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="112" x="266" y="152"></rect>
+<text data-en="harness restart" data-zh="harness 重启" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="322" y="171">harness restart</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="112" x="382" y="152"></rect>
+<text data-en="session replay" data-zh="会话重放" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="438" y="171">session replay</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="112" x="498" y="152"></rect>
+<text data-en="model repeats" data-zh="模型重复调用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="554" y="171">model repeats</text>
+<path d="M90 182 C130 205 190 215 240 222" fill="none" marker-end="url(#arrI1)" stroke="var(--text-tertiary)" stroke-width="1.1"></path>
+<path d="M206 182 L290 222" fill="none" marker-end="url(#arrI1)" stroke="var(--text-tertiary)" stroke-width="1.1"></path>
+<path d="M322 182 L322 222" fill="none" marker-end="url(#arrI1)" stroke="var(--text-tertiary)" stroke-width="1.1"></path>
+<path d="M438 182 C400 205 360 215 340 222" fill="none" marker-end="url(#arrI1)" stroke="var(--text-tertiary)" stroke-width="1.1"></path>
+<path d="M554 182 C510 205 450 215 400 222" fill="none" marker-end="url(#arrI1)" stroke="var(--text-tertiary)" stroke-width="1.1"></path>
+<rect fill="var(--accent-dim)" height="40" rx="9" stroke="var(--accent)" stroke-width="2" width="220" x="200" y="224"></rect>
+<text data-en="SAME CALL · SAME ARGS" data-zh="同一调用 · 同一参数" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="310" y="242">SAME CALL · SAME ARGS</text>
+<text data-en="executed twice" data-zh="执行了两次" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="310" y="258">executed twice</text>
+<path d="M310 264 L310 286" fill="none" marker-end="url(#arrI3)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="duplicate charge · duplicate ticket · duplicate email · duplicate row" data-zh="重复扣款 · 重复工单 · 重复邮件 · 重复数据行" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="310" y="308">duplicate charge · duplicate ticket · duplicate email · duplicate row</text>
+<text data-en="the tool did exactly what it was told — twice" data-zh="工具完全按指令执行了——两遍" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="330">the tool did exactly what it was told — twice</text>
+</svg>
+<p class="diagram-caption" data-en="Five independent failure paths, one shared outcome: a side-effecting tool executes twice with identical arguments. Each path alone is rare. Together, over enough runs, the outcome is not a matter of if — only of how often. Note that none of these paths is a bug. The timeout is the network working as designed, the retry is the policy working as designed, and the model repeating itself is the context window working as designed." data-zh="五条互相独立的故障路径，一个共同的结局：一个带副作用的工具，带着完全相同的参数执行了两次。每条路径单独看都很少见。但放在一起、跑得足够多，这个结局就不是会不会的问题，只是频率的问题。注意：这五条路径没有一条是 bug。超时是网络按设计在工作，重试是策略按设计在工作，模型重复调用，是上下文窗口按设计在工作。">Five independent failure paths, one shared outcome: a side-effecting tool executes twice with identical arguments. None of these paths is a bug — the timeout is the network working as designed, the retry is the policy working as designed, and the model repeating itself is the context window working as designed.</p>
+</div>
+<h3 data-en="The model is the least trustworthy dispatcher you will ever deploy" data-zh="模型是你部署过的最不可信的调度器">The model is the least trustworthy dispatcher you will ever deploy</h3>
+<p data-en="Start with the paths people expect. The network times out, the retry layer fires, and the tool executes again — classic at-least-once, the same failure every payments engineer has debugged since the nineties. The harness restarts mid-run, recovers state from a checkpoint, and replays the last pending action — reasonable design, duplicated effect. The session is resumed on a new machine, the history is rebuilt, and an action whose result never made it into the rebuilt history is issued again. All of these are infrastructure problems with infrastructure solutions." data-zh="先说人们预想到的那些路径。网络超时，重试层触发，工具再次执行——经典的 at-least-once，从九十年代起每个支付工程师都调试过的故障。harness 在运行中途重启，从检查点恢复状态，重放最后一个未完成的动作——合理的设计，重复的效果。会话在一台新机器上恢复，历史被重建，一个结果没来得及写进重建历史的动作，被再次发出。这些全都是基础设施问题，也都有基础设施级的解法。">Start with the paths people expect: the timeout, the retry, the restart, the replay. All infrastructure problems with infrastructure solutions.</p>
+<p data-en="Then there is the path nobody budgets for, because it does not live in the infrastructure at all. The model calls the tool again because it does not remember calling it. The context was compacted, and the summary said 'email sent' but not 'this exact email, to this exact recipient, with this exact draft — do not send it again.' The model sees an incomplete picture, concludes the task is unfinished, and finishes it. From inside the loop, this is indistinguishable from diligence. From outside the loop, it is a duplicate payment. This is the failure mode that makes agent systems categorically harder than classic distributed systems: in a classic system, the dispatcher is deterministic code that only duplicates on infrastructure failure. In an agent, the dispatcher is a stochastic component that duplicates on its own, for reasons that look exactly like good judgment." data-zh="然后，是一条没人把它算进预算的路径——因为它根本不住在基础设施里。模型把工具又调了一遍，因为它不记得自己调过。上下文被压缩了，摘要里写着「邮件已发送」，却没写「正是这封邮件、发给这个收件人、用这份草稿——不要再发一次」。模型看到一幅不完整的图景，推断任务尚未完成，于是把它完成。从循环内部看，这与尽职尽责毫无区别。从循环外部看，这是一笔重复付款。这正是让智能体系统在范畴上比经典分布式系统更难的地方：在经典系统里，调度器是确定性的代码，只在基础设施故障时才重复；而在智能体里，调度器是一个随机性的组件，它自己就会重复，而且理由看起来完全像是良好的判断。">Then there is the path nobody budgets for: the model calls the tool again because it does not remember calling it. From inside the loop, this is indistinguishable from diligence. From outside the loop, it is a duplicate payment.</p>
+<blockquote data-en="Exactly-once execution is a lie distributed systems tell themselves, softened by decades of idempotence design. Agent systems inherited the lie and dropped the design. The result is a generation of agents where the second call to the same tool is not a theoretical edge case — it is Tuesday." data-zh="exactly-once 执行是分布式系统对自己撒的一个谎，被几十年的幂等性设计软化了下来。智能体系统继承了这个谎，却把设计扔掉了。结果是这一代智能体里，对同一个工具的第二次调用不再是理论上的边缘情况——它只是寻常的星期二。">Exactly-once execution is a lie distributed systems tell themselves, softened by decades of idempotence design. Agent systems inherited the lie and dropped the design.</blockquote>
+<h3 data-en="Idempotence is an interface property, not a backend property" data-zh="幂等性是接口的性质，不是后端的性质">Idempotence is an interface property, not a backend property</h3>
+<p data-en="The instinct of most teams is to solve this inside the tool: make the backend dedupe. That is half a solution, and the weaker half. A backend can dedupe two identical requests only if it can tell them apart from two intentional ones — and it cannot, because the difference lives in the caller's intent, which the backend never sees. Did the user genuinely want to file two identical tickets, or did the harness replay one request? The backend has no idea. The only component that can answer that question is the one that knows the context: the agent's tool layer." data-zh="大多数团队的本能是在工具内部解决：让后端去重。这只是半个解法，而且是弱的那一半。后端能把两条一模一样的请求去重，前提是它能区分它们和两条有意为之的请求——而它做不到，因为区别在于调用方的意图，而后端永远看不到意图。用户是真的想提交两张一模一样的工单，还是 harness 重放了一条请求？后端无从知晓。唯一能回答这个问题的，是那个知道上下文的组件：智能体的工具层。">The instinct of most teams is to solve this inside the tool: make the backend dedupe. That is half a solution, and the weaker half.</p>
+<p data-en="The fix is to make idempotence part of the tool's contract, visible to the model and enforced by the harness. The pattern is old and it is not clever: an idempotency key. Every write-capable tool takes, alongside its real parameters, a key that identifies the logical action rather than the physical request. The harness generates the key when the model first issues the call. Any replay of that call — from a retry, a restart, or the model's own poor memory — carries the same key, and the effect layer recognizes it and returns the recorded result instead of executing again. Intentional repeats, which the model issues as genuinely new calls, get new keys, and execute. The deduplication decision moves from where intent is invisible to where intent is the whole point." data-zh="修法很老，一点也不聪明：幂等键。每一个可写的工具，在真实参数之外，再接收一个标识「逻辑动作」而非「物理请求」的键。模型第一次发出调用时，由 harness 生成这个键。此后任何对这次调用的重放——来自重试、重启、或模型自己的糟糕记忆——都带着同一个键，效果层认出它，返回已记录的结果，而不是再执行一遍。有意的重复，即模型真正发出的新调用，拿到的是新键，照常执行。去重的决策点，从看不见意图的地方，移到了意图就是一切的地方。">The fix is old and it is not clever: an idempotency key. Every write-capable tool takes, alongside its real parameters, a key that identifies the logical action rather than the physical request.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrK1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrK2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="ANATOMY OF A SIDE-EFFECTING TOOL CALL" data-zh="一个带副作用的工具调用的解剖" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ANATOMY OF A SIDE-EFFECTING TOOL CALL</text>
+<!-- model node -->
+<rect fill="var(--accent-dim)" height="46" rx="10" stroke="var(--accent)" stroke-width="2.5" width="150" x="235" y="46"></rect>
+<text data-en="MODEL" data-zh="模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="310" y="68">MODEL</text>
+<text data-en="send_email(to, draft)" data-zh="send_email(to, draft)" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="84">send_email(to, draft)</text>
+<path d="M310 92 L310 112" fill="none" marker-end="url(#arrK1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- harness injects key -->
+<rect fill="var(--bg-surface)" height="52" rx="9" stroke="var(--accent-2)" stroke-width="1.5" width="300" x="160" y="114"></rect>
+<text data-en="HARNESS · injects the key" data-zh="HARNESS · 注入幂等键" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="136">HARNESS · injects the key</text>
+<text data-en="send_email(to, draft, key: &quot;act_7f3a&quot;)" data-zh="send_email(to, draft, key: &quot;act_7f3a&quot;)" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="154">send_email(to, draft, key: "act_7f3a")</text>
+<path d="M310 166 L310 186" fill="none" marker-end="url(#arrK1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- effect log gate -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent)" stroke-width="2" width="260" x="180" y="188"></rect>
+<text data-en="EFFECT LOG · key seen before?" data-zh="效果日志 · 这个键见过吗？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="208">EFFECT LOG · key seen before?</text>
+<text data-en="record: key → result" data-zh="记录：键 → 结果" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="224">record: key → result</text>
+<!-- branches -->
+<path d="M240 232 C180 248 140 258 110 268" fill="none" marker-end="url(#arrK1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M380 232 C440 248 480 258 510 268" fill="none" marker-end="url(#arrK2)" stroke="var(--text-tertiary)" stroke-width="1.5" stroke-dasharray="4,3"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="150" x="35" y="270"></rect>
+<text data-en="no → execute" data-zh="否 → 执行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="110" y="286">no → execute</text>
+<text data-en="side effect happens once" data-zh="副作用只发生一次" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="110" y="299">side effect happens once</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--text-tertiary)" stroke-width="1.5" width="160" x="430" y="270"></rect>
+<text data-en="yes → return stored result" data-zh="是 → 返回已存结果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="510" y="286">yes → return stored result</text>
+<text data-en="no second side effect" data-zh="不再发生第二次副作用" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="510" y="299">no second side effect</text>
+<text data-en="retry · restart · replay · model forgets — all arrive with the same key, all collapse to one effect" data-zh="重试 · 重启 · 重放 · 模型遗忘——都带着同一个键抵达，全部坍缩为一次效果" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="330">retry · restart · replay · model forgets — all arrive with the same key, all collapse to one effect</text>
+</svg>
+<p class="diagram-caption" data-en="The model never sees the key and never needs to — it is injected by the harness, the one component that knows which physical request belongs to which logical action. The effect log turns 'has this action happened?' from a guess into a lookup. Replays return the recorded result; genuinely new calls get new keys and execute. The deduplication now happens exactly where intent is knowable." data-zh="模型永远看不到这个键，也永远不需要看到——它由 harness 注入，因为 harness 是唯一知道哪条物理请求属于哪个逻辑动作的组件。效果日志把「这个动作发生过吗？」从一次猜测变成一次查表。重放返回已记录的结果；真正的新调用拿到新键，照常执行。去重，从此恰好发生在意图可知的地方。">The model never sees the key and never needs to — it is injected by the harness, the one component that knows which physical request belongs to which logical action.</p>
+</div>
+<h3 data-en="Tier the tools: reads are free, writes are not" data-zh="给工具分层：读是免费的，写不是">Tier the tools: reads are free, writes are not</h3>
+<p data-en="Not every tool deserves this ceremony. A search, a fetch, a calculation — these are pure functions wearing an HTTP costume, and calling them twice costs nothing but latency. The design mistake is treating all tools as one undifferentiated list, which forces teams to choose between two bad defaults: strict safety everywhere (every lookup gets a confirmation gate, and the agent becomes unusably slow) or trust everywhere (every write is one unlucky retry away from an incident). The working design is a ladder. Read tools run freely and are retried aggressively — duplicate reads are cheap and often useful, because the world changes. Compute tools run freely too. Write tools — anything that mutates state, sends a message, moves money, or creates a record — get the full treatment: the idempotency key, a recorded effect log, and for the irreversible tier, a preview the model must confirm before the effect ever leaves the building." data-zh="不是每个工具都配得上这套仪式。搜索、抓取、计算——这些是穿着 HTTP 外衣的纯函数，调用两次除了延迟没有任何代价。设计上的错误，是把所有工具当成一个不分层的列表，逼着团队在两个糟糕的默认值之间二选一：处处严格（每次查询都要过一道确认门，智能体慢到不可用），或者处处信任（每一次写操作都离一场事故只差一次倒霉的重试）。可行的是一架梯子。读工具自由运行、大胆重试——重复的读很便宜，而且往往有用，因为世界在变。计算工具也自由运行。写工具——任何改变状态、发出消息、动钱、创建记录的东西——享受完整待遇：幂等键、效果日志；对不可逆的那一层，还要加一个预览，让模型在效果离开大楼之前先确认一遍。">Not every tool deserves this ceremony. A search, a fetch, a calculation — these are pure functions wearing an HTTP costume, and calling them twice costs nothing but latency.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrL1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE THREE-TIER TOOL LADDER" data-zh="三层工具梯" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE THREE-TIER TOOL LADDER</text>
+<!-- tier 1 -->
+<rect fill="var(--bg-surface)" height="76" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="540" x="40" y="44"></rect>
+<text data-en="TIER 1 · READ" data-zh="第一层 · 读" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="66">TIER 1 · READ</text>
+<text data-en="search()  fetch()  query()  get_history()" data-zh="search()  fetch()  query()  get_history()" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="84">search()  fetch()  query()  get_history()</text>
+<text data-en="retry freely · duplicates are cheap · the world changes" data-zh="随便重试 · 重复很便宜 · 世界在变" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="106">retry freely · duplicates are cheap · the world changes</text>
+<path d="M310 120 L310 138" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- tier 2 -->
+<rect fill="var(--bg-surface)" height="76" rx="10" stroke="var(--accent)" stroke-width="1.5" width="540" x="40" y="140"></rect>
+<text data-en="TIER 2 · WRITE · REVERSIBLE" data-zh="第二层 · 写 · 可逆" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="162">TIER 2 · WRITE · REVERSIBLE</text>
+<text data-en="create_draft()  set_status()  upsert_row()" data-zh="create_draft()  set_status()  upsert_row()" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="180">create_draft()  set_status()  upsert_row()</text>
+<text data-en="idempotency key + effect log · replay-safe by construction" data-zh="幂等键 + 效果日志 · 构造上即可安全重放" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="202">idempotency key + effect log · replay-safe by construction</text>
+<path d="M310 216 L310 234" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- tier 3 -->
+<rect fill="var(--accent-dim)" height="86" rx="10" stroke="var(--accent)" stroke-width="2.5" width="540" x="40" y="236"></rect>
+<text data-en="TIER 3 · WRITE · IRREVERSIBLE" data-zh="第三层 · 写 · 不可逆" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="258">TIER 3 · WRITE · IRREVERSIBLE</text>
+<text data-en="send_email()  charge_card()  delete_records()  deploy()" data-zh="send_email()  charge_card()  delete_records()  deploy()" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="276">send_email()  charge_card()  delete_records()  deploy()</text>
+<text data-en="key + effect log + preview gate · confirm before the effect leaves the building" data-zh="键 + 效果日志 + 预览门 · 效果离开大楼前先确认" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="298">key + effect log + preview gate · confirm before the effect leaves the building</text>
+<text data-en="the second execution of a tier-3 tool should be impossible — so make the first one explicit" data-zh="第三层工具的第二次执行应当不可能——所以让第一次执行足够显式" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="310" y="316">the second execution of a tier-3 tool should be impossible — so make the first one explicit</text>
+<text data-en="strictness scales with consequence, not with tool count" data-zh="严格程度随后果增长，而非随工具数量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="344">strictness scales with consequence, not with tool count</text>
+</svg>
+<p class="diagram-caption" data-en="The ladder prices each tool by the cost of its duplicate, not by the effort of guarding it. Tier 1 is guarded by nothing, because a repeated read is worth less than the guard. Tier 2 is guarded by a key and a log, because the duplicate is expensive but recoverable. Tier 3 is guarded by a preview gate, because the duplicate is unrecoverable. Strictness scales with consequence — not with paranoia, and not with tool count." data-zh="这架梯子按「重复的代价」给每个工具定价，而不是按守护它的成本。第一层不设防，因为重复读的价值低于设防的成本。第二层用键和日志设防，因为重复昂贵但可恢复。第三层加一道预览门，因为重复不可恢复。严格程度随后果增长——不随偏执，也不随工具数量。">The ladder prices each tool by the cost of its duplicate, not by the effort of guarding it. Strictness scales with consequence — not with paranoia, and not with tool count.</p>
+</div>
+<h3 data-en="Make the second call boring" data-zh="让第二次调用变得无聊">Make the second call boring</h3>
+<p data-en="There is a reliable way to tell whether a team has internalized this or not. Watch what happens when a side-effecting tool runs twice. In an unprepared system, it is an event: the duplicate is discovered downstream, by a customer or by an auditor, and the response is an incident channel, a root-cause writeup that ends with 'add a guard,' and a guard that catches the last failure mode while quietly ignoring the other four. In a prepared system, the second call is a log line. The effect log returns the recorded result, the harness records a replay, the run continues, and the only artifact is a metric that ticks up — 'idempotent replays served' — next to uptime and token count. That is what mature infrastructure looks like. Not the absence of failure, but the absence of drama." data-zh="有一个可靠的方法，能分辨一个团队有没有真正内化这件事：观察当一个带副作用的工具跑了两遍时会发生什么。在没准备好的系统里，它是一个事件：重复被下游发现——被客户、或被审计——然后是一个事故频道、一份以「加一个防护」结尾的根因报告，和一个只挡住上一种故障模式、却悄悄放过另外四种的防护。在准备好的系统里，第二次调用是一行日志。效果日志返回已记录的结果，harness 记下一次重放，运行继续，唯一的产物是一个上涨的指标——「已服务的幂等重放」——安静地待在可用性和 token 数旁边。成熟的基础设施就是这样：不是没有故障，而是没有戏剧。">Watch what happens when a side-effecting tool runs twice. In an unprepared system, it is an event. In a prepared system, it is a log line.</p>
+<p data-en="None of this is new knowledge. Idempotency keys have been a payments-industry standard for a decade. Effect logs are just write-ahead logs with a friendlier name. The tiering is the same risk ladder every ops team draws for their runbooks. What is new is the dispatcher: a component that re-issues calls for reasons that look like judgment, inside systems whose authors still describe reliability in terms of prompts. The model will get better at remembering what it did. The networks will still time out. The harness will still restart. The tools will still run twice. The only variable is whether the second run is a non-event you designed for, or the beginning of an incident report that should have been written ten years ago." data-zh="这些没有一条是新知识。幂等键在支付行业已是十年的标准。效果日志只是换了个亲切名字的预写日志。分层，也是每个运维团队在 runbook 里画过的同一架风险梯子。新的东西是调度器：一个以「看起来像判断」的理由重新发出调用的组件，坐在一套作者仍用 prompt 语言来描述可靠性的系统里。模型会越来越记得自己做过什么。网络依然会超时。harness 依然会重启。工具，依然会跑两遍。唯一的变量是：第二次运行，是你早已设计好的无事发生，还是一份本该在十年前就写好的事故报告的开头。">None of this is new knowledge. Idempotency keys have been a payments-industry standard for a decade. What is new is the dispatcher: a component that re-issues calls for reasons that look like judgment.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
