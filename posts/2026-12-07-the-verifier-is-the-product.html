@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Verifier Is the Product — AI Frontlines</title>
+<meta content="Generation got cheap. Every lab ships models that can write code, draft documents, and produce plausible answers all day long. What separates a demo from a product is not the generator. It is the verifier — the machinery that decides whether an output is actually correct before it reaches a user. Most teams bolt verification on at the end. The winning teams design it first, and let everything else be shaped around it." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 7, 2026" data-zh="2026年12月7日">December 7, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Verifier Is the Product" data-zh="验证器才是产品">The Verifier Is the Product</h1>
+<p class="post-header-deck" data-en="Generation got cheap. Every lab on the planet now ships models that can write code, draft documents, and produce plausible answers all day, at prices that keep falling. What separates a demo from a product is no longer the generator — it is the verifier: the machinery that decides whether an output is actually correct before a user ever sees it. Most teams bolt verification on at the end, as an afterthought, a checkbox, a final LLM call that glances at the work and says 'looks fine.' The teams that win treat verification as the core artifact of the system — designed first, engineered hard, and treated as the thing they are actually shipping." data-zh="生成已经变得廉价。地球上每一家实验室发布的模型，都能整天写代码、起草文档、产出看似合理的答案，而且价格还在不断下降。如今区分一个 demo 和一个产品的，不再是生成器——而是验证器：那套在用户看到输出之前，判定它是否真正正确的机器。大多数团队把验证钉在最后，当作一个事后补丁、一个复选框、一次最后的 LLM 调用，扫一眼成果然后说「看起来没问题」。而赢的团队，把验证当作系统的核心产物——先设计、下力气工程、并且把它视为自己真正在交付的东西。">Generation got cheap. What separates a demo from a product is no longer the generator — it is the verifier: the machinery that decides whether an output is actually correct before a user ever sees it.</p>
+</header>
+<article class="post-body">
+<p data-en="There is a quiet inversion happening in agent engineering. For two years, the center of gravity of every system was the generator: which model, what prompt, how many tools. Teams spent their design budget on the part that produces output, and whatever energy remained went to everything else. That made sense when output was scarce — when a model could only produce a few paragraphs of shaky quality, the bottleneck was production. But the bottleneck moved. Modern models produce fluent, confident, well-structured output on demand, at scale, for pennies. Production is no longer scarce. What is scarce is certainty that the output is right. And almost nobody's architecture reflects that yet. The verifier is still a stub — a try/catch around the model call, a vibe check, a human reading the first ten examples and assuming the ten-thousandth." data-zh="智能体工程里，正在发生一场安静的倒转。两年来，每个系统的重心都是生成器：用哪个模型、什么 prompt、多少工具。团队把设计预算花在生产输出的部分上，剩下的精力才轮到其他一切。这在输出稀缺的年代是合理的——当一个模型只能产出几段 shaky 质量的文字时，瓶颈在生产。但瓶颈移走了。现代模型随时可以规模化地产出流畅、自信、结构良好的输出，价格以分计算。生产不再稀缺。稀缺的，是「输出是对的」这个确定性。而几乎还没有谁的架构反映了这一点。验证器依然是个占位符——包在模型调用外面的一层 try/catch、一次感觉检查、一个读前十条样例就假定第一万条也没问题的人类。">There is a quiet inversion happening in agent engineering. For two years, the center of gravity of every system was the generator: which model, what prompt, how many tools. That made sense when output was scarce. But the bottleneck moved. Modern models produce fluent, confident, well-structured output on demand, at scale, for pennies. Production is no longer scarce. What is scarce is certainty that the output is right. And almost nobody's architecture reflects that yet.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrV1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrV2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrV3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE COST CURVES CROSSED" data-zh="两条成本曲线已经交叉" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE COST CURVES CROSSED</text>
+<!-- generation curve falling -->
+<text data-en="GENERATION COST" data-zh="生成成本" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="60" y="56">GENERATION COST</text>
+<path d="M60 70 C160 80 260 130 360 190 C440 238 520 260 570 268" fill="none" stroke="var(--accent-3)" stroke-width="2"></path>
+<text data-en="falling fast" data-zh="快速下降" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="start" x="140" y="76">falling fast</text>
+<!-- verification curve flat -->
+<text data-en="VERIFICATION COST" data-zh="验证成本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="60" y="120">VERIFICATION COST</text>
+<path d="M60 200 C180 190 320 178 460 170" fill="none" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="barely moved" data-zh="几乎没动" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="start" x="330" y="170">barely moved</text>
+<!-- crossover point -->
+<circle cx="352" cy="188" fill="var(--accent)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="crossover: 2025" data-zh="交叉点：2025 年" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="352" y="162">crossover: 2025</text>
+<!-- annotation -->
+<rect fill="var(--accent-dim)" height="52" opacity="0.55" rx="8" width="440" x="90" y="278"></rect>
+<text data-en="Checking an answer now costs more than producing one." data-zh="现在，检查一个答案的成本，已经超过了产出它的成本。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11.5" font-style="italic" text-anchor="middle" x="310" y="308">Checking an answer now costs more than producing one.</text>
+</svg>
+<p class="diagram-caption" data-en="For most of the field's history, generation was the expensive half and verification was cheap — a regex, a schema check, a glance. The curves crossed. Regenerating a draft is now measured in fractions of a cent; knowing whether that draft is correct is still measured in engineering hours, evaluation runs, or human review. The economics of every agent system now hinge on the second curve, not the first." data-zh="在这个领域的历史上，大部分时间生成都更贵，而验证很便宜——一个正则、一个 schema 检查、扫一眼。曲线交叉了。重新生成一份草稿，现在以几分之一美分计；而知道这份草稿对不对，依然以工程小时、评测运行或人工审查计。每一个智能体系统的经济学，现在取决于第二条曲线，而不是第一条。">For most of the field's history, generation was the expensive half and verification was cheap — a regex, a schema check, a glance. The curves crossed. Regenerating a draft is now measured in fractions of a cent; knowing whether that draft is correct is still measured in engineering hours, evaluation runs, or human review.</p>
+</div>
+<h3 data-en="The self-grading trap" data-zh="自我评分的陷阱">The self-grading trap</h3>
+<p data-en="The obvious response to expensive verification is to make it cheap: ask the model to check its own work. This is the most common architecture in production today — generate, then ask the same model, or a sibling model, 'is this correct?' and trust the answer. It feels like verification. It has the shape of verification. It is not verification. A model grading its own output inherits every blind spot that produced the output in the first place. If it misread the requirements, it will grade against the misread requirements. If it hallucinated a detail, the hallucination is right there in the context when it grades, looking exactly as authoritative as everything else. Self-grading is not an independent measurement. It is a mirror — it can catch typos, but it cannot catch the systematic wrongness of the very process that produced the text." data-zh="面对昂贵的验证，最直观的反应是把它变便宜：让模型自己检查自己的作业。这是当今生产环境里最常见的架构——先生成，然后问同一个模型、或一个兄弟模型「这对吗？」，然后相信答案。它感觉像验证。它有验证的形状。但它不是验证。一个给自己输出评分的模型，继承了产出该输出的全部盲点。如果它读错了需求，它就会按读错的需求来评分。如果它幻觉出了一个细节，那个幻觉就躺在评分时的上下文里，和其他所有内容一样权威。自我评分不是独立测量。它是一面镜子——它能抓住错别字，但它抓不住产出这段文字的那个过程本身的系统性错误。">The obvious response to expensive verification is to make it cheap: ask the model to check its own work. This is the most common architecture in production today. It feels like verification. It is not verification. A model grading its own output inherits every blind spot that produced the output in the first place.</p>
+<p data-en="The teams that understand this reach for independence, not intelligence, when they design their checks. A unit test does not need to be smart; it needs to be written by something that did not write the code. A schema validation does not reason; it refuses. A second model with a different training lineage, given only the requirements and the output — not the conversation that produced it — catches different errors than the author did. The value of a verifier is measured in how decorrelated its failures are from the generator's failures. A brilliant verifier that fails whenever the generator fails is worth nothing. A dumb verifier that fails on a completely different axis is worth a fortune. Verification quality is not a property of intelligence. It is a property of independence." data-zh="理解了这一点的团队，在设计检查时追求的不是智能，而是独立性。一个单元测试不需要聪明；它需要由一个没写这段代码的东西来写。一个 schema 校验不推理；它只拒绝。一个有着不同训练血统的第二个模型，只拿到需求和输出——而不是产出它的对话——能抓到作者没抓到的不同错误。一个验证器的价值，用它的失败与生成器的失败有多不相关来衡量。一个在生成器失败时也跟着失败的聪明验证器，一文不值。一个在完全不同轴上失败的笨验证器，价值连城。验证的质量不是智能的属性。它是独立性的属性。">The teams that understand this reach for independence, not intelligence, when they design their checks. The value of a verifier is measured in how decorrelated its failures are from the generator's failures. Verification quality is not a property of intelligence. It is a property of independence.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="SELF-GRADING vs INDEPENDENT VERIFICATION" data-zh="自我评分 vs 独立验证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">SELF-GRADING vs INDEPENDENT VERIFICATION</text>
+<!-- LEFT: self-grading -->
+<text data-en="THE MIRROR" data-zh="镜子" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="155" y="56">THE MIRROR</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="100" x="105" y="72"></rect>
+<text data-en="generator" data-zh="生成器" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="93">generator</text>
+<path d="M155 106 L155 124" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="100" x="105" y="126"></rect>
+<text data-en="output" data-zh="输出" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="147">output</text>
+<path d="M155 160 C155 190 155 195 155 210" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3"></path>
+<text data-en="same context, same blind spots" data-zh="同一上下文，同一盲点" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="155" y="188">same context, same blind spots</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="100" x="105" y="212"></rect>
+<text data-en="same model" data-zh="同一个模型" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="233">same model</text>
+<path d="M155 246 L155 262" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="✓ &quot;looks good&quot;" data-zh="✓「看起来不错」" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="280">"looks good"</text>
+<text data-en="errors inherit themselves" data-zh="错误会自我继承" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="155" y="308">errors inherit themselves</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="310" x2="310" y1="48" y2="330"></line>
+<!-- RIGHT: independent -->
+<text data-en="THE INSTRUMENT" data-zh="仪器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="465" y="56">THE INSTRUMENT</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="100" x="415" y="72"></rect>
+<text data-en="generator" data-zh="生成器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="93">generator</text>
+<path d="M465 106 L465 124" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="100" x="415" y="126"></rect>
+<text data-en="output" data-zh="输出" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="147">output</text>
+<path d="M465 160 L465 210" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="380" y="212"></rect>
+<text data-en="INDEPENDENT CHECKS" data-zh="独立检查" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="465" y="232">INDEPENDENT CHECKS</text>
+<text data-en="tests · schema · spec-only model" data-zh="测试 · schema · 只见规格的模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="465" y="250">tests · schema · spec-only model</text>
+<path d="M415 238 C360 238 340 275 320 275" fill="none" stroke="var(--accent)" stroke-width="1.2"></path>
+<path d="M515 238 C570 238 590 275 610 275" fill="none" stroke="var(--accent)" stroke-width="1.2"></path>
+<text data-en="✗ reject" data-zh="✗ 拒绝" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="279">reject</text>
+<text data-en="✓ ship" data-zh="✓ 上线" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="612" y="279">ship</text>
+<text data-en="failure modes decorrelated" data-zh="失败模式互不相关" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="465" y="308">failure modes decorrelated</text>
+</svg>
+<p class="diagram-caption" data-en="On the left, the model grades its own output with its own context in view — the same blind spots that shaped the answer now shape the judgment of it, and the grade is a mirror. On the right, checks that share nothing with the generator: deterministic tests, rigid schemas, a second model shown only the specification and the output. Its failures have no reason to coincide with the generator's, which is precisely what makes its approval mean something." data-zh="左边，模型带着自己的上下文给自己的输出评分——塑造答案的盲点，现在塑造对答案的判断，评分成了一面镜子。右边，是与生成器毫无共享的检查：确定性的测试、刚性的 schema、一个只看得到规格和输出的第二个模型。它的失败没有理由与生成器重合，而这恰恰是它的批准之所以有价值的原因。">On the left, the model grades its own output with its own context in view — the grade is a mirror. On the right, checks that share nothing with the generator: deterministic tests, rigid schemas, a second model shown only the specification and the output. Its failures have no reason to coincide with the generator's, which is precisely what makes its approval mean something.</p>
+</div>
+<h3 data-en="The verifier is a graph node, and it has three edges" data-zh="验证器是图中的一个节点，它有三条边">The verifier is a graph node, and it has three edges</h3>
+<p data-en="Once verification is treated as a first-class component, its shape becomes concrete. A verifier is a node in the control-flow graph, and a well-designed one has exactly three outgoing edges. The first edge is accept: the output passes, and it moves on toward the user. The second is reject: the output fails, and it is discarded or regenerated — with the failure information fed back so the next attempt is not blind. The third, and the one almost everyone forgets, is escalate: the verifier itself is uncertain, and the output is routed to a slower, more expensive check, or to a human. Systems without the third edge are forced into a binary lie — either they auto-approve work they cannot actually judge, or they block work that was fine. Systems without the second edge's feedback loop regenerate blindly, producing the same failure five times in a row with renewed confidence. The edges are the design. The checking logic is just the payload." data-zh="一旦验证被视为一等公民，它的形状就具体了。验证器是控制流图中的一个节点，一个设计良好的验证器有恰好三条出边。第一条边是接受：输出通过，向用户前进。第二条是拒绝：输出失败，被丢弃或重新生成——并且把失败信息喂回去，让下一次尝试不是盲目的。第三条，也是几乎所有人都会忘掉的那条，是升级：验证器自己也拿不准，于是输出被路由到更慢、更贵的检查，或者路由给一个人。没有第三条边的系统被迫说一个二元谎言——要么自动放行它其实判断不了的工作，要么拦下其实没问题的工作。没有第二条边的反馈回路的系统会盲目重生成，带着更新的自信把同一个失败连着犯五次。边，才是设计。检查逻辑只是载荷。">Once verification is treated as a first-class component, its shape becomes concrete. A verifier is a node in the control-flow graph, and a well-designed one has exactly three outgoing edges: accept, reject, and escalate.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrE1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrE2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrE3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+<marker id="arrE4" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THREE EDGES OUT OF EVERY VERIFIER" data-zh="每个验证器的三条出边" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THREE EDGES OUT OF EVERY VERIFIER</text>
+<!-- input -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="110" x="255" y="44"></rect>
+<text data-en="candidate output" data-zh="候选输出" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="310" y="65">candidate output</text>
+<path d="M310 78 L310 96" fill="none" marker-end="url(#arrE1)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<!-- verifier node -->
+<rect fill="var(--accent-dim)" height="50" rx="10" stroke="var(--accent)" stroke-width="2.5" width="150" x="235" y="98"></rect>
+<text data-en="VERIFIER" data-zh="验证器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="13" font-weight="800" text-anchor="middle" x="310" y="120">VERIFIER</text>
+<text data-en="checks · confidence score" data-zh="检查 · 置信度" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="138">checks · confidence score</text>
+<!-- three edges -->
+<path d="M235 123 C160 123 110 150 70 190" fill="none" marker-end="url(#arrE2)" stroke="var(--accent)" stroke-width="2"></path>
+<path d="M310 148 C310 190 310 200 310 226" fill="none" marker-end="url(#arrE3)" stroke="var(--accent-2)" stroke-width="2"></path>
+<path d="M385 123 C460 123 510 150 550 190" fill="none" marker-end="url(#arrE4)" stroke="var(--accent-3)" stroke-width="2"></path>
+<!-- accept -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent)" stroke-width="2" width="96" x="22" y="192"></rect>
+<text data-en="accept → ship" data-zh="接受 → 上线" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="70" y="213">accept → ship</text>
+<!-- escalate -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="120" x="250" y="228"></rect>
+<text data-en="escalate → human" data-zh="升级 → 人工" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="249">escalate → human</text>
+<!-- reject -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="110" x="495" y="192"></rect>
+<text data-en="reject → repair" data-zh="拒绝 → 修复" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="550" y="213">reject → repair</text>
+<!-- feedback loop -->
+<path d="M550 226 C550 280 310 300 190 290 C130 285 90 240 118 130" fill="none" marker-end="url(#arrE4)" stroke="var(--accent-3)" stroke-width="1.2" stroke-dasharray="5,3"></path>
+<text data-en="failure info feeds the retry, not just the verdict" data-zh="失败信息喂给重试，而不只是判定" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="310" y="308">failure info feeds the retry, not just the verdict</text>
+<text data-en="confidence" data-zh="置信度" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="392" y="112">confidence</text>
+</svg>
+<p class="diagram-caption" data-en="A verifier is a routing node, not a rubber stamp. High confidence and passing checks route the output onward; low confidence escalates to a slower check or a human instead of guessing; a failure routes to repair, carrying the specific reason it failed so the retry targets the actual defect. Most production systems implement only the first edge and fake the other two." data-zh="验证器是一个路由节点，不是一个橡皮图章。高置信度且通过检查的输出向前路由；低置信度升级到更慢的检查或一个人，而不是瞎猜；失败路由到修复，并带着失败的具体原因，让重试直指真正的缺陷。大多数生产系统只实现了第一条边，把另外两条边装装样子。">A verifier is a routing node, not a rubber stamp. High confidence and passing checks route the output onward; low confidence escalates instead of guessing; a failure routes to repair, carrying the specific reason it failed. Most production systems implement only the first edge and fake the other two.</p>
+</div>
+<h3 data-en="Design the checks before the generator" data-zh="先设计检查，再设计生成器">Design the checks before the generator</h3>
+<p data-en="There is a practical reason the winning teams design verification first, and it is not aesthetic. The checks determine the generator's degrees of freedom. If the output must pass a strict schema, the prompt can be looser — the schema is doing the shape enforcement. If an independent test suite exists before the first line of code is generated, the generator can be swapped, upgraded, or made cheaper without renegotiating what 'correct' means. If the escalate edge exists, the product can honestly promise 'a human reviews what the system cannot judge' instead of implying a review that is actually a coin flip. Verification is the contract that everything else in the system is written against. Teams that write the contract last discover, at the end, that half of what they built does not satisfy it — and that the cheapest moment to have discovered this was the beginning." data-zh="赢的团队先设计验证，有一个实际的原因，而且不是审美上的。检查决定了生成器的自由度。如果输出必须通过一个严格的 schema，prompt 就可以更松——形状的强制由 schema 来做。如果在生成第一行代码之前就有了独立的测试套件，生成器就可以被替换、升级、或换成更便宜的版本，而无须重新谈判「正确」的含义。如果升级那条边存在，产品就可以诚实地承诺「系统判断不了的，由人来审」，而不是暗示一个实际上是抛硬币的审查。验证，是系统里其他一切都要对照着来写的契约。把契约留到最后才写的团队，会在结尾处发现，他们造的东西有一半不满足契约——而发现这一点的最便宜的时刻，本来是开头。">There is a practical reason the winning teams design verification first, and it is not aesthetic. The checks determine the generator's degrees of freedom. Verification is the contract that everything else in the system is written against. Teams that write the contract last discover, at the end, that half of what they built does not satisfy it.</p>
+<p data-en="This also reframes what a team should be proud of. A demo that generates impressive output proves nothing about the system; the generator was rented from a lab, and next quarter's model will do it better anyway. A verifier that catches ninety-five percent of defects before users see them, with a known escalation path for the rest — that is an asset. It compounds. It survives model upgrades, because independence survives upgrades. It gets better with every failure it catches, because every caught failure becomes a new test. It is the part of the system the team actually owns. The generator is a commodity that happens to be intelligent. The verifier is the product. Ship the part you own, borrow the part you don't, and never confuse which is which." data-zh="这也重新框定了一个团队应该引以为傲的是什么。一个能生成惊艳输出的 demo，对系统什么都证明不了；生成器是从某家实验室租来的，而且反正下个季度的模型会做得更好。一个在用户看到之前抓住 95% 缺陷、并为剩下部分留有已知升级路径的验证器——那才是一项资产。它会复利。它能在模型升级中幸存，因为独立性能在升级中幸存。它每抓住一个失败就变得更强，因为每一个被抓住的失败都变成一条新测试。它是系统里团队真正拥有的部分。生成器是一种碰巧有智能的大宗商品。验证器才是产品。交付你拥有的部分，借用你不拥有的部分，永远不要混淆哪个是哪个。">This also reframes what a team should be proud of. A demo that generates impressive output proves nothing about the system. A verifier that catches ninety-five percent of defects before users see them, with a known escalation path for the rest — that is an asset. It compounds. It survives model upgrades, because independence survives upgrades. The generator is a commodity that happens to be intelligent. The verifier is the product.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
