@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Queue Is the Architecture — AI Frontlines</title>
+<meta content="Agent engineers argue about models and prompts while their systems quietly fail at the layer nobody designs: the queue. Every multi-agent system is a distributed system, and the queue — its depth limits, its priority lanes, its admission control — is where the real architecture lives. Backpressure is not an error state. It is a feature you either design or discover." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 8, 2026" data-zh="2026年12月8日">December 8, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Queue Is the Architecture" data-zh="队列才是架构">The Queue Is the Architecture</h1>
+<p class="post-header-deck" data-en="Agent engineers argue about models and prompts while their systems quietly fail at a layer nobody designs: the queue. Every multi-agent system is a distributed system wearing a chat interface, and the queue — its depth limits, its priority lanes, its admission control — is where the real architecture lives. Most teams discover their queue exists only on the day it kills them." data-zh="智能体工程师们争论模型和 prompt，而他们的系统正在一个没人设计的层上悄悄失败：队列。每一个多智能体系统，都是套着聊天界面的分布式系统，而队列——它的深度上限、它的优先级车道、它的准入控制——才是真正的架构所在。大多数团队直到队列杀死自己的那一天，才发现队列的存在。">Agent engineers argue about models and prompts while their systems quietly fail at a layer nobody designs: the queue.</p>
+</header>
+<article class="post-body">
+<p data-en="Watch a production agent system for a month and you will notice something embarrassing. The model almost never fails. The prompts are fine. The tools mostly work. What fails is the plumbing between them: a backlog of sub-agent tasks that grows all afternoon and drains at 2 a.m.; a rate limit shared between a user waiting on a chat reply and a background job summarizing ten thousand documents; a retry storm where one slow dependency turns into three hundred queued requests for the same dying tool. None of these are model problems. All of them are queue problems. And almost every agent codebase treats queuing as an implementation detail — a list, a loop, a for-await — rather than as the load-bearing structure of the entire system." data-zh="盯着一个生产环境的智能体系统看一个月，你会注意到一件尴尬的事。模型几乎从不失败。prompt 没问题。工具大体正常。真正失败的是它们之间的管道：一个子任务积压，整个下午都在增长，到凌晨两点才排空；一个速率限制，被一个等着聊天回复的用户和一个正在总结一万份文档的后台任务共享；一场重试风暴，一个变慢的依赖变成三百个排着队、请求同一个垂死工具的请求。这些都不是模型问题。它们全是队列问题。而几乎每一个智能体代码库都把排队当作实现细节——一个列表、一个循环、一个 for-await——而不是整个系统的承重结构。">Watch a production agent system for a month and you will notice something embarrassing. The model almost never fails. The prompts are fine. What fails is the plumbing: backlogs that grow all afternoon, rate limits shared between interactive replies and background jobs, retry storms where one slow dependency becomes three hundred queued requests. These are not model problems. They are queue problems.</p>
+<p data-en="The mental model most engineers carry is wrong at the root. An agent system is not a program that thinks; it is a distributed system that schedules. There is a request arriving, work being decomposed into tasks, tasks waiting for a scarce resource — a model, a tool, a context window, a human — and results flowing back. The moment you accept that framing, fifty years of distributed-systems knowledge snaps into view, and one lesson towers over the rest: the queue is not the thing in front of the engine. The queue is the engine's contract with the world. Its depth is the system's honesty about how far behind it is. Its ordering policy is the system's statement about whose time matters. Its limits are the difference between degrading gracefully and dying loudly." data-zh="大多数工程师脑子里的心智模型，从根上就是错的。智能体系统不是一个会思考的程序；它是一个会调度的分布式系统。请求到达，工作被分解成任务，任务在等待一个稀缺资源——模型、工具、上下文窗口、一个人类——然后结果流回来。接受这个框架的那一刻，五十年分布式系统的知识扑面而来，其中一条经验高于一切：队列不是引擎前面的东西。队列是引擎与世界的契约。它的深度，是系统对「自己落后了多远」的诚实。它的排序策略，是系统对「谁的时间更重要」的表态。它的上限，是从优雅降级到大声死亡的区别。">The mental model is wrong at the root. An agent system is not a program that thinks; it is a distributed system that schedules. The queue is not the thing in front of the engine — it is the engine's contract with the world. Its depth is the system's honesty about how far behind it is.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrQ1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrQ2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrQ3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THROUGHPUT LOOKS FINE — UNTIL IT DOESN'T" data-zh="吞吐量看起来很好——直到它不好" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THROUGHPUT LOOKS FINE — UNTIL IT DOESN'T</text>
+<!-- capacity line -->
+<text data-en="SERVICE CAPACITY" data-zh="服务容量" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="60" y="56">SERVICE CAPACITY</text>
+<line stroke="var(--accent)" stroke-width="2" x1="60" x2="570" y1="120" y2="120"></line>
+<!-- arrival curve rising -->
+<text data-en="ARRIVAL RATE" data-zh="到达速率" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="60" y="90">ARRIVAL RATE</text>
+<path d="M60 140 C180 132 300 110 400 90 C470 76 520 60 570 44" fill="none" stroke="var(--accent-3)" stroke-width="2"></path>
+<!-- crossover -->
+<circle cx="378" cy="106" fill="var(--accent)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="arrivals exceed capacity" data-zh="到达超过容量" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="378" y="88">arrivals exceed capacity</text>
+<!-- queue depth growing after crossover -->
+<text data-en="QUEUE DEPTH" data-zh="队列深度" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="60" y="200">QUEUE DEPTH</text>
+<path d="M378 128 C440 150 500 190 550 238" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="6,3"></path>
+<text data-en="flat until 14:00, then runaway" data-zh="14 点前是平的，然后失控" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="start" x="400" y="232">flat until 14:00, then runaway</text>
+<!-- annotation -->
+<rect fill="var(--accent-dim)" height="52" opacity="0.55" rx="8" width="460" x="80" y="278"></rect>
+<text data-en="The system was never down. It was just six hours behind, politely." data-zh="系统从来没有宕机。它只是礼貌地落后了六个小时。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11.5" font-style="italic" text-anchor="middle" x="310" y="308">The system was never down. It was just six hours behind, politely.</text>
+</svg>
+<p class="diagram-caption" data-en="An agent system absorbs overload the way a bad restaurant does: nothing is refused, everything is queued, and the failure only becomes visible as latency. Throughput metrics stay green because completed work keeps trickling out, while the backlog — the one number that mattered — is often not on any dashboard at all. The outage is real; it is just expressed in hours instead of errors." data-zh="智能体系统吸收过载的方式，和一家糟糕的餐厅一样：什么都不拒绝，什么都排队，而失败只以延迟的形式显形。吞吐量指标一直是绿的，因为完成的工作还在涓涓流出，而积压量——那个唯一重要的数字——往往根本不在任何仪表盘上。宕机是真的；它只是用小时而不是报错来表达自己。">An agent system absorbs overload the way a bad restaurant does: nothing is refused, everything is queued, and the failure only becomes visible as latency. The outage is real; it is just expressed in hours instead of errors.</p>
+</div>
+<h3 data-en="Unbounded queues are a silent outage" data-zh="无界队列是一场无声的宕机">Unbounded queues are a silent outage</h3>
+<p data-en="The default queue in agent code has no limit, because writing a limit means deciding what happens when it is hit — and nobody wants to make that decision. So the queue grows. Each queued task is a promise the system has made and has no plan to keep. Each one holds a context snapshot that will be stale by the time it runs, credentials that may expire, a user who has already given up and closed the tab. And because agents are optimistic by construction, every queued task is also a future retry: when it finally executes and fails against the world that moved on, it re-enqueues itself, or spawns a repair task, and the backlog breeds." data-zh="智能体代码里的默认队列没有上限，因为写一个上限，意味着决定撞到上限时会发生什么——而没人想做这个决定。于是队列开始生长。每一个排队的任务，都是系统已经做出、却没有计划兑现的承诺。每一个都揣着一份上下文快照，等它真正运行时早已过期；揣着可能到期的凭证；揣着一个早已放弃、关掉标签页的用户。而且因为智能体在构造上就是乐观的，每一个排队的任务还是一个未来的重试：当它终于执行、在已经前进的世界里失败时，它会把自己重新排队，或者生出一个修复任务，积压开始繁殖。">The default queue in agent code has no limit, because writing a limit means deciding what happens when it is hit — and nobody wants to make that decision. Each queued task is a promise the system has made and has no plan to keep.</p>
+<p data-en="The fix has a name that sounds like an error and is actually a design principle: backpressure. A bounded queue that rejects work at the edge is not failing — it is telling the truth. The caller learns immediately that the system is saturated and can respond in seconds: fall back to a smaller model, degrade to a cached answer, defer the task, or honestly tell the user. An unbounded queue makes all of those responses impossible by delaying the information until every option except failure has expired. Backpressure is not the system breaking. Backpressure is the system refusing to convert a capacity problem into a correctness problem. The most reliable agent systems in production are not the ones that never say no; they are the ones that say no early, while the no is still cheap." data-zh="这个修复方案有一个听起来像报错、实际是设计原则的名字：背压。一个在边缘就拒绝工作的有界队列不是在失败——它是在说真话。调用方立刻知道系统已经饱和，可以在几秒内做出反应：降级到更小的模型、退回到缓存答案、推迟任务、或者诚实地告诉用户。而无界队列把所有这些反应都变成不可能，因为它把信息推迟到除了失败之外的所有选项都过期之后。背压不是系统在崩溃。背压是系统拒绝把容量问题转化成正确性问题。生产环境里最可靠的智能体系统，不是从不说「不」的那些；而是趁「不」还便宜的时候，早早说「不」的那些。">The fix has a name that sounds like an error and is actually a design principle: backpressure. A bounded queue that rejects work at the edge is not failing — it is telling the truth. Backpressure is the system refusing to convert a capacity problem into a correctness problem.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrB1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrB2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="UNBOUNDED vs BOUNDED" data-zh="无界 vs 有界" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">UNBOUNDED vs BOUNDED</text>
+<!-- LEFT: unbounded -->
+<text data-en="THE SPONGE" data-zh="海绵" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="155" y="56">THE SPONGE</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="100" x="105" y="72"></rect>
+<text data-en="incoming work" data-zh="到达的工作" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="93">incoming work</text>
+<path d="M155 106 L155 124" fill="none" marker-end="url(#arrB1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="86" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="95" y="126"></rect>
+<line stroke="var(--accent-3)" stroke-width="1" x1="103" x2="207" y1="142" y2="142"></line>
+<line stroke="var(--accent-3)" stroke-width="1" x1="103" x2="207" y1="156" y2="156"></line>
+<line stroke="var(--accent-3)" stroke-width="1" x1="103" x2="207" y1="170" y2="170"></line>
+<line stroke="var(--accent-3)" stroke-dasharray="3,3" stroke-width="1" x1="103" x2="207" y1="184" y2="184"></line>
+<line stroke="var(--accent-3)" stroke-dasharray="3,3" stroke-width="1" x1="103" x2="207" y1="198" y2="198"></line>
+<text data-en="∞ no limit" data-zh="∞ 无上限" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="155" y="222">∞ no limit</text>
+<path d="M155 226 L155 244" fill="none" marker-end="url(#arrB1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="stale context · dead sessions · retry breeding" data-zh="过期上下文 · 死会话 · 重试繁殖" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="155" y="270">stale context · dead sessions · retry breeding</text>
+<text data-en="failure discovered in hours" data-zh="失败以小时计才被发现" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="155" y="308">failure discovered in hours</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="310" x2="310" y1="48" y2="330"></line>
+<!-- RIGHT: bounded -->
+<text data-en="THE VALVE" data-zh="阀门" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="465" y="56">THE VALVE</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="100" x="415" y="72"></rect>
+<text data-en="incoming work" data-zh="到达的工作" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="93">incoming work</text>
+<path d="M465 106 L465 124" fill="none" marker-end="url(#arrB2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="60" rx="8" stroke="var(--accent)" stroke-width="2" width="120" x="405" y="126"></rect>
+<text data-en="BOUNDED QUEUE" data-zh="有界队列" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="465" y="150">BOUNDED QUEUE</text>
+<text data-en="depth = 50 · oldest dropped" data-zh="深度 = 50 · 丢最旧的" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="465" y="168">depth = 50 · oldest dropped</text>
+<!-- accept path -->
+<path d="M465 186 C465 200 465 205 465 216" fill="none" marker-end="url(#arrB2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<text data-en="✓ run" data-zh="✓ 执行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="236">run</text>
+<!-- reject path -->
+<path d="M405 156 C360 156 340 180 320 196" fill="none" marker-end="url(#arrB1)" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3"></path>
+<text data-en="✗ reject early →" data-zh="✗ 提前拒绝 →" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="212">reject early →</text>
+<text data-en="caller degrades in seconds" data-zh="调用方在几秒内降级" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="270">caller degrades in seconds</text>
+<text data-en="capacity stays a capacity problem" data-zh="容量问题保持为容量问题" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="465" y="308">capacity stays a capacity problem</text>
+</svg>
+<p class="diagram-caption" data-en="On the left, the default: a queue with no limit absorbs every request, and each one it absorbs is a promise made without a plan — stale by execution, fertile ground for retries. On the right, the same system with a bound and an explicit reject edge. Refusal at the edge converts saturation from a delayed correctness failure into an immediate, cheap signal the caller can act on while every fallback is still available." data-zh="左边是默认做法：一个没有上限的队列吸收每一个请求，而它吸收的每一个，都是一个没有计划的承诺——到执行时早已过期，还是重试的温床。右边是同一个系统，加了上限和一条显式的拒绝边。边缘处的拒绝，把饱和从一个延迟到来的正确性失败，变成一个即时、廉价的信号，让调用方在所有退路都还在的时候就能行动。">On the left, the default: a queue with no limit absorbs every request, and each one it absorbs is a promise made without a plan. On the right, the same system with a bound and an explicit reject edge — refusal at the edge converts saturation into an immediate, cheap signal.</p>
+</div>
+<h3 data-en="Priority inversion with a friendly face" data-zh="一副友好面孔的优先级倒置">Priority inversion with a friendly face</h3>
+<p data-en="The second failure is subtler, because nothing breaks. One queue, first-in-first-out, perfectly fair — and perfectly wrong. A user asks a question that needs a two-second model call; behind it in the same queue sits a batch job that will think for eleven minutes about a document nobody is waiting for. Fairness at the task level becomes cruelty at the human level. Worse, in agent systems the shared resource is rarely visible: one rate limit, one connection pool, one context cache, one human approver — and the background traffic quietly starves the interactive traffic that is the entire reason the system exists. Priority inversion in classical systems took down Mars rovers; in agent systems it just takes down the product experience, one eleven-minute wait at a time." data-zh="第二种失败更隐蔽，因为什么都没坏。一个队列，先进先出，绝对公平——也绝对错误。一个用户问了一个需要两秒钟模型调用的问题；在同一个队列里排在它后面的，是一个没人等待的批处理任务，要对一份文档思考十一分钟。任务层面的公平，变成人类层面的残忍。更糟的是，在智能体系统里，那个被共享的资源往往是看不见的：同一个速率限制、同一个连接池、同一个上下文缓存、同一个人类审批者——后台流量悄悄饿死了交互流量，而交互流量正是这个系统存在的全部理由。经典系统里的优先级倒置搞垮过火星车；在智能体系统里，它只是每次用十一分钟的等待，搞垮一次产品体验。">The second failure is subtler, because nothing breaks. One queue, first-in-first-out, perfectly fair — and perfectly wrong. Fairness at the task level becomes cruelty at the human level.</p>
+<p data-en="The answer is lanes. Not a smarter scheduler — lanes, which are dumber and better. An interactive lane with a strict small budget and preemption: user-visible work runs now, or it does not run at all, because a late answer to a waiting human is worth less than no answer. A batch lane for scheduled, resumable work that can be paused mid-thought and picked up tomorrow. A background lane for scavenger jobs — re-indexing, compaction, evaluation runs — that lives entirely on capacity nobody else wants, and is the first thing sacrificed when traffic spikes. Lanes turn one impossible scheduling problem into three easy capacity problems. The teams that ship them discover something else for free: the queues between the lanes become the system's actual to-do list — durable, inspectable, and honest in a way no agent's internal monologue ever is." data-zh="答案是车道。不是更聪明的调度器——是车道，更笨，也更好。一条交互车道，预算严格而有限，且可抢占：用户可见的工作要么现在跑，要么干脆不跑，因为对一个等待中的人类来说，迟到的答案不如没有答案。一条批处理车道，放可调度、可恢复的工作，可以在思考到一半时暂停，明天接着来。一条后台车道，放拾荒任务——重建索引、压缩、评测跑——完全活在没人要的容量上，流量一冲高它第一个被牺牲。车道把一个不可能的调度问题，变成三个简单的容量问题。部署了车道的团队还免费发现了另一件事：车道之间的队列，成了系统真正的待办清单——持久、可检视，比任何智能体的内心独白都诚实。">The answer is lanes. Not a smarter scheduler — lanes, which are dumber and better. Lanes turn one impossible scheduling problem into three easy capacity problems, and the queues between them become the system's actual to-do list.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrL1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrL2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrL3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+<marker id="arrL4" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THREE LANES, ONE ENGINE" data-zh="三条车道，一台引擎" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THREE LANES, ONE ENGINE</text>
+<!-- admission control -->
+<rect fill="var(--accent-dim)" height="50" rx="10" stroke="var(--accent)" stroke-width="2.5" width="170" x="220" y="44"></rect>
+<text data-en="ADMISSION CONTROL" data-zh="准入控制" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="305" y="66">ADMISSION CONTROL</text>
+<text data-en="routes · bounds · sheds" data-zh="路由 · 限界 · 丢弃" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="305" y="84">routes · bounds · sheds</text>
+<!-- three lanes -->
+<path d="M280 94 C240 120 190 130 150 140" fill="none" marker-end="url(#arrL2)" stroke="var(--accent)" stroke-width="2"></path>
+<path d="M305 94 L305 140" fill="none" marker-end="url(#arrL3)" stroke="var(--accent-2)" stroke-width="2"></path>
+<path d="M330 94 C370 120 420 130 460 140" fill="none" marker-end="url(#arrL4)" stroke="var(--accent-3)" stroke-width="2"></path>
+<!-- interactive lane -->
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent)" stroke-width="2" width="130" x="85" y="142"></rect>
+<text data-en="INTERACTIVE" data-zh="交互车道" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="150" y="163">INTERACTIVE</text>
+<text data-en="small budget · preempts" data-zh="小预算 · 可抢占" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="150" y="180">small budget · preempts</text>
+<text data-en="latency is the product" data-zh="延迟就是产品" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="150" y="193">latency is the product</text>
+<!-- batch lane -->
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="130" x="240" y="142"></rect>
+<text data-en="BATCH" data-zh="批处理车道" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="305" y="163">BATCH</text>
+<text data-en="resumable · checkpointed" data-zh="可恢复 · 有检查点" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="305" y="180">resumable · checkpointed</text>
+<text data-en="runs tonight, not now" data-zh="今晚跑，不现在跑" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="305" y="193">runs tonight, not now</text>
+<!-- background lane -->
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="130" x="395" y="142"></rect>
+<text data-en="BACKGROUND" data-zh="后台车道" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="460" y="163">BACKGROUND</text>
+<text data-en="scavenger capacity only" data-zh="只用拾荒容量" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="460" y="180">scavenger capacity only</text>
+<text data-en="first to be sacrificed" data-zh="第一个被牺牲" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="460" y="193">first to be sacrificed</text>
+<!-- converge to engine -->
+<path d="M150 198 C150 230 220 250 280 262" fill="none" marker-end="url(#arrL2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M305 198 L305 262" fill="none" marker-end="url(#arrL3)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<path d="M460 198 C460 230 390 250 330 262" fill="none" marker-end="url(#arrL4)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="44" rx="10" stroke="var(--text-tertiary)" stroke-width="1.5" width="180" x="215" y="264"></rect>
+<text data-en="SHARED ENGINE" data-zh="共享引擎" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="305" y="284">SHARED ENGINE</text>
+<text data-en="model · tools · rate limits" data-zh="模型 · 工具 · 速率限制" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="305" y="300">model · tools · rate limits</text>
+<text data-en="one queue was one problem; three lanes are three easy ones" data-zh="一个队列是一个难题；三条车道是三个简单题" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="310" y="332">one queue was one problem; three lanes are three easy ones</text>
+</svg>
+<p class="diagram-caption" data-en="Admission control inspects each arriving task and routes it: user-visible work to a lane with a small, strictly bounded budget and the right to preempt; scheduled work to a resumable batch lane; scavenger work to background capacity that is first to be shed under load. All three still share the same engine and the same rate limits — but the lanes decide who waits, who degrades, and who is dropped, which is exactly the decision FIFO was silently making wrong." data-zh="准入控制检查每一个到达的任务并路由它：用户可见的工作进入一条预算小而严格有界、拥有抢占权的车道；可调度的工作进入可恢复的批处理车道；拾荒工作进入负载一高就第一个被丢弃的后台容量。三者依然共享同一台引擎、同样的速率限制——但由车道来决定谁等待、谁降级、谁被丢弃，而这恰恰是先进先出一直在悄悄做错的决定。">Admission control routes each arriving task: user-visible work to a bounded, preemptive lane; scheduled work to a resumable batch lane; scavenger work to background capacity that is first to be shed. The lanes decide who waits, who degrades, and who is dropped.</p>
+</div>
+<h3 data-en="The queue is the system's honest memory" data-zh="队列是系统诚实的记忆">The queue is the system's honest memory</h3>
+<p data-en="There is a deeper reason to treat the queue as architecture rather than plumbing: it is the only place an agent system keeps promises. A model's context is amnesia between runs. A trace is a story about the past. But a durable queue entry is a commitment about the future — this work, these inputs, this priority, pending — and it survives crashes, model upgrades, and the death of the process that created it. Teams that internalize this stop building agents whose plan lives in a prompt and start building systems whose plan lives in a queue: every intention expressed as an addressable, inspectable, cancellable task. When something goes wrong, they do not ask the agent what it was doing — the agent will happily hallucinate an answer — they read the queue, which cannot flatter itself. The gap between those two debugging experiences is the gap between guessing and knowing." data-zh="把队列当作架构而不是管道，还有一个更深的理由：它是智能体系统唯一保存承诺的地方。模型的上下文，在两次运行之间是失忆。一条 trace 是关于过去的故事。而一条持久的队列条目，是关于未来的承诺——这份工作、这些输入、这个优先级、待处理——它扛得住崩溃、扛得住模型升级、扛得住创建它的进程的死亡。把这内化了的团队，不再构建计划活在 prompt 里的智能体，而是构建计划活在队列里的系统：每一个意图，都表达为一个可寻址、可检视、可取消的任务。出了问题时，他们不问智能体刚才在干什么——智能体会愉快地幻觉出一个答案——他们读队列，而队列无法自我美化。这两种调试体验之间的差距，就是猜测和知道之间的差距。">There is a deeper reason to treat the queue as architecture: it is the only place an agent system keeps promises. A durable queue entry is a commitment about the future, and it survives crashes, model upgrades, and the death of the process that created it.</p>
+<p data-en="This is also what the queue says about ownership. The generator is rented from a lab and swapped quarterly. The prompts dissolve into the next model's training data. But the scheduling topology — the lanes, the bounds, the admission rules, the shed order — is the part that encodes what the team actually believes about its users and its workload. It compounds: every tuning of a queue depth is a hypothesis tested against production, and the hypotheses accumulate into institutional knowledge no model upgrade can erase. Measure queue depth before you measure token usage. Bound before you scale. Route before you optimize. The teams that do this are not the ones with the best models. They are the ones whose systems stay honest when the models get cheap, the traffic triples, and everyone else's politely drowns in their own unbounded queue." data-zh="这也正是队列所说的「所有权」。生成器是从某家实验室租来的，每季度换一代。prompt 会溶解进下一个模型的训练数据。但调度拓扑——车道、上限、准入规则、丢弃顺序——编码的是团队对自己用户和工作量的真实信念。它会复利：每一次队列深度的调整，都是一个拿到生产环境验证的假设，而这些假设积累成模型升级也抹不掉的组织知识。先测队列深度，再测 token 用量。先设上限，再谈扩容。先做路由，再谈优化。这样做的团队，不是拥有最好模型的团队。而是当模型变便宜、流量翻三倍、其他所有人的系统礼貌地淹死在自己无界队列里时，系统依然诚实的那些团队。">The generator is rented from a lab and swapped quarterly. But the scheduling topology — the lanes, the bounds, the admission rules — encodes what the team actually believes about its users and its workload. Measure queue depth before token usage. Bound before you scale. Route before you optimize.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
