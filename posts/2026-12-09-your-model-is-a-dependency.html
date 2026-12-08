@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Your Model Is a Dependency — AI Frontlines</title>
+<meta content="Agent teams argue about which model is best while treating it as the soul of their system. The wrong frame: the model is a dependency — rented, versioned badly, and swapped without your consent. Real agent engineering treats every model upgrade like a dependency upgrade: pinned by evals, gated by canaries, and fenced behind an ABI the team actually owns." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=19" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 9, 2026" data-zh="2026年12月9日">December 9, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Your Model Is a Dependency" data-zh="模型只是一个依赖">Your Model Is a Dependency</h1>
+<p class="post-header-deck" data-en="Agent teams argue about which model is smartest while treating the winner as the soul of their system. That is the wrong frame. The model is a dependency: rented, badly versioned, and swapped without your consent. The engineering discipline that saves you is fifty years old — lockfiles, canaries, and a stable interface — ported to a component that upgrades itself while you sleep." data-zh="智能体团队争论哪个模型最聪明，然后把赢家当作系统的灵魂。这个框架从根上就错了。模型是一个依赖：租来的、版本号一团糟、还会不经你同意就被换掉。能救你的工程纪律有五十年历史——锁文件、灰度发布、稳定的接口——只是移植到了一个会在你睡觉时自己升级的组件上。">Agent teams argue about which model is smartest while treating the winner as the soul of their system. The model is a dependency: rented, badly versioned, and swapped without your consent.</p>
+</header>
+<article class="post-body">
+<p data-en="Every agent team eventually has the same argument. Someone wants to switch to the new model because the benchmarks moved; someone else resists because the last switch broke their JSON formatting for a week. The argument never resolves, because both sides share a hidden assumption: that the model is the load-bearing part of the system, and choosing it is an architectural decision. Flip the assumption and the argument dissolves. The model is not the architecture. The model is a dependency — one line in a manifest — and the only real question is whether the system around it was built to survive a dependency that gets replaced every few months, sometimes silently, always in someone else's schedule." data-zh="每个智能体团队最终都会有同一场争论。有人想换新模型，因为榜单动了；有人反对，因为上一次切换让他们的 JSON 格式坏了一个星期。这场争论永远没有结论，因为双方共享一个隐藏假设：模型是系统的承重部分，选模型是一个架构决策。把这个假设翻过来，争论就消解了。模型不是架构。模型是一个依赖——清单里的一行——而唯一真正的问题是：围绕它建的系统，是否扛得住一个每隔几个月就被替换、有时悄无声息、永远按别人的日程表来替换的依赖。">Every agent team eventually has the same argument. Someone wants the new model because the benchmarks moved; someone else resists because the last switch broke their formatting for a week. The argument never resolves, because both sides assume the model is the load-bearing part of the system. It isn't. The model is a dependency — one line in a manifest.</p>
+<p data-en="Software spent decades learning what happens when a critical component is controlled by someone else. The answer was not to avoid dependencies; it was to invent dependency management: version pinning, lockfiles, semantic versioning, staged rollouts, the right to refuse an upgrade. None of that wisdom assumed the dependency would cooperate. It assumed the opposite — that any external component will eventually change in a way that breaks you, on a day you did not choose. Agent engineering is now in exactly that position, with one aggravation the old discipline never faced: model providers can update the behavior of a model without shipping a new version number at all. In library terms, this is a dependency that mutates in place. The habits that keep agent systems alive are all versions of one idea: stop loving the dependency, start managing it." data-zh="软件行业花了几十年学习「关键组件被别人控制」会发生什么。答案不是回避依赖，而是发明了依赖管理：版本锁定、锁文件、语义化版本、分阶段发布、拒绝升级的权利。这些智慧没有一条假设依赖会配合。它们假设的是相反的事——任何外部组件最终都会以某种方式变化并把你搞坏，而且挑的是一个你没选的日子。智能体工程现在正处于同样的位置，还多了一个旧学科从未面对过的麻烦：模型供应商可以在完全不发布新版本号的情况下，更新模型的行为。用库的话说，这是一个会原地变异的依赖。让智能体系统活下来的习惯，全是同一个思想的不同版本：别爱依赖，去管理它。">Software spent decades learning what happens when a critical component is controlled by someone else. The answer was dependency management: version pinning, lockfiles, staged rollouts, the right to refuse an upgrade. Agent engineering now needs all of it — with one aggravation the old discipline never faced: providers can change model behavior without shipping a new version number at all.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="THE UPGRADE YOU DIDN'T REQUEST" data-zh="你没有申请过的升级" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE UPGRADE YOU DIDN'T REQUEST</text>
+<!-- baseline behavior -->
+<text data-en="TASK SUCCESS" data-zh="任务成功率" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="60" y="62">TASK SUCCESS</text>
+<line stroke="var(--accent-3)" stroke-dasharray="2,4" stroke-width="1" x1="60" x2="570" y1="100" y2="100"></line>
+<path d="M60 100 L230 100" fill="none" stroke="var(--accent-3)" stroke-width="2.5"></path>
+<!-- silent swap marker -->
+<line stroke="var(--accent)" stroke-width="2" x1="230" x2="230" y1="50" y2="300"></line>
+<circle cx="230" cy="100" fill="var(--accent)" r="7" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="same version string" data-zh="版本号没变" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="230" y="80">same version string</text>
+<!-- drift after swap -->
+<path d="M230 100 C300 104 340 118 390 140 C450 166 510 196 570 222" fill="none" stroke="var(--accent-2)" stroke-width="2"></path>
+<text data-en="BEHAVIOR DRIFT" data-zh="行为漂移" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="360" y="130">BEHAVIOR DRIFT</text>
+<!-- annotations -->
+<rect fill="var(--accent-dim)" height="52" opacity="0.55" rx="8" width="470" x="75" y="278"></rect>
+<text data-en="No commit. No changelog. No revert. The agent just gets subtly worse at its job." data-zh="没有 commit。没有变更日志。没法回滚。智能体只是悄悄变得不太胜任了。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11.5" font-style="italic" text-anchor="middle" x="310" y="308">No commit. No changelog. No revert. The agent just gets subtly worse at its job.</text>
+<!-- timeline ticks -->
+<line stroke="var(--text-tertiary)" stroke-width="1" x1="60" x2="570" y1="250" y2="250"></line>
+<circle cx="100" cy="250" fill="var(--text-tertiary)" r="3"></circle>
+<circle cx="230" cy="250" fill="var(--accent)" r="3"></circle>
+<circle cx="400" cy="250" fill="var(--text-tertiary)" r="3"></circle>
+<circle cx="540" cy="250" fill="var(--text-tertiary)" r="3"></circle>
+<text data-en="quarter begins" data-zh="季度开始" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="100" y="268">quarter begins</text>
+<text data-en="provider-side update" data-zh="供应商侧更新" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="230" y="268">provider-side update</text>
+<text data-en="two months later" data-zh="两个月后" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="400" y="268">two months later</text>
+<text data-en="someone notices" data-zh="终于有人注意到" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="540" y="268">someone notices</text>
+</svg>
+<p class="diagram-caption" data-en="Provider-side updates can change a model's behavior without a version bump: a re-tune, a safety patch, a quiet deprecation of a formatting habit your prompt secretly relied on. The system's own metrics drift slowly enough that every individual day looks like noise, and the damage is discovered as a trend, months late, with no commit to revert to. This is a dependency that mutates in place — the one failure mode classic package management was never designed for." data-zh="供应商侧的更新可以在版本号不变的情况下改变模型的行为：一次重新调优、一个安全补丁、悄悄废掉你的 prompt 暗中依赖的某个格式习惯。系统自己的指标漂移得足够慢，以至于每一天单独看都像噪音，而损害被发现时已是几个月后的趋势，且没有可以回滚的 commit。这是一个会原地变异的依赖——经典包管理从未为之设计的那一种失败模式。">Provider-side updates can change a model's behavior without a version bump. The damage is discovered as a trend, months late, with no commit to revert to. This is a dependency that mutates in place — the one failure mode classic package management never faced.</p>
+</div>
+<h3 data-en="Nobody semantic-versions a model" data-zh="没人给模型做过语义化版本">Nobody semantic-versions a model</h3>
+<p data-en="A version number communicates a promise: same major version, compatible behavior; minor bump, additive change; patch, safe. Model versioning makes no such promise, because model behavior is not enumerable the way an API surface is. A retrained checkpoint is a new distribution, not a new feature list. The refusal boundary moves; a tool-calling format that worked ten thousand times starts emitting a trailing comma; the model gets slightly more helpful in ways that make it interrupt your harness's carefully-timed tool sequence. Every one of those is a breaking change wearing a patch version's clothes. Teams that treat model names as stable interfaces are depending on a contract that was never offered to them — and the bill arrives exactly when a provider ships an improvement." data-zh="版本号传递的是一个承诺：大版本不变，行为兼容；小版本升级，只加不改；补丁版，安全。模型版本从不做这样的承诺，因为模型的行为不像 API 表面那样可以枚举。一个重新训练的检查点是一份新的分布，不是一份新功能清单。拒答的边界在移动；一个工作过一万次的工具调用格式开始多输出一个尾部逗号；模型在某些方面变得更有用了，而这让它在你的 harness 精心安排的工具时序里插嘴。每一条都是穿着补丁版本号外衣的破坏性变更。把模型名当作稳定接口的团队，依赖的是一份从未被提供过的契约——而账单恰好在供应商发布一次「改进」时寄到。">A version number is a promise: same major, compatible behavior. Model versioning makes no such promise — a retrained checkpoint is a new distribution, not a feature list. Every quiet formatting change is a breaking change wearing a patch version's clothes.</p>
+<p data-en="The consequence is that in agent systems, the lockfile cannot be a version string. It has to be a behavior envelope: a set of recorded good runs — golden trajectories — that define what 'this model, working correctly' means. Pinning the model then means something auditable: the current endpoint is accepted only while it still clears the envelope. When a provider mutates the model in place, the envelope catches it the same day, because the golden trajectories fail before the users do. This inverts the usual relationship with benchmarks entirely. Public leaderboards tell a team nothing about their workload; a private trajectory suite tells them everything. The teams that survive upgrades are not the ones that read the changelog most carefully. They are the ones that wrote the changelog the provider never shipped — for the exact tasks, tools, and formats their system actually runs." data-zh="结果就是：在智能体系统里，锁文件不能是一串版本号。它必须是一个行为包络：一组录制好的成功运行——黄金轨迹——定义「这个模型、正常工作」是什么意思。于是锁定模型就有了一个可审计的含义：当前的端点只有在仍然跑得出这个包络时才被接受。当供应商原地变异模型时，包络当天就能抓住它，因为黄金轨迹会比用户先失败。这彻底反转了与基准测试的通常关系。公开榜单对一个团队自己的工作负载几乎什么都不说；一套私有的轨迹套件什么都肯说。扛得住升级的团队，不是把变更日志读得最仔细的那些。而是替供应商写出了那份从未发布的变更日志——针对系统真正在跑的任务、工具和格式。">In agent systems, the lockfile cannot be a version string. It has to be a behavior envelope: recorded good runs that define what "this model, working correctly" means. When a provider mutates the model in place, the envelope catches it the same day — the golden trajectories fail before the users do.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrE1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrE2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrE3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE EVAL GATE" data-zh="评测门禁" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE EVAL GATE</text>
+<!-- candidate -->
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="140" x="30" y="52"></rect>
+<text data-en="CANDIDATE" data-zh="候选模型" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="100" y="72">CANDIDATE</text>
+<text data-en="new model · new tune" data-zh="新模型 · 新调优" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="100" y="88">new model · new tune</text>
+<!-- golden trajectories -->
+<path d="M170 75 L212 75" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--accent-dim)" height="64" rx="10" stroke="var(--accent)" stroke-width="2.5" width="160" x="216" y="44"></rect>
+<text data-en="GOLDEN TRAJECTORIES" data-zh="黄金轨迹套件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="296" y="66">GOLDEN TRAJECTORIES</text>
+<text data-en="real tasks · real tools · real formats" data-zh="真实任务 · 真实工具 · 真实格式" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="296" y="82">real tasks · real tools · real formats</text>
+<text data-en="the lockfile that isn't a string" data-zh="不是字符串的锁文件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="296" y="97">the lockfile that isn't a string</text>
+<!-- canary -->
+<path d="M376 75 L418 75" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="120" x="422" y="52"></rect>
+<text data-en="CANARY 5%" data-zh="灰度 5%" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="482" y="72">CANARY 5%</text>
+<text data-en="diffed against the gate" data-zh="与门禁结果做对比" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="482" y="88">diffed against the gate</text>
+<!-- fail path -->
+<path d="M296 108 C296 150 200 160 140 166" fill="none" marker-end="url(#arrE2)" stroke="var(--accent-3)" stroke-width="1.8" stroke-dasharray="5,3"></path>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="130" x="40" y="150"></rect>
+<text data-en="✗ REJECTED" data-zh="✗ 拒绝" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="105" y="167">✗ REJECTED</text>
+<text data-en="envelope broken · stay pinned" data-zh="包络被破坏 · 保持锁定" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="105" y="181">envelope broken · stay pinned</text>
+<!-- pass path -->
+<path d="M482 98 C482 150 430 175 370 190" fill="none" marker-end="url(#arrE3)" stroke="var(--accent-2)" stroke-width="1.8"></path>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="130" x="420" y="196"></rect>
+<text data-en="✓ ROLLOUT 100%" data-zh="✓ 全量上线" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="485" y="213">✓ ROLLOUT 100%</text>
+<text data-en="re-pin the envelope" data-zh="重新锁定包络" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="485" y="227">re-pin the envelope</text>
+<!-- continuous loop -->
+<path d="M296 108 C296 260 296 268 296 292" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="2,3"></path>
+<rect fill="var(--bg-surface)" height="46" rx="10" stroke="var(--text-tertiary)" stroke-width="1.5" width="300" x="160" y="294"></rect>
+<text data-en="RUNS NIGHTLY — EVEN WITH NO CANDIDATE" data-zh="每晚运行——即使没有候选模型" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="313">RUNS NIGHTLY — EVEN WITH NO CANDIDATE</text>
+<text data-en="catches the silent in-place mutations too" data-zh="也抓得住悄无声息的原地变异" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="330">catches the silent in-place mutations too</text>
+</svg>
+<p class="diagram-caption" data-en="The gate is boring on purpose: a candidate — or the current model, run nightly against a battery of recorded good trajectories — either clears the envelope or does not. Failures block the upgrade and stay pinned to the last accepted behavior. The nightly leg is the part most teams skip, and it is the only defense against the provider updating the model under the same version string: the gate must run even when nothing was shipped, because sometimes nothing shipping is exactly what changed." data-zh="这道门禁刻意做得无聊：一个候选模型——或者当前的模型，每晚对一组录制好的黄金轨迹运行——要么跑得出包络，要么跑不出。失败会挡下升级，保持锁定在上一次被接受的行为上。每晚那一跳是大多数团队跳过的部分，而它是对抗「供应商在版本号不变的情况下更新模型」的唯一防线：门禁必须在什么都没发布的时候也照跑，因为有时恰恰是「没发布」这件事本身变了。">The gate is boring on purpose: the current model runs nightly against recorded good trajectories and either clears the envelope or does not. The nightly leg is what most teams skip — and it is the only defense against silent in-place mutation.</p>
+</div>
+<h3 data-en="Build the ABI, rent the chip" data-zh="自建 ABI，租用芯片">Build the ABI, rent the chip</h3>
+<p data-en="The second discipline is an interface boundary. Mature codebases do not call a dependency from two hundred places; they call it from one adapter, so the swap cost is one file instead of a codebase-wide hunt. Agent systems need the same wall, and it has a precise shape: everything the model touches — tool schemas, context assembly, response parsing, retry and fallback routing — lives on the harness side of the wall, expressed in terms the team owns. What lives on the model side is deliberately small: generate a completion, given this contract. The teams that draw this wall cleanly discover that most of what they thought was model engineering was never model-side at all. How tools are described, how errors are fed back, how the context is budgeted and compacted, which model handles which lane — these are the ABI, and they survive every swap." data-zh="第二条纪律是一个接口边界。成熟的代码库不会在两百个地方直接调用依赖；它们只在一个适配器里调用，这样替换成本是一个文件，而不是全代码库的大搜捕。智能体系统需要同样的墙，而且它的形状是精确的：模型触碰的一切——工具 schema、上下文组装、响应解析、重试与回退路由——都放在墙的 harness 一侧，用团队自己拥有的术语表达。放在模型一侧的东西被刻意做得很小：在给定契约的前提下，生成一次补全。把这堵墙画干净的团队会发现，他们原以为是模型工程的东西，大部分从来就不在模型那一侧。工具如何被描述、错误如何被回喂、上下文如何做预算和压缩、哪条车道用哪个模型——这些就是 ABI，而它们在每一次替换后都安然无恙。">Mature codebases do not call a dependency from two hundred places; they call it from one adapter, so the swap cost is one file. Agent systems need the same wall: tool schemas, context assembly, response parsing, and routing live on the harness side. What survives every swap is the ABI.</p>
+<p data-en="This is also the honest answer to the routing fad. Multi-model routing is often sold as a performance feature — send the easy calls to the cheap model — but its real value is dependency hygiene. A routing table with fast, cheap, and deep lanes, each behind the same tool contract and each gated by its own envelope, converts a single point of failure into a portfolio. When one provider has a bad week, degrades a behavior, or reprices, the routing table absorbs the shock the way a load balancer absorbs a dead backend. And the prompt-side of the system starts to clean itself up, because anything that only works with one specific model — a stop-sequence trick, a bespoke few-shot stack tuned to one checkpoint's quirks — is revealed as technical debt the moment a second model has to clear the same trajectory. The wall does not just enable swapping. It makes the un-swappable parts visible, which is half of deleting them." data-zh="这也是对「多模型路由」这股风潮的诚实回答。多模型路由常被当作性能特性来卖——把简单的调用发给便宜的模型——但它真正的价值是依赖卫生。一张路由表，分出快、便宜、深三条车道，每条都挂在同一份工具契约后面，每条都有自己的一道包络门禁，就把一个单点故障变成了一份投资组合。当某家供应商度过糟糕的一周、让某个行为退化、或者重新定价时，路由表吸收冲击的方式，和负载均衡器吸收一台死掉的后端一模一样。而系统 prompt 那一侧也开始自我清理，因为任何只与某一个特定模型配合的东西——一个停止序列的技巧、一套针对某个检查点怪癖精调的 few-shot——在第二个模型必须跑通同一条轨迹的那一刻，就暴露成了技术债。这堵墙不只是让替换成为可能。它让不可替换的部分显形，而这已经是删掉它们的一半工程了。">Multi-model routing is often sold as a performance feature, but its real value is dependency hygiene: a routing table with fast, cheap, and deep lanes converts a single point of failure into a portfolio. The wall also makes the un-swappable parts visible — which is half of deleting them.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrF1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrF2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="WHAT SURVIVES THE SWAP" data-zh="替换之后，什么还活着" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHAT SURVIVES THE SWAP</text>
+<!-- harness -->
+<rect fill="var(--bg-surface)" height="44" rx="10" stroke="var(--accent)" stroke-width="2.5" width="180" x="220" y="44"></rect>
+<text data-en="THE HARNESS ABI" data-zh="HARNESS 的 ABI" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="64">THE HARNESS ABI</text>
+<text data-en="one adapter · one swap point" data-zh="一个适配器 · 一个替换点" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="80">one adapter · one swap point</text>
+<!-- two columns -->
+<path d="M280 88 C230 110 170 118 120 128" fill="none" marker-end="url(#arrF2)" stroke="var(--accent-3)" stroke-width="1.8" stroke-dasharray="5,3"></path>
+<path d="M340 88 C390 110 450 118 500 128" fill="none" marker-end="url(#arrF1)" stroke="var(--accent)" stroke-width="1.8"></path>
+<!-- left: dissolves -->
+<rect fill="var(--bg-surface)" height="120" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="45" y="130"></rect>
+<text data-en="DISSOLVES" data-zh="会消散的" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="120" y="152">DISSOLVES</text>
+<text data-en="prompt micro-tuning" data-zh="prompt 微调技巧" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="120" y="172">prompt micro-tuning</text>
+<text data-en="stop-sequence tricks" data-zh="停止序列窍门" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="120" y="190">stop-sequence tricks</text>
+<text data-en="format quirks &amp; workarounds" data-zh="格式怪癖与绕法" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="120" y="208">format quirks</text>
+<text data-en="few-shot stacks overfit" data-zh="过拟合的 few-shot" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="120" y="226">few-shot overfits</text>
+<text data-en="rebuilt every swap" data-zh="每次替换都重写" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="120" y="244">rebuilt every swap</text>
+<!-- right: survives -->
+<rect fill="var(--bg-surface)" height="120" rx="9" stroke="var(--accent)" stroke-width="2" width="150" x="425" y="130"></rect>
+<text data-en="SURVIVES" data-zh="长存的" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="500" y="152">SURVIVES</text>
+<text data-en="tool contracts &amp; schemas" data-zh="工具契约与 schema" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="500" y="172">tool contracts</text>
+<text data-en="context budget policy" data-zh="上下文预算策略" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="500" y="190">context budget policy</text>
+<text data-en="queue &amp; lane topology" data-zh="队列与车道拓扑" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="500" y="208">queue topology</text>
+<text data-en="the trajectory suite" data-zh="黄金轨迹套件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="500" y="226">the trajectory suite</text>
+<text data-en="compounds across swaps" data-zh="跨替换复利积累" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="500" y="244">compounds across swaps</text>
+<!-- model slots -->
+<path d="M310 88 L310 264" fill="none" stroke="var(--text-tertiary)" stroke-width="1" stroke-dasharray="2,4"></path>
+<path d="M310 264 L310 282" fill="none" marker-end="url(#arrF1)" stroke="var(--accent)" stroke-width="1.8"></path>
+<rect fill="var(--bg-surface)" height="48" rx="10" stroke="var(--text-tertiary)" stroke-width="1.5" width="380" x="120" y="284"></rect>
+<text data-en="SWAPPABLE MODELS:  fast lane · cheap lane · deep lane" data-zh="可替换的模型：快车道 · 省钱车道 · 深度车道" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="305">SWAPPABLE MODELS: fast · cheap · deep</text>
+<text data-en="rented quarterly · gated by the same envelope" data-zh="按季度租用 · 用同一道包络把关" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="322">rented quarterly · gated by the same envelope</text>
+</svg>
+<p class="diagram-caption" data-en="One adapter sits between the harness and every model. On one side of the wall sit the artifacts tuned to one checkpoint's quirks — they dissolve on every swap and must be rebuilt, which is why they are debt. On the other side sit the contracts that no model can invalidate: tool schemas, context policy, scheduling topology, and the trajectory suite itself. The wall is what converts 'we rewrote our prompts for the new model' from a crisis into a routine with a diff you can review." data-zh="一个适配器立在 harness 与所有模型之间。墙的一侧是针对某个检查点的怪癖精调出来的产物——它们在每次替换后都会消散、必须重建，这正是它们是技术债的原因。另一侧是任何模型都无法使之失效的契约：工具 schema、上下文策略、调度拓扑，以及轨迹套件本身。这堵墙把「为新模型重写 prompt」从一场危机，变成一件有 diff 可以 review 的例行公事。">One adapter sits between the harness and every model. One side of the wall holds artifacts tuned to one checkpoint's quirks — they dissolve on every swap, which is why they are debt. The other side holds contracts no model can invalidate.</p>
+</div>
+<h3 data-en="The compounding asset is not the model" data-zh="会复利的资产不是模型">The compounding asset is not the model</h3>
+<p data-en="Step back and the ownership question answers itself. The model depreciates: it is rented, replaced on a vendor's schedule, and equalized by competitors within a quarter. The prompts tuned against it evaporate into the next checkpoint's training data. What appreciates is everything the model forces into existence: the trajectory suite that encodes what this product means by 'working', the tool contracts users actually rely on, the routing and scheduling topology tuned against real traffic, the corpus of past failures turned into regression cases. Every model swap, handled through the gate, deposits more of this — the envelope gets sharper with each rejection, the contracts get clearer with each migration. A team that swaps models every quarter with a gate and a wall ends the year owning a system. A team that swaps models every quarter by rewriting prompts owns a habit." data-zh="退后一步看，所有权的问题自己就有了答案。模型在贬值：它是租来的、按供应商的日程被替换、一个季度内就被竞争对手拉平。针对它精调的 prompt，蒸发进下一个检查点的训练数据。而升值的是模型逼你造出来的所有东西：编码了「这个产品所说的正常工作」的轨迹套件、用户真正依赖的工具契约、针对真实流量调过的路由与调度拓扑、由历史失败转化而来的回归用例库。每一次经过门禁的模型替换，都在往这里存入更多——每拒绝一次，包络就更锋利；每迁移一次，契约就更清晰。带着门禁和墙、每季度换一次模型的团队，年底拥有的是一个系统。靠重写 prompt 来换模型的团队，年底拥有的只是一个习惯。">The model depreciates: rented, replaced on a vendor's schedule, equalized by competitors within a quarter. What appreciates is everything the model forces into existence — the trajectory suite, the tool contracts, the routing topology, the regression corpus. Every swap through the gate deposits more of it.</p>
+<p data-en="None of this argues against strong models — a better dependency is still better, and refusing upgrades out of fear is its own failure. The argument is about posture. The question worth asking of any agent codebase is not 'which model does it use' but 'what happens to the system the day the model changes'. If the answer is a week of prompt archaeology and a quality dip nobody can explain, the model has quietly become the architecture, and the team has become a dependency of its dependency. Draw the wall, write the envelope, keep the gate running at night — even when nothing shipped, especially then. Rent the best chip available. Own the socket it plugs into." data-zh="这些都不是在反对强模型——更好的依赖终究更好，出于恐惧而拒绝升级本身也是一种失败。这里争论的是姿态。对一个智能体代码库真正值得问的问题，不是「它用哪个模型」，而是「模型变化的那一天，系统会发生什么」。如果答案是一周的 prompt 考古、加上一段没人说得清的质量下滑，那模型已经悄悄变成了架构，而团队变成了自己依赖的依赖。把墙画出来，把包络写下来，让门禁在夜里持续运行——即使什么都没发布，尤其是那时。租最好的芯片。拥有它插进去的那个插槽。">The question worth asking of any agent codebase is not "which model does it use" but "what happens the day the model changes". If the answer is a week of prompt archaeology, the model has become the architecture and the team has become a dependency of its dependency. Rent the best chip. Own the socket.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
