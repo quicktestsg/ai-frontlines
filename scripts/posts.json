@@ -1,5 +1,14 @@
 [
 {
+  "date": "2026-12-10",
+  "slug": "undo-is-an-architecture",
+  "title_en": "Undo Is an Architecture",
+  "title_zh": "撤销是一种架构",
+  "read_time": 9,
+  "excerpt_en": "When an agent run goes sideways, the natural first move is to go back — yet most harnesses treat the trajectory as a single append-only line, making 'now' and 'from scratch' the only reachable states. Design the run as a tree of checkpoints instead: record the irreproducible truth at every tool boundary, fork under a budget, and undo stops being a feature you forgot to add and becomes a property of the data model.",
+  "excerpt_zh": "当智能体运行跑偏，最自然的第一反应是回头——但大多数 harness 把轨迹当成一条只能追加的直线，让「现在」和「从头再来」成为仅有的可达状态。把运行设计成一棵检查点树：在每个工具边界录下无法复现的事实，在有预算的前提下分叉，撤销就不再是被遗忘的功能，而是数据模型的固有属性。"
+},
+{
   "date": "2026-12-09",
   "slug": "your-model-is-a-dependency",
   "title_en": "Your Model Is a Dependency",

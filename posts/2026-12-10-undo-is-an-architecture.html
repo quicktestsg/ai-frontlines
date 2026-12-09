@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Undo Is an Architecture — AI Frontlines</title>
+<meta content="Every agent system eventually needs to go back: a tool call went sideways, a branch of reasoning poisoned the context, a user wants to see what would have happened otherwise. Teams that treat rewind as a feature bolted on at the end discover it is impossible to add; teams that design for it from the first tool call get it almost for free. The difference is a data structure, not a library: the trajectory as a tree of checkpoints, every tool boundary a snapshot, every retry a fork." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=19" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 10, 2026" data-zh="2026年12月10日">December 10, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Undo Is an Architecture" data-zh="撤销是一种架构">Undo Is an Architecture</h1>
+<p class="post-header-deck" data-en="Every agent eventually needs to go back: a tool call went sideways, a reasoning branch poisoned the context, a user asks what would have happened otherwise. Teams that treat rewind as a late-stage feature discover it cannot be added; teams that design for it from the first tool call get it nearly free. The difference is not a library. It is a data structure: the trajectory as a tree of checkpoints, every tool boundary a snapshot, every retry a fork." data-zh="每个智能体迟早都需要回头：一次工具调用跑偏了、一条推理分支污染了上下文、用户想知道换条路会发生什么。把回退当作后期功能来补的团队会发现它根本加不上；从第一个工具调用起就为它做设计的团队，几乎免费就得到了它。差别不在库，而在数据结构：把轨迹存成一棵检查点树，每个工具边界都是快照，每次重试都是一次分叉。">Every agent eventually needs to go back. Teams that treat rewind as a late-stage feature discover it cannot be added; teams that design for it from the first tool call get it nearly free.</p>
+</header>
+<article class="post-body">
+<p data-en="Watch an agent fail in production and watch the humans respond. Someone restarts the run from the top and hopes for a different roll of the sampling dice. Someone pastes the last working output back into the prompt and nudges the model forward from there. Someone hand-rolls a diff between the two runs to find where things diverged. All three are doing the same job — rewinding — with duct tape, because the system was never built to go backward. The uncomfortable observation is that agents fail in ways that make backward motion the natural first move: the work is long, the early steps were probably fine, and the disaster is localized in the middle. Yet almost every harness treats the trajectory as a single append-only line, which means the only reachable states are 'now' and 'from scratch'. That gap is not a missing feature. It is a missing architecture." data-zh="观察一次线上智能体失败，再观察人类如何应对。有人从头重启整次运行，指望采样骰子这次掷出不同的点数。有人把最后一次正常的输出粘回 prompt，从那里推着模型往前走。有人手工对比两次运行的差异，找出分岔点。三个人在做同一件事——回退——只不过用的是胶带，因为这个系统从来就没被造得能往回走。一个令人不安的观察是：智能体的失败方式，恰恰让「往回走」成为最自然的第一反应——工作很长、前面的步骤大概率没问题、灾难只集中在中间。然而几乎每个 harness 都把轨迹当成一条只能追加的直线，这意味着唯一可达的状态是「现在」和「从头再来」。这个缺口不是缺失一个功能，而是缺失一种架构。">Watch an agent fail and watch the humans respond: restart from the top, paste the last good output back in, hand-diff the two runs. All of that is rewinding with duct tape, because the system was never built to go backward.</p>
+<p data-en="The fix starts with a decision about what a run actually is. The default mental model — a script that executes top to bottom — hides the truth. An agent run is a tree that gets linearized for display. Every tool call is a branch point: the harness chose one continuation, but the state that existed just before the call is a perfectly valid place to stand, and standing there again with different parameters, a different model, or simply a different sample is a fork. Systems that record those standing places — a snapshot of the context window, the tool results so far, the values of any scratch state, the choices not taken — can move sideways in time at will. Systems that only record the final transcript can do archaeology. The transcript is the story; the checkpoints are the physics. A surprising amount of agent engineering reduces to making sure the physics gets written down while the story is still being told." data-zh="修复始于一个决定：一次运行到底是什么。默认的心智模型——一段从上到下执行的脚本——掩盖了真相。一次智能体运行是一棵树，只是被压平成了线性展示。每次工具调用都是一个分支点：harness 选择了其中一条延续，但调用前一刻存在的状态，是一个完全合法的立足点；重新站上去，换参数、换模型、或者仅仅换一次采样，就是一次分叉。记录这些立足点——上下文窗口的快照、到目前为止的工具结果、所有草稿状态的值、以及当时没选的那些选项——的系统，可以在时间里随意横移。只记录最终转录文本的系统，只能做考古。转录是故事；检查点才是物理。智能体工程里惊人比例的工作，归根结底就是在保证：趁故事还在被讲述时，把物理也写下来。">An agent run is a tree that gets linearized for display. Every tool call is a branch point. Systems that record the states just before each call can move sideways in time at will; systems that only record the transcript can do archaeology.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrG1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrG2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE RUN IS A TREE, NOT A LINE" data-zh="运行是一棵树，不是一条线" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE RUN IS A TREE, NOT A LINE</text>
+<!-- root -->
+<circle cx="70" cy="170" fill="var(--accent)" r="8" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="root" data-zh="根" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="70" y="196">root</text>
+<!-- healthy left spine -->
+<path d="M78 170 C130 170 150 120 200 110" fill="none" stroke="var(--accent-3)" stroke-width="2.2"></path>
+<circle cx="215" cy="108" fill="var(--accent-3)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<path d="M221 106 C270 96 290 78 340 72" fill="none" stroke="var(--accent-3)" stroke-width="2.2"></path>
+<circle cx="355" cy="70" fill="var(--accent-3)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<path d="M361 69 C410 64 430 58 475 54" fill="none" stroke="var(--accent-3)" stroke-width="2.2"></path>
+<circle cx="490" cy="52" fill="var(--accent-3)" r="7" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="healthy path" data-zh="健康路径" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="480" y="34">healthy path</text>
+<!-- poisoned middle branch -->
+<path d="M78 170 C150 180 190 200 240 218" fill="none" stroke="var(--accent-2)" stroke-width="2.2"></path>
+<circle cx="255" cy="222" fill="var(--accent-2)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<path d="M261 224 C310 232 330 240 375 250" fill="none" stroke="var(--accent-2)" stroke-width="2.2" stroke-dasharray="6,4"></path>
+<circle cx="390" cy="252" fill="none" r="8" stroke="var(--accent-2)" stroke-width="2"></circle>
+<text data-en="✗ tool call poisons context" data-zh="✗ 工具调用污染上下文" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="390" y="278">✗ tool call poisons context</text>
+<!-- rewind arrow -->
+<path d="M390 244 C380 190 330 160 265 140" fill="none" marker-end="url(#arrG1)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2,4"></path>
+<text data-en="REWIND" data-zh="回退" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="300" y="158">REWIND</text>
+<!-- fork from checkpoint -->
+<path d="M255 228 C300 250 320 280 360 296" fill="none" marker-end="url(#arrG2)" stroke="var(--accent-2)" stroke-width="2"></path>
+<circle cx="375" cy="298" fill="var(--accent-2)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<path d="M381 299 C420 306 440 310 470 314" fill="none" stroke="var(--accent-2)" stroke-width="2.2"></path>
+<circle cx="485" cy="315" fill="var(--accent-2)" r="7" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="fork: retry with different tool args" data-zh="分叉：换工具参数重试" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="470" y="335">fork: retry with different tool args</text>
+<!-- checkpoint label -->
+<rect fill="var(--accent-dim)" height="30" opacity="0.55" rx="7" width="180" x="165" y="185"></rect>
+<text data-en="checkpoint = full state before the call" data-zh="检查点 = 调用前的完整状态" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="255" y="203">checkpoint = full state before the call</text>
+</svg>
+<p class="diagram-caption" data-en="The linear transcript everyone reads is a projection of a tree. Each node is a checkpoint: the complete state of the run just before a tool call. When a branch goes bad, the move is not to restart from the root — it is to rewind to the nearest surviving checkpoint and fork there, with different arguments, a different model, or a fresh sample. Restarting discards the good work before the failure; forking keeps it. A harness that stores checkpoints makes forking a one-liner; a harness that stores only the transcript makes it impossible." data-zh="人人都在读的线性转录，其实是一棵树的投影。每个节点是一个检查点：一次工具调用之前的那份完整运行状态。当某个分支坏了，正确的动作不是从根节点重启，而是回退到最近的仍然完好的检查点，在那里分叉——换参数、换模型、或换一次采样。重启会丢掉失败之前的全部好工作；分叉则保留它们。存检查点的 harness 让分叉只需一行代码；只存转录的 harness 让它根本不可能。">The linear transcript is a projection of a tree. Each node is a checkpoint: full state just before a tool call. When a branch goes bad, rewind to the nearest surviving checkpoint and fork there. Restarting discards the good work; forking keeps it.</p>
+</div>
+<h3 data-en="A checkpoint is everything you cannot re-derive" data-zh="检查点是你无法重新推导的一切">A checkpoint is everything you cannot re-derive</h3>
+<p data-en="The naive objection is storage: snapshotting state at every tool boundary sounds expensive. The objection dissolves once the contents are chosen correctly. A checkpoint does not need to store what can be recomputed. It needs to store exactly the things that cannot: the tool outputs, verbatim, because the world has moved on and re-calling the API is not the same call; the sampler state or at least the sampled tokens, because the model's continuation is not a pure function of anything you still have; and the harness's mutable scratch — counters, budgets, caches — because that state is invisible from the outside. Everything else — the assembled prompt, the parsed tool schema, the derived summaries — can be regenerated deterministically from those primitives. A well-factored checkpoint is a few kilobytes of irreproducible truth plus a recipe for the rest. The teams that snapshot whole chat logs and call it done have not designed checkpoints; they have designed an append-only log with extra steps, and their 'undo' is really a re-run that happens to start further along." data-zh="最直觉的反对意见是存储：在每个工具边界都做状态快照，听起来很贵。但只要内容选对了，这个反对意见就会自行消解。检查点不需要存可以重算的东西。它需要存的恰恰是那些重算不出来的：工具输出，逐字保留，因为世界已经往前走了，重新调一次 API 不再是同一次调用；采样状态，或者至少采样出来的 token，因为模型的续写不是你手里任何东西的纯函数；还有 harness 的可变草稿——计数器、预算、缓存——因为这类状态从外部不可见。其余的一切——组装好的 prompt、解析后的工具 schema、派生摘要——都可以从这些原语确定性地重建。一个因子分解良好的检查点，是几千字节无法复现的事实，加上其余部分的配方。那些把整段聊天日志快照下来就宣布完工的团队，设计的不是检查点，而是多了几个步骤的追加日志，而他们的「撤销」实际上只是一次恰好从更靠后位置开始的重跑。">A checkpoint does not store what can be recomputed. It stores exactly what cannot: verbatim tool outputs (the world has moved on), the sampled tokens (the model's continuation is not a pure function), and the harness's invisible scratch state. Everything else is a recipe away.</p>
+<p data-en="This framing also settles the replay question. Perfect replay — re-running a forked branch and getting an identical trajectory — is possible only when the checkpoint captured every source of nondeterminism. That is why irreproducible truth belongs in the snapshot and derivable structure does not: the split is not about size, it is about determinism. Replay the branch with the recorded tool outputs served from the store instead of the live world, and the environment stops being a variable. This is what turns a recorded trajectory into an eval case for free: every production fork, kept, is a regression test nobody had to write. Teams running serious harnesses eventually notice that their checkpoint store and their eval suite want to be the same system wearing two hats — one looks backward for diagnosis, the other looks forward for gating, and both are just the trajectory tree with different cursors on it." data-zh="这个框架也顺带解决了重放问题。完美重放——重新运行一个分叉分支并得到完全相同的轨迹——只有当检查点捕获了每一个非确定性来源时才可能。这正是为什么无法复现的事实要进快照、可推导的结构不进：这条分界线不在体积，而在确定性。重放分支时，把录好的工具输出从存储里取出、代替真实世界来应答，环境就不再是变量。这便让每一条录制的轨迹免费变成一个评测用例：保留下来的每一次生产分叉，都是一个没人需要动手写的回归测试。认真做 harness 的团队最终都会注意到，检查点存储和评测套件想要成为同一个系统戴两顶帽子——一顶向后看，用于诊断；一顶向前看，用于门禁；而它们都只是那棵轨迹树，上面放着不同的游标。">Perfect replay requires capturing every source of nondeterminism — which is exactly what the split is about: irreproducible truth in the snapshot, derivable structure out. Replay with recorded tool outputs and the environment stops being a variable. Every production fork, kept, is a regression test nobody had to write.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrH1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrH2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="WHAT GOES IN A CHECKPOINT" data-zh="检查点里放什么" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHAT GOES IN A CHECKPOINT</text>
+<!-- fork arrow down -->
+<path d="M310 40 L310 62" fill="none" marker-end="url(#arrH1)" stroke="var(--accent)" stroke-width="2"></path>
+<!-- left: recorded -->
+<rect fill="var(--bg-surface)" height="128" rx="10" stroke="var(--accent)" stroke-width="2.5" width="220" x="60" y="66"></rect>
+<text data-en="RECORDED — irreproducible" data-zh="录制的——无法复现" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="170" y="90">RECORDED — irreproducible</text>
+<text data-en="tool outputs, verbatim" data-zh="工具输出，逐字保留" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="170" y="114">tool outputs, verbatim</text>
+<text data-en="sampled tokens / seed" data-zh="采样的 token / 种子" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="170" y="136">sampled tokens / seed</text>
+<text data-en="harness scratch state" data-zh="harness 的草稿状态" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="170" y="158">harness scratch state</text>
+<text data-en="→ the physics" data-zh="→ 物理事实" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="170" y="182">→ the physics</text>
+<!-- right: derived -->
+<rect fill="var(--bg-surface)" height="128" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="220" x="340" y="66"></rect>
+<text data-en="DERIVED — recomputable" data-zh="派生的——可以重算" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="450" y="90">DERIVED — recomputable</text>
+<text data-en="assembled prompts" data-zh="组装好的 prompt" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="450" y="114">assembled prompts</text>
+<text data-en="parsed tool schemas" data-zh="解析后的工具 schema" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="450" y="136">parsed tool schemas</text>
+<text data-en="summaries &amp; compactions" data-zh="摘要与压缩产物" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="450" y="158">summaries &amp; compactions</text>
+<text data-en="→ just the recipe" data-zh="→ 只是配方" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="450" y="182">→ just the recipe</text>
+<!-- convergence -->
+<path d="M170 194 C200 220 250 230 290 236" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arrH1)"></path>
+<path d="M450 194 C420 220 370 230 330 236" fill="none" stroke="var(--accent-3)" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrH2)"></path>
+<rect fill="var(--accent-dim)" height="44" rx="9" stroke="var(--accent)" stroke-width="2" width="330" x="145" y="240"></rect>
+<text data-en="DETERMINISTIC REPLAY" data-zh="确定性重放" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="260">DETERMINISTIC REPLAY</text>
+<text data-en="recorded outputs stand in for the live world" data-zh="用录好的输出代替真实世界" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="310" y="276">recorded outputs stand in for the live world</text>
+<!-- two hats -->
+<path d="M310 284 L310 302" fill="none" marker-end="url(#arrH1)" stroke="var(--accent)" stroke-width="1.8"></path>
+<rect fill="var(--bg-surface)" height="40" rx="9" stroke="var(--text-tertiary)" stroke-width="1.5" width="460" x="80" y="304"></rect>
+<text data-en="ONE STORE, TWO HATS:  diagnosis (backward)  ·  eval gating (forward)" data-zh="一个存储，两顶帽子：诊断（向后） · 评测门禁（向前）" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="328">ONE STORE, TWO HATS: diagnosis (backward) · eval gating (forward)</text>
+</svg>
+<p class="diagram-caption" data-en="The recorded side holds everything that cannot be re-derived: tool outputs as they actually came back, the sampled tokens, the harness's invisible mutable state. The derived side is everything a build step can regenerate. Because every source of nondeterminism lives on the recorded side, a forked branch can be replayed exactly — recorded outputs stand in for the live world, and the environment stops being a variable. The same store then serves two masters: point a cursor backward and it is a diagnosis tool; point it forward and it is a regression suite. Same tree, different hats." data-zh="录制的一侧存放一切无法重新推导的东西：工具实际返回的输出、采样出的 token、harness 不可见的可变状态。派生的一侧是构建步骤可以重新生成的一切。因为每一个非确定性来源都住在录制一侧，分叉的分支可以被精确重放——录好的输出代替真实世界应答，环境不再是变量。同一个存储随后服务两个主人：游标向后指，它是诊断工具；向前指，它是回归套件。同一棵树，不同的帽子。">The recorded side holds everything that cannot be re-derived; the derived side is a build step away. Because every source of nondeterminism is on the recorded side, forks replay exactly. Point a cursor backward for diagnosis, forward for gating — same tree, different hats.</p>
+</div>
+<h3 data-en="Fork early, fork often, but fork deliberately" data-zh="早分叉、勤分叉，但要有意识地分叉">Fork early, fork often, but fork deliberately</h3>
+<p data-en="Cheap rewind changes behavior, and not always in the directions vendors advertise. The obvious wins are operational: a failed branch becomes a fork instead of a restart, a stuck loop becomes a rewind-and-reprompt, a suspicious edit becomes a compare-against-the-sibling-branch. The subtler win is exploratory: when going back is a one-liner, the harness can try two tool strategies and keep the one that verified, turning the agent into something that searches a tree of continuations rather than committing to the first one it samples. But the same cheapness has a failure mode, and it is the one classical systems already know: thrashing. An agent that can always rewind can spend forever forking, burning tokens to re-litigate decisions that a single pass would have accepted. The discipline that keeps forking honest is a budget — fork depth, fork count, total spend per node — enforced by the same scheduler that already gates everything else. Forks are a resource, and the harness should meter them like one." data-zh="便宜的回退会改变行为，而且不总是朝着厂商宣传的方向。显性的收益在运营层面：失败的分支变成一次分叉而不是一次重启；卡死的循环变成一次回退加重提问；可疑的修改变成一次与兄弟分支的对比。更隐蔽的收益在探索层面：当回头只是一行代码时，harness 可以同时尝试两种工具策略，保留通过验证的那个，把智能体变成一个在延续之树上做搜索、而不是对第一次采样结果孤注一掷的东西。但同样的便宜也有一个失败模式，而且正是经典系统早就认识的那一个：抖动。一个永远可以回退的智能体，可以无限地分叉下去，烧掉 token 去反复重审那些一次顺序执行本来就会接受的决策。让分叉保持诚实的纪律是一个预算——分叉深度、分叉次数、每个节点的总花费——由那个本来就在把关一切的调度器来强制执行。分叉是一种资源，harness 应该像对待资源一样给它计量。">The obvious wins are operational: a failed branch becomes a fork instead of a restart. The subtler win is exploratory: the agent searches a tree of continuations instead of committing to the first sample. But cheap rewind has a failure mode classical systems know well: thrashing. Forks are a resource — meter them.</p>
+<p data-en="There is a product-level consequence that deserves its own paragraph. A system with real checkpoints can offer interactions that a linear system cannot even express: show the user the tree, not the line, and the difference between the model's two candidate plans stops being an internal detail; let the user rewind a shared session to a chosen node and branch from there, and the agent stops being a slot machine that is right or wrong once and starts being an instrument that can be steered. None of this is possible as a bolt-on, because the underlying data was never captured. Which is the actual thesis: undo is not a feature someone forgot to add. It is a property of the run's data model, decided in the first week, invisible in the demo, and worth more with every single day the system runs." data-zh="还有一个产品层面的后果，值得单独用一段来讲。拥有真实检查点的系统，可以提供线性系统连表达都表达不出来的交互：给用户看树而不是线，「模型的两个候选方案之间的差异」就不再是一个内部细节；让用户把共享会话回退到选定的节点再从那里分叉，智能体就不再是一台只对一次的赌博机，而变成一件可以被驾驭的仪器。这些没有一样能靠事后补装实现，因为底层数据从一开始就没被捕获。这才是真正的论点：撤销不是有人忘了加的功能。它是运行数据模型的一个属性，在第一周就被决定，在 demo 里不可见，并且随着系统运行的每一天而增值。">A system with real checkpoints can offer interactions a linear system cannot express: show the user the tree, let them rewind and branch. None of it is possible as a bolt-on, because the underlying data was never captured. Undo is a property of the run's data model, decided in the first week, invisible in the demo, and worth more every day the system runs.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrI1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrI2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="FORKS ARE A METERED RESOURCE" data-zh="分叉是被计量的资源" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">FORKS ARE A METERED RESOURCE</text>
+<!-- task node -->
+<rect fill="var(--bg-surface)" height="46" rx="9" stroke="var(--accent)" stroke-width="2.5" width="170" x="40" y="60"></rect>
+<text data-en="STUCK NODE" data-zh="卡住的节点" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="125" y="80">STUCK NODE</text>
+<text data-en="loop detected at step 14" data-zh="第 14 步检测到循环" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="125" y="96">loop detected at step 14</text>
+<!-- rewind -->
+<path d="M125 106 L125 130" fill="none" marker-end="url(#arrI1)" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="rewind to checkpoint 11" data-zh="回退到检查点 11" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="125" y="122">rewind to checkpoint 11</text>
+<!-- scheduler gate -->
+<rect fill="var(--accent-dim)" height="60" rx="10" stroke="var(--accent)" stroke-width="2" width="200" x="220" y="132"></rect>
+<text data-en="FORK BUDGET GATE" data-zh="分叉预算门" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="320" y="154">FORK BUDGET GATE</text>
+<text data-en="depth ≤ 2 · count ≤ 3" data-zh="深度 ≤ 2 · 次数 ≤ 3" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="320" y="170">depth ≤ 2 · count ≤ 3</text>
+<text data-en="spend per node capped" data-zh="单节点花费封顶" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="320" y="186">spend per node capped</text>
+<!-- fork paths -->
+<path d="M210 150 C250 120 270 90 310 70" fill="none" stroke="var(--text-tertiary)" stroke-width="1.8"></path>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="315" y="48"></rect>
+<text data-en="STRATEGY A" data-zh="策略 A" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="390" y="68">STRATEGY A</text>
+<text data-en="different tool args" data-zh="换工具参数" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="390" y="84">different tool args</text>
+<path d="M210 174 C250 200 270 228 310 248" fill="none" stroke="var(--text-tertiary)" stroke-width="1.8"></path>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="150" x="315" y="226"></rect>
+<text data-en="STRATEGY B" data-zh="策略 B" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="390" y="246">STRATEGY B</text>
+<text data-en="deeper model, fresh sample" data-zh="更强的模型，重新采样" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="390" y="262">deeper model, fresh sample</text>
+<!-- verifier picks -->
+<path d="M465 66 C500 80 510 110 520 140" fill="none" stroke="var(--accent-3)" stroke-width="1.6" stroke-dasharray="4,3"></path>
+<path d="M465 250 C500 236 510 206 520 176" fill="none" marker-end="url(#arrI2)" stroke="var(--accent-2)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-2)" stroke-width="2.5" width="120" x="480" y="140"></rect>
+<text data-en="VERIFIER" data-zh="验证器" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="540" y="162">VERIFIER</text>
+<text data-en="B passes · A pruned" data-zh="B 通过 · A 剪枝" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="540" y="180">B passes · A pruned</text>
+<!-- thrash warning -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--text-tertiary)" stroke-width="1.5" width="420" x="100" y="292"></rect>
+<text data-en="no budget → thrashing: forks re-litigate what one pass would accept" data-zh="没有预算 → 抖动：分叉反复重审一次顺序执行本会接受的决定" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="310" y="316">no budget → thrashing: forks re-litigate what one pass would accept</text>
+</svg>
+<p class="diagram-caption" data-en="A stuck node triggers a rewind to the nearest checkpoint, and the fork budget gate decides how much exploration the system can afford: bounded depth, bounded count, capped spend per node. Candidate continuations — different arguments, a stronger model, a fresh sample — run against the verifier, which promotes the passing branch and prunes the rest. Without the gate, the same machinery becomes thrashing: an agent that can always go back spends forever deciding whether to. Forks are a resource; the scheduler should meter them like one." data-zh="卡住的节点触发一次到最近检查点的回退，而分叉预算门决定系统负担得起多少探索：深度有界、次数有界、单节点花费封顶。候选延续——换参数、换更强的模型、重新采样——交给验证器运行，通过者晋升、其余剪枝。没有这道门，同一套机器就变成抖动：一个永远能回头的智能体，会把无限的时间花在「要不要回头」上。分叉是一种资源；调度器应该像对待资源一样给它计量。">A stuck node triggers a rewind; the fork budget gate bounds depth, count, and spend. Candidates run against the verifier, which promotes the passing branch and prunes the rest. Without the gate, the same machinery becomes thrashing.</p>
+</div>
+<h3 data-en="The data model you pick in week one" data-zh="第一周就定下的数据模型">The data model you pick in week one</h3>
+<p data-en="The uncomfortable part of this argument is its timing. Undo cannot be retrofitted because it is not code — it is the shape of the data captured while the run happens, and the data you did not capture is gone. A team that reaches this conclusion late faces a rewrite of the harness's inner loop, which is precisely the component everyone is most reluctant to touch. The teams that get it right do so by a cheap habit, not a grand design: from the first prototype, every tool call writes its inputs, its verbatim outputs, and the harness scratch to an append-only store, addressed by a node id that references its parent. That is the whole mechanism. Everything else this essay describes — forking, replay, eval generation, tree-shaped UX, budgeted exploration — is code that sits on top of a store like that and is easy to write once it exists. The habit costs almost nothing on day one and is impossible to buy back on day four hundred. Decide the run is a tree while it is still small enough that nobody notices the decision was made." data-zh="这个论证最让人不舒服的部分是它的时间点。撤销没法事后补装，因为它不是代码——它是运行发生时所捕获数据的形状，而没捕获的数据就是永远没了。太晚得出这个结论的团队，面对的是 harness 内循环的重写，而这恰恰是所有人最不愿意碰的组件。做对的团队靠的是一个便宜的习惯，而不是一个宏大的设计：从第一个原型起，每次工具调用都把它的输入、逐字的输出、以及 harness 草稿写进一个追加式的存储，用一个引用其父节点的节点 id 来寻址。机制到此为止。本文描述的其他一切——分叉、重放、评测生成、树形交互、有预算的探索——都是坐落在这种存储之上的代码，而一旦存储存在，这些代码都好写。这个习惯在第一天几乎不花任何成本，到第四百天就再也买不回来了。趁这棵树还小到没人注意到决策被做出的时候，就决定运行是一棵树。">Undo cannot be retrofitted because it is not code — it is the shape of the data captured while the run happens, and the data you did not capture is gone. The cheap habit that wins: from the first prototype, every tool call writes inputs, verbatim outputs, and scratch state to an append-only store with parent references. Everything else sits on top and is easy once it exists.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
