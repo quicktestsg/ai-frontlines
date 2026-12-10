@@ -1,5 +1,14 @@
 [
 {
+  "date": "2026-12-11",
+  "slug": "staleness-is-a-bug-class",
+  "title_en": "Staleness Is a Bug Class",
+  "title_zh": "过时是一类 Bug",
+  "read_time": 9,
+  "excerpt_en": "Agents read the world, deliberate, and act — but the world keeps mutating in between, and every fact in the context window is a perishable claim with an invisible timestamp. The failures this produces look like model mistakes but are architecture mistakes. Give every fact a decay rate, gate every effect behind re-validated version tokens, make writes idempotent because retries are certain — time is state, and the harness must be the clock the model cannot be.",
+  "excerpt_zh": "智能体读取世界、思考、然后行动——但世界在中间持续变化，上下文里的每个事实都是一条带着隐形时间戳的易腐断言。由此产生的失败看似模型失误，实为架构失误。给每个事实标注衰减率，让每个效果都经过版本令牌重新验证的门，并让写入幂等——因为重试是必然。时间就是状态，而 harness 必须成为模型无法成为的那座时钟。"
+},
+{
   "date": "2026-12-10",
   "slug": "undo-is-an-architecture",
   "title_en": "Undo Is an Architecture",

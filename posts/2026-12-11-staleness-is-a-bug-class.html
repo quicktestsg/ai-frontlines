@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staleness Is a Bug Class — AI Frontlines</title>
+<meta content="Agents read the world, think for a while, and then act — but the world does not wait for them to finish thinking. Every fact in the context window was true at the moment a tool returned it, and nothing guarantees it is still true at the moment the agent acts on it. Teams learn this the hard way, one over-applied diff and one double-charged card at a time. The fix is architectural: treat time as state, give every fact a timestamp and a decay rate, gate every effect behind a re-validation of the facts it depends on, and make writes idempotent because retries are certain." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=19" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 11, 2026" data-zh="2026年12月11日">December 11, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Staleness Is a Bug Class" data-zh="过时是一类 Bug">Staleness Is a Bug Class</h1>
+<p class="post-header-deck" data-en="Agents read the world, deliberate, and then act — as if the world froze in between. It does not. Every fact in the context window carries an invisible timestamp, and nothing guarantees it still holds when the effect finally lands. The failures this produces look like model mistakes, but they are architecture mistakes: missing decay rates, missing re-validation, missing idempotency. Time is state, and most harnesses refuse to model it." data-zh="智能体读取世界、思考、然后行动——仿佛世界在中间冻结了。它没有。上下文窗口里的每一个事实都带着一个看不见的时间戳，而当效果最终落地时，没有任何东西保证它仍然成立。由此产生的失败看起来像模型的失误，其实是架构的失误：缺了衰减率、缺了重新验证、缺了幂等性。时间就是一种状态，而大多数 harness 拒绝为它建模。">Agents read the world, deliberate, then act — as if the world froze in between. It does not.</p>
+</header>
+<article class="post-body">
+<p data-en="The bug report always reads the same way. The agent inspected the file, wrote a careful patch, and applied it — onto a version that had been rewritten twenty minutes earlier by a teammate. The agent checked the inventory, composed the order, and submitted it — for an item that sold out during the two minutes the model spent deliberating. The agent read the ticket, drafted the reply, and posted it — into a thread that had already been resolved. In every case the post-mortem circles the model: it hallucinated, it misread, it was not smart enough. But the transcript shows a perfectly competent agent operating on perfectly accurate facts. The facts were simply no longer true. This is a distinct bug class — staleness — and it deserves the same treatment concurrency bugs eventually got: a name, a mental model, and a set of structural defenses designed into the harness rather than improvised after each incident." data-zh="这类 bug 报告读起来总是一个样。智能体检查了文件，写了一段仔细的补丁，然后应用上去——应用到了二十分钟前就被同事重写过的版本上。智能体查了库存，拟好订单，提交了——提交的是一个在模型 deliberation 的两分钟里已经售罄的商品。智能体读了工单，起草了回复，发了出去——发进了一个已经结案的讨论串。每一次事后复盘都围着模型打转：它幻觉了、它读错了、它不够聪明。但转录文本显示的是一个完全称职的智能体，操作着完全准确的事实。只是这些事实已经不再为真。这是一个独立的 bug 类别——过时——它值得并发 bug 当年最终得到的那套待遇：一个名字、一个心智模型、一组在设计期就做进 harness、而不是每次事故后临时拼凑的结构性防御。">The bug report always reads the same way: a competent agent, accurate facts, effects that landed on a world that had already moved on. That is not a model failure. It is a staleness failure — a distinct bug class that deserves its own defenses.</p>
+<p data-en="The root cause is a philosophical error baked into the default architecture. A tool call returns a snapshot, and the context window is append-only, so from the model's point of view every fact is eternal: the price it saw is the price, the file it read is the file, the ticket it inspected is open. There is no clock inside the model, no decay function on a tool result, no representation of the fact that the read happened at 14:02:07 and the write will happen at 14:04:33. Classical software solved this decades ago under a different name — check-then-act races, TOCTOU, optimistic concurrency — and built an entire discipline around it. Agent harnesses rediscover the discipline one production incident at a time, because the harness presents time as if it did not exist. The context window is not just a token budget; it is a cache of claims about the world, and a cache without TTLs is a system that has decided, by omission, never to invalidate anything." data-zh="根因是默认架构里烙着的一个哲学错误。一次工具调用返回的是快照，而上下文窗口只能追加，于是在模型看来每个事实都是永恒的：它看到的价格就是价格，它读到的文件就是文件，它检查的工单就是打开的。模型内部没有时钟、工具结果上没有衰减函数、也没有任何表征能表达「读取发生在 14:02:07，而写入将发生在 14:04:33」。经典软件几十年前就用另一个名字解决了这个问题——check-then-act 竞态、TOCTOU、乐观并发控制——并围绕它建立了整套学科。智能体 harness 每经历一次线上事故，就把这门学科重新发现一遍，因为 harness 把时间呈现成了不存在的样子。上下文窗口不只是 token 预算；它是一堆关于世界的断言的缓存，而没有 TTL 的缓存，是一个用「省略」做出了「永不失效任何东西」之决定的系统。">The root cause is a philosophical error: a tool call returns a snapshot, and the context window is append-only, so every fact looks eternal to the model. Classical software named this bug class decades ago — TOCTOU, optimistic concurrency — and built a discipline around it. Harnesses are rediscovering it one incident at a time.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrT1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrT2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE WORLD MOVES BETWEEN THE TOOL CALLS" data-zh="世界在工具调用之间移动" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE WORLD MOVES BETWEEN THE TOOL CALLS</text>
+<!-- agent timeline -->
+<line stroke="var(--text-tertiary)" stroke-width="1.5" x1="40" x2="580" y1="70" y2="70"></line>
+<circle cx="70" cy="70" fill="var(--accent)" r="8" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="READ" data-zh="读取" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="70" y="46">READ</text>
+<text data-en="t = 14:02:07" data-zh="t = 14:02:07" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="70" y="96">t = 14:02:07</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="190" x="185" y="53"></rect>
+<text data-en="DELIBERATE — 148 seconds" data-zh="思考——148 秒" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="280" y="74">DELIBERATE — 148 seconds</text>
+<circle cx="550" cy="70" fill="var(--accent-2)" r="8" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="ACT" data-zh="行动" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="550" y="46">ACT</text>
+<text data-en="t = 14:04:33" data-zh="t = 14:04:33" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="550" y="96">t = 14:04:33</text>
+<!-- world line -->
+<line stroke="var(--text-tertiary)" stroke-width="1.5" x1="40" x2="580" y1="230" y2="230"></line>
+<text data-en="the world (mutating)" data-zh="世界（持续变化）" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="216">the world (mutating)</text>
+<circle cx="130" cy="230" fill="var(--accent-2)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="file rewritten 14:02:41" data-zh="文件被重写 14:02:41" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="130" y="256">file rewritten 14:02:41</text>
+<circle cx="330" cy="230" fill="var(--accent-2)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="item sells out 14:03:12" data-zh="商品售罄 14:03:12" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="330" y="256">item sells out 14:03:12</text>
+<circle cx="490" cy="230" fill="var(--accent-2)" r="6" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="ticket resolved 14:04:02" data-zh="工单结案 14:04:02" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="490" y="256">ticket resolved 14:04:02</text>
+<!-- stale facts drift down into ACT -->
+<path d="M74 78 C120 130 320 150 540 80" fill="none" marker-end="url(#arrT2)" stroke="var(--accent-2)" stroke-width="1.8" stroke-dasharray="5,4"></path>
+<path d="M78 78 C180 120 400 140 546 82" fill="none" stroke="var(--accent-2)" stroke-width="1.2" stroke-dasharray="2,4" opacity="0.7"></path>
+<text data-en="the effect lands on a world that moved" data-zh="效果落在一个已经移动过的世界上" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="150">the effect lands on a world that moved</text>
+<!-- verdict -->
+<rect fill="var(--accent-dim)" height="42" rx="9" width="440" x="90" y="296"></rect>
+<text data-en="accurate facts · correct reasoning · wrong world" data-zh="事实准确 · 推理正确 · 世界错了" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="310" y="322">accurate facts · correct reasoning · wrong world</text>
+</svg>
+<p class="diagram-caption" data-en="The agent's timeline is discrete: read, deliberate, act. The world's timeline is continuous: files get rewritten, inventory drains, tickets get resolved — while the model is still mid-thought. The facts entering the context window at 14:02:07 are accurate; the action departing at 14:04:33 collides with a world that changed at 14:02:41, 14:03:12, and 14:04:02. Every ingredient of a correct decision is present except the one that matters: an invalidation signal. The agent cannot see it because the harness never modeled it." data-zh="智能体的时间线是离散的：读取、思考、行动。世界的时间线是连续的：文件被重写、库存被清空、工单被结案——都发生在模型还在思考的途中。14:02:07 进入上下文窗口的事实是准确的；14:04:33 出发的动作，撞上的是一个在 14:02:41、14:03:12 和 14:04:02 三次变更之后的世界。一个正确决策的全部要素都在，唯独缺了最重要的那一个：失效信号。智能体看不见它，因为 harness 从未为它建模。">The agent's timeline is discrete; the world's is continuous. The facts were accurate at read time; the action collides with a world that moved mid-deliberation. Every ingredient of a correct decision is present except the one that matters: an invalidation signal.</p>
+</div>
+<h3 data-en="Every fact has a half-life" data-zh="每个事实都有半衰期">Every fact has a half-life</h3>
+<p data-en="The first structural move is admitting that tool outputs are not interchangeable blobs of text — they are perishable claims with wildly different decay rates. A directory listing of a private repo rots in hours. A stock price rots in seconds. A public API's documentation rots in weeks. A row in an append-only event log barely rots at all, which is precisely why event-sourced state is the friendliest thing an agent can read. The harness should know these rates even when the model cannot: tag each tool result with the moment it was fetched, attach a policy for how long it can be trusted, and surface both in the context itself. A fact rendered to the model as 'file main.py, 412 lines, sha 9f2c1e, fetched 14:02:07' is a decision-grade input; the same fact rendered as bare text is a landmine with the pin still in. The model does not need to be taught time — it needs to be shown the timestamps and left to reason about them, which frontier models do readily once the information stops being hidden." data-zh="第一个结构性动作，是承认工具输出并不是一堆可以互换的文本——它们是易腐的断言，各自有着天差地别的衰减率。私有仓库的目录列表，几小时就烂。股价，几秒就烂。公开 API 的文档，几周才烂。追加式事件日志里的一行，几乎永不腐烂——这恰恰是为什么事件溯源的状态是智能体能读到的最友好的东西。即便模型不知道这些速率，harness 也应该知道：给每条工具结果打上抓取时刻的标签，附上一条「可被信任多久」的策略，并把两者都呈现在上下文里。一条以「文件 main.py，412 行，sha 9f2c1e，抓取于 14:02:07」的形态渲染给模型的事实，是决策级的输入；同样的事实以裸文本形态渲染，则是一颗还别着保险销的地雷。不需要给模型教会时间——只需要把时间戳亮出来让它自己去推理，而一旦这些信息不再被藏起来，前沿模型对此做得相当自然。">Tool outputs are perishable claims with wildly different decay rates: a repo listing rots in hours, a price in seconds, documentation in weeks. The harness should tag every result with its fetch time and a trust policy — and render both into the context, because a fact with a timestamp is a decision-grade input while bare text is a landmine.</p>
+<p data-en="The decay taxonomy also drives a scheduling decision that most teams never make explicitly: freshness-aware planning. If a step depends on fast-rotting facts, it should execute soon after the read; if it depends on slow-rotting facts, it can be deferred, retried, or parallelized at leisure. A harness that knows decay rates can reorder work to put the volatile reads adjacent to the effects that consume them — gathering prices right before checkout instead of during exploration — and can refuse, mechanically, to let a fact cross its expiry boundary without a refresh. None of this requires a smarter model. It requires the harness to stop pretending all context is equally fresh, which is the pretense that turns a 148-second deliberation into a silent race condition." data-zh="衰减分类法还驱动着一个多数团队从未明确做过的调度决策：新鲜度感知规划。如果某个步骤依赖快速腐烂的事实，它就应该紧跟在读取之后执行；如果依赖慢速腐烂的事实，就可以从容地推迟、重试或并行。知道衰减率的 harness 可以重排工作，把易变的读取安排到消费它们的效果紧邻的位置——在结账前一刻而非探索阶段去取价格——并且能够机械化地拒绝让一条事实在跨越过期边界后仍被使用而不刷新。这些都不需要更聪明的模型。它需要的是 harness 不再假装所有上下文同等新鲜——正是这个假装，把一次 148 秒的思考变成了一场无声的竞态条件。">Decay rates also enable freshness-aware planning: volatile reads get scheduled adjacent to the effects that consume them, and facts crossing their expiry boundary trigger a mechanical refresh. None of this requires a smarter model — it requires the harness to stop pretending all context is equally fresh.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<text data-en="FACTS DECAY AT DIFFERENT RATES" data-zh="事实以不同速率腐烂" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">FACTS DECAY AT DIFFERENT RATES</text>
+<!-- time axis -->
+<text data-en="trust horizon →" data-zh="信任时域 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="470" y="310">trust horizon →</text>
+<line stroke="var(--text-tertiary)" stroke-width="1" x1="230" x2="560" y1="300" y2="300"></line>
+<!-- rows: label + decay bar -->
+<text data-en="stock price / FX rate" data-zh="股价 / 汇率" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="end" x="215" y="72">stock price / FX rate</text>
+<rect fill="var(--accent-2)" height="16" rx="5" width="46" x="240" y="58"></rect>
+<text data-en="seconds" data-zh="秒级" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="296" y="70">seconds</text>
+<text data-en="inventory / seat count" data-zh="库存 / 余票" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="end" x="215" y="112">inventory / seat count</text>
+<rect fill="var(--accent-2)" height="16" rx="5" width="95" x="240" y="98"></rect>
+<text data-en="minutes" data-zh="分钟级" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="345" y="110">minutes</text>
+<text data-en="repo state / open tickets" data-zh="仓库状态 / 打开的工单" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="end" x="215" y="152">repo state / open tickets</text>
+<rect fill="var(--accent)" height="16" rx="5" width="180" x="240" y="138"></rect>
+<text data-en="hours" data-zh="小时级" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="430" y="150">hours</text>
+<text data-en="documentation / wiki" data-zh="文档 / wiki" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="end" x="215" y="192">documentation / wiki</text>
+<rect fill="var(--accent-3)" height="16" rx="5" width="260" x="240" y="178"></rect>
+<text data-en="weeks" data-zh="周级" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="510" y="190">weeks</text>
+<text data-en="append-only event log" data-zh="追加式事件日志" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="end" x="215" y="232">append-only event log</text>
+<rect fill="var(--accent-3)" height="16" rx="5" width="320" x="240" y="218" opacity="0.75"></rect>
+<text data-en="≈ never" data-zh="≈ 永不" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="568" y="230">≈ never</text>
+<rect fill="var(--accent-dim)" height="34" rx="8" width="560" x="30" y="256"></rect>
+<text data-en="plan around it: fast-rotting reads go last, adjacent to the effects that consume them" data-zh="据此规划：易腐的读取放在最后，紧邻消费它们的效果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="310" y="277">plan around it: fast-rotting reads go last, adjacent to the effects that consume them</text>
+</svg>
+<p class="diagram-caption" data-en="Not all facts deserve equal trust for equal time. Volatile reads — prices, inventory, seat counts — have trust horizons measured in seconds or minutes; durable reads — documentation, event logs — hold for weeks or indefinitely. A harness that carries these rates can do two things a naive one cannot: schedule volatile reads immediately before the effects that depend on them, and mechanically expire any fact whose age crosses its horizon. The model reasons about what it is given; the harness decides what to give it and how stale it is allowed to be." data-zh="并非所有事实都值得同等时长的同等待遇。易变读取——价格、库存、余票——的信任时域以秒或分钟计；持久读取——文档、事件日志——能撑数周甚至无限。携带这些速率的 harness 能做两件朴素 harness 做不到的事：把易变读取安排在依赖它的效果紧前面执行，以及机械化地让任何一条年龄越过时域的事实过期。模型对「给它的东西」进行推理；harness 决定给它什么、以及允许它有多旧。">Volatile reads have trust horizons in seconds; durable reads hold for weeks. A harness carrying these rates schedules volatile reads immediately before their consumers and mechanically expires facts that cross the horizon.</p>
+</div>
+<h3 data-en="Gate every effect on the facts it stands on" data-zh="每个效果都要以它所依赖的事实为门">Gate every effect on the facts it stands on</h3>
+<p data-en="Decay rates manage the passive risk; the active defense is a staleness gate at the write boundary. Before any effect fires, the harness re-validates the specific facts the decision depends on — not a blanket refresh of everything, which wastes latency and budget, but a targeted re-read of the load-bearing claims, ideally with a comparison against the version the model actually saw. This is optimistic concurrency, imported wholesale from database engineering: the read carries a version token, and the write carries a conditional that fails if the world moved. Modern tool ecosystems make this nearly free — ETags on file reads, if-Match headers on patch requests, expected-version fields on ticket updates — yet most agent harnesses strip all of it away and reduce the action to a blind POST. The result is that the system can only detect staleness after the damage, in the diff, when conditional writes would have converted the whole class of failures into a clean, catchable 'version mismatch, re-plan' error that the agent handles as naturally as any other tool failure." data-zh="衰减率管理的是被动风险；主动防御则是写边界上的过时门。在任何效果触发之前，harness 重新验证该决策所依赖的具体事实——不是对一切无差别刷新（那只会浪费延迟和预算），而是对承重断言做定向重读，最好还与模型实际看到的版本做比对。这就是从数据库工程整段进口的乐观并发控制：读取携带版本令牌，写入携带一个在世界移动时会失败的条件。现代工具生态让这件事几乎免费——文件读取上的 ETag、patch 请求上的 if-Match 头、工单更新上的 expected-version 字段——但大多数 agent harness 把这些统统剥掉，把动作降格成一次盲目的 POST。结果是系统只能在损害发生之后、在 diff 里检测过时；而条件写入本可以把这一整类失败，转换成一个干净可捕获的「版本不匹配，请重新规划」错误，让智能体像处理任何其他工具失败一样自然地处理它。">The active defense is a staleness gate at the write boundary: re-validate the load-bearing facts, with a version token from the read carried as a condition on the write. Conditional writes convert the entire class of failures into a clean 'version mismatch, re-plan' error instead of post-hoc damage.</p>
+<p data-en="The sibling obligation is idempotency, because a world that rejects stale writes will see retries, and retries that are not keyed are duplicates. Every effect should carry a client-generated idempotency key derived from the plan that produced it — not from the attempt, so that a retry of the same plan collapses onto the same key. This also composes with the rewind-and-fork style of exploration: when a fork replays a trajectory, effects already executed under the parent's key are recognized instead of repeated. Teams sometimes protest that their tools do not support idempotency keys, and the answer is that the harness then must: a local ledger of executed effects, checked before dispatch, is an imperfect but workable substitute, and it doubles as an audit log. The deeper point is that retries are not an exceptional path in agent systems — they are a structural certainty, given fallible models, flaky networks, and budget-gated re-planning. Designing effects as if they will execute exactly once is designing for a world the agent does not live in." data-zh="与之对等的义务是幂等性，因为一个会拒绝过时写入的世界，必然会看到重试，而没有键控的重试就是重复。每个效果都应携带一个由产生它的计划（而非产生它的那次尝试）派生的客户端幂等键——这样同一计划的重试会坍缩到同一个键上。它还能与「回退-分叉」式的探索组合：当一次分叉重放某条轨迹时，已经在父键下执行过的效果会被识别而不是被重复。团队有时会抗议说他们的工具不支持幂等键，答案是那就由 harness 来补：一份在派发前检查的已执行效果台账，是不完美但可用的替代品，而且顺便就是一份审计日志。更深的一层是：在智能体系统里，重试不是异常路径——考虑到会出错的模型、不稳定的网络、受预算约束的重新规划，它是结构上的必然。把效果设计成「只会执行一次」的样子，就是为一个智能体并不居住的世界而设计。">The sibling obligation is idempotency: every effect carries a key derived from the plan, not the attempt, so retries collapse onto the same key. Retries are a structural certainty in agent systems — designing effects as if they execute exactly once is designing for a world the agent does not live in.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE STALENESS GATE AT THE WRITE BOUNDARY" data-zh="写边界上的过时门" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE STALENESS GATE AT THE WRITE BOUNDARY</text>
+<!-- plan node -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="40" y="60"></rect>
+<text data-en="PLAN" data-zh="计划" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="115" y="78">PLAN</text>
+<text data-en="from facts v9f2c1e" data-zh="基于事实 v9f2c1e" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="115" y="94">from facts v9f2c1e</text>
+<!-- gate -->
+<rect fill="var(--accent-dim)" height="76" rx="10" stroke="var(--accent)" stroke-width="2.5" width="180" x="250" y="44"></rect>
+<text data-en="STALENESS GATE" data-zh="过时门" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="340" y="66">STALENESS GATE</text>
+<text data-en="re-read load-bearing facts" data-zh="重读承重事实" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="340" y="84">re-read load-bearing facts</text>
+<text data-en="compare version tokens" data-zh="比对版本令牌" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="340" y="100">compare version tokens</text>
+<text data-en="world still matches?" data-zh="世界仍匹配吗？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="340" y="114">world still matches?</text>
+<path d="M190 82 L246 82" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="2"></path>
+<!-- effect node -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-2)" stroke-width="2.5" width="155" x="460" y="53"></rect>
+<text data-en="EFFECT" data-zh="效果" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="537" y="73">EFFECT</text>
+<text data-en="conditional write · if-Match" data-zh="条件写入 · if-Match" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="537" y="89">conditional write · if-Match</text>
+<text data-en="idempotency key = plan hash" data-zh="幂等键 = 计划哈希" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="537" y="104">idempotency key = plan hash</text>
+<path d="M434 82 L452 82" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-2)" stroke-width="2"></path>
+<!-- mismatch loop -->
+<path d="M355 120 C355 170 200 170 115 118" fill="none" marker-end="url(#arrS1)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6,4"></path>
+<text data-en="✗ mismatch → re-plan (a normal, catchable error)" data-zh="✗ 不匹配 → 重新规划（一个正常、可捕获的错误）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="235" y="186">✗ mismatch → re-plan (a normal, catchable error)</text>
+<!-- ledger -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--text-tertiary)" stroke-width="1.5" width="420" x="120" y="300"></rect>
+<text data-en="EFFECT LEDGER — executed keys deduped on retry &amp; fork replay" data-zh="效果台账——重试与分叉重放时按键去重" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="330" y="326">EFFECT LEDGER — executed keys deduped on retry &amp; fork replay</text>
+</svg>
+<p class="diagram-caption" data-en="The write boundary earns its keep. A plan built from facts at version 9f2c1e passes through the staleness gate, which re-reads only the load-bearing claims and compares version tokens. If the world still matches, the effect fires as a conditional write carrying an idempotency key derived from the plan itself; if it does not, the mismatch surfaces as an ordinary, catchable error and the agent re-plans with fresh facts. The effect ledger records executed keys, so retries and fork replays collapse onto prior effects instead of duplicating them. Every mechanism here is at least thirty years old in database engineering — the only new part is realizing the agent needed it too." data-zh="写边界自己养活自己。一个基于版本 9f2c1e 事实构建的计划，先穿过过时门——它只重读承重断言并比对版本令牌。世界仍匹配，效果就作为一次携带计划派生幂等键的条件写入被触发；不匹配，错配就以一个普通、可捕获的错误浮出水面，智能体带着新鲜事实重新规划。效果台账记录已执行的键，于是重试与分叉重放都坍缩到先前的效果上，而不是复制出新的。这里的每一个机制，在数据库工程里都至少三十岁了——唯一新的部分，是意识到智能体同样需要它。">A plan from facts v9f2c1e passes the gate, which re-reads only the load-bearing claims. Match → conditional write with a plan-derived idempotency key. Mismatch → an ordinary catchable error, re-plan. The effect ledger dedupes retries and fork replays. Every mechanism is thirty years old in database engineering; the only new part is realizing agents needed it too.</p>
+</div>
+<h3 data-en="The harness is the clock" data-zh="harness 才是时钟">The harness is the clock</h3>
+<p data-en="There is a temptation to offload all of this onto the model — to prompt it to double-check its facts before acting. It sometimes helps, the way exhortations sometimes help, and it fails in exactly the ways prompting always fails: silently, unevenly, and the moment attention is scarce. Time-awareness cannot live in the weights, because the model has no access to the clock, the decay rates, or the version tokens — those are facts about the run, and facts about the run belong to the harness. The division of labor is clean: the model reasons over the timestamps, expiry markers, and mismatch errors it is shown; the harness produces them, enforces them, and refuses to let an effect out the door without them. That is the pattern throughout this entire subject. The model is a magnificent reasoner standing in a room with no windows; the harness decides what the room's clocks say, which windows open, and what happens when the view has changed since the model last looked. Staleness is not a reason agents are unreliable. It is the reason agent engineering is a discipline at all — the world keeps moving, and someone in the system has to keep track." data-zh="这里有一种诱惑：把这一切外包给模型——在 prompt 里叮嘱它在行动前复查事实。有时有用，就像叮嘱总归有时有用；而它失败的方式也正是 prompt 一贯失败的方式：无声地、不均匀地、并且恰好在注意力稀缺的那一刻失效。时间意识不可能住在权重里，因为模型接触不到时钟、衰减率和版本令牌——它们是关于这次运行的事实，而关于运行的事实属于 harness。分工很干净：模型对呈现在它面前的时间戳、过期标记和错配错误进行推理；harness 负责生产它们、强制执行它们，并拒绝让任何一个缺少它们的效果走出大门。这正是整个主题贯穿始终的模式。模型是一位了不起的推理者，站在一间没有窗户的房间里；harness 决定房间里的时钟怎么说、哪些窗户会被打开、以及当视野自模型上一次眺望之后已经改变时会发生什么。过时不是智能体不可靠的原因。它是智能体工程之所以配得上一门学科的原因——世界一直在动，而系统里总得有谁来记账。">Prompting the model to double-check its facts helps the way exhortations always help — until attention runs out. Time-awareness cannot live in the weights: the model has no access to the clock, the decay rates, or the version tokens. The model reasons over the timestamps it is shown; the harness produces and enforces them. The model is a magnificent reasoner in a windowless room; the harness runs the clocks.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

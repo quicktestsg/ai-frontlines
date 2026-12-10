@@ -70,6 +70,19 @@
             </div>
 
                     <div class="post-item fade-in">
+            <a href="posts/2026-12-11-staleness-is-a-bug-class.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 11, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="Staleness Is a Bug Class" data-zh="过时是一类 Bug">Staleness Is a Bug Class</h2>
+                <p class="post-excerpt" data-en="Agents read the world, deliberate, and act — but the world keeps mutating in between, and every fact in the context window is a perishable claim with an invisible timestamp. The failures this produces look like model mistakes but are architecture mistakes. Give every fact a decay rate, gate every effect behind re-validated version tokens, make writes idempotent because retries are certain — time is state, and the harness must be the clock the model cannot be." data-zh="智能体读取世界、思考、然后行动——但世界在中间持续变化，上下文里的每个事实都是一条带着隐形时间戳的易腐断言。由此产生的失败看似模型失误，实为架构失误。给每个事实标注衰减率，让每个效果都经过版本令牌重新验证的门，并让写入幂等——因为重试是必然。时间就是状态，而 harness 必须成为模型无法成为的那座时钟。">Agents read the world, deliberate, and act — but the world keeps mutating in between, and every fact in the context window is a perishable claim with an invisible timestamp. The failures this.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-10-undo-is-an-architecture.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 10, 2026</span>
@@ -108,19 +121,6 @@
             </a>
         </div>
 
-        <div class="post-item fade-in">
-            <a href="posts/2026-12-07-the-verifier-is-the-product.html" class="post-item-inner">
-                <div class="post-meta">
-                    <span class="post-date">December 7, 2026</span>
-                    <span class="post-dot"></span>
-                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
-                </div>
-                <h2 class="post-title" data-en="The Verifier Is the Product" data-zh="验证器才是产品">The Verifier Is the Product</h2>
-                <p class="post-excerpt" data-en="Generation is a rented commodity now; the scarce resource is knowing an output is actually correct. Self-grading is a mirror, not a measurement — verifier quality is a property of independence, not intelligence. Design the accept, reject, and escalate edges first, and ship the part of the system you actually own." data-zh="生成已经成了租来的大宗商品，稀缺的是「输出确实正确」这个确定性。自我评分是镜子不是测量——验证器的质量取决于独立性，而非智能。先设计接受、拒绝、升级三条边，交付系统里你真正拥有的那部分。">Generation is a rented commodity now; the scarce resource is knowing an output is actually correct. Self-grading is a mirror, not a measurement — verifier quality is a property of independence,.</p>
-                <span class="post-arrow">→</span>
-            </a>
-        </div>
-
         </div>
 
         <div class="preview-section">
@@ -134,6 +134,42 @@
             <div class="news-list">
 
                         <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/2064231947149377536/Ab70PxT5_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Qwen<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@Alibaba_Qwen · Dec 10</span>
+                </div>
+                <span class="news-badge" style="background:#FF6B35">Qwen</span>
+            </div>
+            <div class="tweet-body" data-en="📢 Introducing Qwen-SVG — our first take on unifying vision, language, and audio generation, all in pure code.
+
+Multimodal alignment is hard: pixels and waveforms stay implicit and hard to read. So Qwen-SVG writes them as code — shapes as &amp;lt;path&amp;gt;, text as &amp;lt;text&amp;gt;, motion as https://t.co/gIere1e7tD" data-zh="推出 Qwen-SVG：把视觉、语言与音频生成统一到纯代码里的首次尝试。多模态对齐很难——像素和波形隐晦难读，所以 Qwen-SVG 直接把它们写成代码：形状用 &lt;path&gt;、文字用 &lt;text&gt;、动效用代码表达。">📢 Introducing Qwen-SVG — our first take on unifying vision, language, and audio generation, all in pure code.
+
+Multimodal alignment is hard: pixels and waveforms stay implicit and hard to read. So Qwen-SVG writes them as code — shapes as &amp;lt;path&amp;gt;, text as &amp;lt;text&amp;gt;, motion as https://t.co/gIere1e7tD</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HZK454nbgAAXWgv.jpg">
+            <img src="https://pbs.twimg.com/media/HZK454nbgAAXWgv.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    7.3K
+                </a>
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
             <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/2089389833135202304/RQzLWUZi_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
@@ -211,71 +247,39 @@ So we studied it—and we’ve published a full technical report on the energy, 
 
         <article class="tweet-card fade-in">
             <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1695024885070737408/-M-HSH5P_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <img src="https://pbs.twimg.com/profile_images/1950950107937185792/QOfEjFoJ_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
-                    <span class="tweet-name">Google DeepMind</span>
-                    <span class="tweet-handle">@GoogleDeepMind · Dec 10</span>
+                    <span class="tweet-name">Claude<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@claudeai · Dec 10</span>
                 </div>
-                <span class="news-badge" style="background:#4285F4">Google</span>
+                <span class="news-badge" style="background:#D4A574">Claude</span>
             </div>
-            <div class="tweet-body" data-en="With SVG outputs in the Gemini API or <a href=&quot;https://x.com/FlowbyGoogle&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@FlowbyGoogle</a>, Nano Banana 3 returns a layered vector file instead of a flat image. 🍌
+            <div class="tweet-body" data-en="Introducing Explore, a new page in Claude for finding artifacts people share and making your own version.
 
-Rewrite text in place, bend labels around curved surfaces, and watch lighting and shadows shift as objects move. Here’s how to try it → https://t.co/8NzKTtG9tD" data-zh="Nano Banana 3 在 Gemini API 和 Flow 中支持 SVG 输出：返回分层矢量文件而非扁平图片。可原地改写文字、让标签贴合曲面，物体移动时光影也随之变化。">With SVG outputs in the Gemini API or <a href="https://x.com/FlowbyGoogle" target="_blank" rel="noopener">@FlowbyGoogle</a>, Nano Banana 3 returns a layered vector file instead of a flat image. 🍌
+Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one.
 
-Rewrite text in place, bend labels around curved surfaces, and watch lighting and shadows shift as objects move. Here’s how to try it → https://t.co/8NzKTtG9tD</div>
-        <div class="tweet-media-link" data-full="https://pbs.twimg.com/amplify_video_thumb/2130701629452169216/img/TcpxbliSpUDUaCLQ.jpg">
-            <img src="https://pbs.twimg.com/amplify_video_thumb/2130701629452169216/img/TcpxbliSpUDUaCLQ.jpg" alt="" class="tweet-media" loading="lazy" />
+In beta on web and desktop. https://t.co/ZNYEEDOqr5" data-zh="推出 Explore：Claude 里的全新页面，用来发现别人分享的 artifacts，并做出你自己的版本。Team 和 Enterprise 版的企业会拥有专属 Explore 页面，任何人都可以浏览公开页面。已在网页版与桌面版进入 beta。">Introducing Explore, a new page in Claude for finding artifacts people share and making your own version.
+
+Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one.
+
+In beta on web and desktop. https://t.co/ZNYEEDOqr5</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HZHnR-CWQAAh3z-.jpg">
+            <img src="https://pbs.twimg.com/media/HZHnR-CWQAAh3z-.jpg" alt="" class="tweet-media" loading="lazy" />
         </div>
             <div class="tweet-footer">
-                <a href="https://x.com/GoogleDeepMind/status/2130701692882534741" target="_blank" rel="noopener" class="tweet-stat">
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-stat">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
                     0
                 </a>
-                <a href="https://x.com/GoogleDeepMind/status/2130701692882534741" target="_blank" rel="noopener" class="tweet-stat">
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-stat">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
                     0
                 </a>
-                <a href="https://x.com/GoogleDeepMind/status/2130701692882534741" target="_blank" rel="noopener" class="tweet-stat">
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-stat">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    748
+                    24.1K
                 </a>
-                <a href="https://x.com/GoogleDeepMind/status/2130701692882534741" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@OpenAI · Dec 10</span>
-                </div>
-                <span class="news-badge" style="background:#10A37F">OpenAI</span>
-            </div>
-            <div class="tweet-body" data-en="We&#x27;re sharing our research with <a href=&quot;https://x.com/Mazda_PR&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@Mazda_PR</a> on how AI agents can help engineers explore a wide range of car designs and pursue performance gains that were previously out of reach.
-
-Using the tools Mazda&#x27;s engineers already use, Astra in Codex designed and simulated parts to reduce https://t.co/oHpfhlR1X0" data-zh="与马自达合作的研究：Astra 在 Codex 中用工程师现有的工具，为 CX-5 设计并仿真零件以降低风阻。四个四人智能体团队并行探索不同造型、跑仿真、检查设计约束，并在留言板上共享所学——多智能体协作做工程优化的真实样例。">We&#x27;re sharing our research with <a href="https://x.com/Mazda_PR" target="_blank" rel="noopener">@Mazda_PR</a> on how AI agents can help engineers explore a wide range of car designs and pursue performance gains that were previously out of reach.
-
-Using the tools Mazda&#x27;s engineers already use, Astra in Codex designed and simulated parts to reduce https://t.co/oHpfhlR1X0</div>
-        <div class="tweet-media-link" data-full="https://pbs.twimg.com/amplify_video_thumb/2130697431327424512/img/mN3mMyBz5V9BwQRd.jpg">
-            <img src="https://pbs.twimg.com/amplify_video_thumb/2130697431327424512/img/mN3mMyBz5V9BwQRd.jpg" alt="" class="tweet-media" loading="lazy" />
-        </div>
-            <div class="tweet-footer">
-                <a href="https://x.com/OpenAI/status/2130698932653363576" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/OpenAI/status/2130698932653363576" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/OpenAI/status/2130698932653363576" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    3.8K
-                </a>
-                <a href="https://x.com/OpenAI/status/2130698932653363576" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
                     View on X →
                 </a>
             </div>
@@ -289,6 +293,19 @@ Using the tools Mazda&#x27;s engineers already use, Astra in Codex designed and 
     <section class="post-list tab-pane" id="pane-blog">
 
                 <div class="post-item fade-in">
+            <a href="posts/2026-12-11-staleness-is-a-bug-class.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 11, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
+                </div>
+                <h2 class="post-title" data-en="Staleness Is a Bug Class" data-zh="过时是一类 Bug">Staleness Is a Bug Class</h2>
+                <p class="post-excerpt" data-en="Agents read the world, deliberate, and act — but the world keeps mutating in between, and every fact in the context window is a perishable claim with an invisible timestamp. The failures this produces look like model mistakes but are architecture mistakes. Give every fact a decay rate, gate every effect behind re-validated version tokens, make writes idempotent because retries are certain — time is state, and the harness must be the clock the model cannot be." data-zh="智能体读取世界、思考、然后行动——但世界在中间持续变化，上下文里的每个事实都是一条带着隐形时间戳的易腐断言。由此产生的失败看似模型失误，实为架构失误。给每个事实标注衰减率，让每个效果都经过版本令牌重新验证的门，并让写入幂等——因为重试是必然。时间就是状态，而 harness 必须成为模型无法成为的那座时钟。">Agents read the world, deliberate, and act — but the world keeps mutating in between, and every fact in the context window is a perishable claim with an invisible timestamp. The failures this.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-10-undo-is-an-architecture.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 10, 2026</span>
@@ -2000,6 +2017,42 @@ Using the tools Mazda&#x27;s engineers already use, Astra in Codex designed and 
 
                     <article class="tweet-card fade-in">
             <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/2064231947149377536/Ab70PxT5_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Qwen<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@Alibaba_Qwen · Dec 10</span>
+                </div>
+                <span class="news-badge" style="background:#FF6B35">Qwen</span>
+            </div>
+            <div class="tweet-body" data-en="📢 Introducing Qwen-SVG — our first take on unifying vision, language, and audio generation, all in pure code.
+
+Multimodal alignment is hard: pixels and waveforms stay implicit and hard to read. So Qwen-SVG writes them as code — shapes as &amp;lt;path&amp;gt;, text as &amp;lt;text&amp;gt;, motion as https://t.co/gIere1e7tD" data-zh="推出 Qwen-SVG：把视觉、语言与音频生成统一到纯代码里的首次尝试。多模态对齐很难——像素和波形隐晦难读，所以 Qwen-SVG 直接把它们写成代码：形状用 &lt;path&gt;、文字用 &lt;text&gt;、动效用代码表达。">📢 Introducing Qwen-SVG — our first take on unifying vision, language, and audio generation, all in pure code.
+
+Multimodal alignment is hard: pixels and waveforms stay implicit and hard to read. So Qwen-SVG writes them as code — shapes as &amp;lt;path&amp;gt;, text as &amp;lt;text&amp;gt;, motion as https://t.co/gIere1e7tD</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HZK454nbgAAXWgv.jpg">
+            <img src="https://pbs.twimg.com/media/HZK454nbgAAXWgv.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    7.3K
+                </a>
+                <a href="https://x.com/Alibaba_Qwen/status/2130971078004724007" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/2089389833135202304/RQzLWUZi_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
                     <span class="tweet-name">Evan Otero<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
@@ -2069,6 +2122,46 @@ So we studied it—and we’ve published a full technical report on the energy, 
                     20.7K
                 </a>
                 <a href="https://x.com/OpenAI/status/2130769873542205743" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1950950107937185792/QOfEjFoJ_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Claude<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@claudeai · Dec 10</span>
+                </div>
+                <span class="news-badge" style="background:#D4A574">Claude</span>
+            </div>
+            <div class="tweet-body" data-en="Introducing Explore, a new page in Claude for finding artifacts people share and making your own version.
+
+Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one.
+
+In beta on web and desktop. https://t.co/ZNYEEDOqr5" data-zh="推出 Explore：Claude 里的全新页面，用来发现别人分享的 artifacts，并做出你自己的版本。Team 和 Enterprise 版的企业会拥有专属 Explore 页面，任何人都可以浏览公开页面。已在网页版与桌面版进入 beta。">Introducing Explore, a new page in Claude for finding artifacts people share and making your own version.
+
+Companies on Team and Enterprise plans get their own Explore page, and anyone can browse a public one.
+
+In beta on web and desktop. https://t.co/ZNYEEDOqr5</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HZHnR-CWQAAh3z-.jpg">
+            <img src="https://pbs.twimg.com/media/HZHnR-CWQAAh3z-.jpg" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    0
+                </a>
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    24.1K
+                </a>
+                <a href="https://x.com/claudeai/status/2130738235211129256" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
                     View on X →
                 </a>
             </div>
