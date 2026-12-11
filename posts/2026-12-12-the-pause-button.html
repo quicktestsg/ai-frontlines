@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Pause Button Is an Architecture — AI Frontlines</title>
+<meta content="Agents are crossing from thirty-second answers to multi-hour autonomous work. The moment a run outlives human attention, a new requirement appears: the ability to stop, inspect, and resume. Teams that bolt a stop button onto the UI discover it is not a UI feature — it is an architecture, or it is nothing." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 12, 2026" data-zh="2026年12月12日">December 12, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Pause Button Is an Architecture" data-zh="暂停按钮，是一种架构">The Pause Button Is an Architecture</h1>
+<p class="post-header-deck" data-en="Agents are quietly crossing a threshold: from thirty-second answers to multi-hour autonomous work. The moment a run outlives the human attention span, a new requirement appears — the ability to stop a run, inspect what it is doing, and resume it without loss. Teams that bolt a stop button onto the user interface discover, usually during an incident, that pausing is not a UI feature. It is an architecture. Either the whole harness was built to be interruptible, or the button is a lie that kills the run and calls the killing a pause." data-zh="智能体正在悄悄跨过一道门槛：从三十秒的回答，到数小时的自主工作。一旦运行时长超过人类的注意力跨度，一个新的需求就出现了——停下一个运行、检查它在做什么、然后无损地恢复它。那些把停止按钮钉在用户界面上的团队，通常会在某次事故中发现：暂停不是一个 UI 功能。它是一种架构。要么整个 harness 从一开始就是为可中断而建的，要么那个按钮就是一个谎言——它杀死运行，然后把杀死叫做暂停。">Agents are quietly crossing a threshold: from thirty-second answers to multi-hour autonomous work. The moment a run outlives the human attention span, a new requirement appears — the ability to stop a run, inspect what it is doing, and resume it without loss.</p>
+</header>
+<article class="post-body">
+<p data-en="There is an assumption buried so deep in most agent stacks that nobody states it aloud: the run is short. The request comes in, the model thinks, the tools fire, the answer goes out, and all the intermediate state — the accumulated context, the half-finished plan, the open tool sessions — evaporates. Nothing is designed to survive the end of the request. That assumption costs nothing when a run takes thirty seconds. It is invisible. But agents are getting longer. A research agent that reads for an hour. A coding agent that refactors across a repository for an afternoon. An operations agent that watches a pipeline overnight. Somewhere between the chat loop and the long-haul run, the assumption breaks — and it breaks silently, because nothing announces it. The team simply discovers that the only thing they can do with a misbehaving agent is kill it." data-zh="在大多数智能体技术栈里，埋着一个深到没人会大声说出来的假设：运行是短的。请求进来，模型思考，工具触发，答案出去，所有中间状态——累积的上下文、未完成的计划、打开中的工具会话——全部蒸发。没有任何东西被设计成能在请求结束后幸存。当一次运行只要三十秒时，这个假设没有代价。它是隐形的。但智能体的运行正在变长。一个读一小时资料的研究智能体。一个在整个代码库里重构一下午的编程智能体。一个盯着一夜管道的运维智能体。在聊天循环和长途运行之间的某个位置，这个假设断裂了——而且是无声地断裂，因为没有任何东西会宣告它。团队只是在某天发现：对一个行为异常的智能体，他们唯一能做的，就是杀死它。">There is an assumption buried so deep in most agent stacks that nobody states it aloud: the run is short. The request comes in, the model thinks, the tools fire, the answer goes out, and all the intermediate state — the accumulated context, the half-finished plan, the open tool sessions — evaporates. Nothing is designed to survive the end of the request. That assumption costs nothing when a run takes thirty seconds. But agents are getting longer, and somewhere between the chat loop and the long-haul run, the assumption breaks — silently. The team simply discovers that the only thing they can do with a misbehaving agent is kill it.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrP2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE SYNCHRONOUS RUN vs THE INTERRUPTIBLE RUN" data-zh="同步运行 vs 可中断运行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE SYNCHRONOUS RUN vs THE INTERRUPTIBLE RUN</text>
+<!-- LEFT: synchronous -->
+<text data-en="WHAT MOST STACKS ASSUME" data-zh="大多数技术栈的假设" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="155" y="56">WHAT MOST STACKS ASSUME</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="86" x="112" y="76"></rect>
+<text data-en="user" data-zh="用户" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="95">user</text>
+<path d="M155 106 L155 122" fill="none" marker-end="url(#arrP1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="46" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="80" y="126"></rect>
+<text data-en="AGENT — one solid block" data-zh="智能体——一整块" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="147">AGENT — one solid block</text>
+<text data-en="2 hours, no seams" data-zh="两小时，没有接缝" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="155" y="163">2 hours, no seams</text>
+<path d="M155 172 L155 190" fill="none" marker-end="url(#arrP1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="86" x="112" y="192"></rect>
+<text data-en="answer" data-zh="答案" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="211">answer</text>
+<text data-en="human waits, blind" data-zh="人类干等，什么都看不见" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="155" y="250">human waits, blind</text>
+<text data-en="only option: kill the run" data-zh="唯一的选项：杀死运行" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="155" y="270">only option: kill the run</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="310" x2="310" y1="48" y2="310"></line>
+<!-- RIGHT: interruptible -->
+<text data-en="WHAT LONG RUNS DEMAND" data-zh="长运行所要求的" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="465" y="56">WHAT LONG RUNS DEMAND</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent)" stroke-width="1.5" width="86" x="422" y="76"></rect>
+<text data-en="user" data-zh="用户" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="95">user</text>
+<path d="M465 106 L465 118" fill="none" marker-end="url(#arrP2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-2)" stroke-width="1.5" width="58" x="376" y="120"></rect>
+<text data-en="step 1-4" data-zh="步骤 1-4" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="405" y="137">step 1-4</text>
+<line stroke="var(--accent)" stroke-dasharray="2,3" stroke-width="1.5" x1="444" x2="452" y1="133" y2="133"></line>
+<rect fill="var(--accent-dim)" height="26" rx="6" stroke="var(--accent)" stroke-width="2" width="64" x="460" y="120"></rect>
+<text data-en="gate ▮▮" data-zh="闸门 ▮▮" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="492" y="137">gate ▮▮</text>
+<line stroke="var(--accent)" stroke-dasharray="2,3" stroke-width="1.5" x1="532" x2="540" y1="133" y2="133"></line>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-2)" stroke-width="1.5" width="58" x="544" y="120"></rect>
+<text data-en="step 5-9" data-zh="步骤 5-9" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="573" y="137">step 5-9</text>
+<path d="M492 146 C480 160 460 162 452 172" fill="none" marker-end="url(#arrP2)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<path d="M492 146 C505 160 525 162 533 172" fill="none" marker-end="url(#arrP2)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent)" stroke-width="1.5" width="100" x="402" y="176"></rect>
+<text data-en="paused state" data-zh="已暂停状态" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="452" y="196">paused state</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="110" x="480" y="176"></rect>
+<text data-en="inspect · decide" data-zh="检查 · 决策" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="535" y="196">inspect · decide</text>
+<path d="M402 191 C370 191 360 216 385 224" fill="none" marker-end="url(#arrP2)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-2)" stroke-width="1.5" width="58" x="330" y="208"></rect>
+<text data-en="resume" data-zh="恢复" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="359" y="225">resume</text>
+<text data-en="seams between steps," data-zh="步骤之间的接缝，" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="250">seams between steps,</text>
+<text data-en="state that survives the wait" data-zh="能在等待中幸存的状态" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="266">state that survives the wait</text>
+</svg>
+<p class="diagram-caption" data-en="Left: the synchronous run — one solid block of execution. The human cannot see inside it, cannot touch it, and has exactly one control: termination. Right: the interruptible run — execution broken into segments at seams, with a gate node that can hold, a paused state that persists, and a resume path that re-enters where the run left off. Same task. Different architecture. Only one of them scales past the human attention span." data-zh="左边：同步运行——一整块执行。人类看不见内部，碰不到它，手里只有一个控制项：终止。右边：可中断运行——执行在接缝处被切成段，有一个能挂起的闸门节点，有一份持续存在的已暂停状态，还有一条能让运行从离开处重新进入的恢复路径。同样的任务。不同的架构。只有一个能撑过人类的注意力跨度。">Left: the synchronous run — one solid block of execution. The human cannot see inside it and has exactly one control: termination. Right: the interruptible run — execution broken into segments at seams, with a gate node that can hold, a paused state that persists, and a resume path that re-enters where the run left off. Same task. Different architecture. Only one of them scales past the human attention span.</p>
+</div>
+<h3 data-en="A pause that loses work is not a pause" data-zh="会丢工作的暂停，不是暂停">A pause that loses work is not a pause</h3>
+<p data-en="The first thing a team learns when they add a stop button to a long-running agent is whether it is real. A real pause serializes the run's state — the accumulated context, the plan, the journal of actions already taken — and holds it somewhere durable. A fake pause just throws an exception into the event loop, tears down the process, and renders a UI element that says 'paused' over the corpse. The difference matters more than it seems, because users learn fast. If pressing stop means losing forty minutes of work, users stop pressing stop. They let questionable runs continue to completion rather than restart from zero — they tolerate a possibly-wrong agent over a certainly-lost hour. The button designed to give humans control ends up giving them a dilemma instead, and the safety mechanism quietly becomes a mechanism nobody dares to use." data-zh="一个团队给长时运行的智能体加上停止按钮之后，学到的第一件事，就是这个按钮是不是真的。真的暂停，会把运行的状态——累积的上下文、计划、已经执行的动作日志——序列化，存放在某个持久的地方。假的暂停只是往事件循环里抛一个异常，拆掉进程，然后在尸体上方渲染一个写着「已暂停」的 UI 元素。这个差别比看起来重要得多，因为用户学得很快。如果按下停止意味着丢掉四十分钟的工作，用户就不再按停止。他们宁可让可疑的运行继续跑完，也不愿从零开始——他们容忍一个可能错误的智能体，好过一个必然丢失的小时。这个为了给人类控制权而设计的按钮，最后给的是一个两难，而这个安全机制悄悄变成了一个没人敢用的机制。">The first thing a team learns when they add a stop button to a long-running agent is whether it is real. A real pause serializes the run's state — the accumulated context, the plan, the journal of actions already taken — and holds it somewhere durable. A fake pause just throws an exception into the event loop, tears down the process, and renders a UI element that says 'paused' over the corpse. If pressing stop means losing forty minutes of work, users stop pressing stop. They let questionable runs continue rather than restart from zero. The button designed to give humans control ends up giving them a dilemma instead.</p>
+<blockquote data-en="Autonomy without a stop button is not autonomy — it is abandonment. The measure of trust in an agent system is not how long you can leave it running unsupervised. It is how cheap it is to interrupt, inspect, and continue. Interruptibility is the difference between delegating work and gambling on it." data-zh="没有停止按钮的自主，不是自主——是放任。对一个智能体系统的信任的度量，不是你能放任它无人监督地跑多久。而是打断、检查、继续的成本有多低。可中断性，是「委托工作」和「对工作下注」之间的差别。">Autonomy without a stop button is not autonomy — it is abandonment. The measure of trust in an agent system is not how long you can leave it running unsupervised. It is how cheap it is to interrupt, inspect, and continue.</blockquote>
+<h3 data-en="'await human' is a node, not an accident" data-zh="「等待人类」是一个节点，不是意外">"await human" is a node, not an accident</h3>
+<p data-en="In an explicit agent graph, the pause is not something that happens to the graph from outside. It is a node — call it 'await human' — with defined incoming and outgoing edges. The run reaches the node, serializes its state, parks itself in a queue, and stops consuming anything except patience. When the human answers, or a timeout fires, or a policy decides the question answered itself, the run leaves the node with new context: the human's answer. This framing changes what pause means. It is no longer an interruption of the control flow; it is part of the control flow. And like every node, it has to answer the hard questions explicitly. What exactly is serialized at this boundary? What happens to the world while the run sleeps — the file that changed, the ticket that closed, the price that moved? Does resume mean 'continue as if nothing happened' or 're-validate every assumption before the next step'? These are not edge cases of a pause feature. They are the design of the pause feature, and every one of them is a graph decision." data-zh="在一张显式的智能体图里，暂停不是从外部发生在图身上的事情。它是一个节点——可以叫它「等待人类」——有定义好的入边和出边。运行到达这个节点，序列化自己的状态，把自己停进一个队列，然后除了耐心之外什么也不再消耗。当人类回复、或超时触发、或某个策略判定这个问题已经自行解决时，运行带着新的上下文——人类的答复——离开这个节点。这个框架改变了暂停的含义。它不再是对控制流的中断；它是控制流的一部分。而且和每个节点一样，它必须显式地回答那些困难的问题。在这个边界上，到底序列化了什么？运行睡着的时候，世界发生了什么——改动的文件、关闭的工单、变动的价格？恢复，是「当作什么都没发生过地继续」，还是「在下一步之前重新验证每一个假设」？这些不是暂停功能的边缘情况。它们就是暂停功能的设计本身，而每一个，都是图的决策。">In an explicit agent graph, the pause is not something that happens to the graph from outside. It is a node — call it "await human" — with defined incoming and outgoing edges. The run reaches the node, serializes its state, parks itself in a queue, and stops consuming anything except patience. When the human answers, or a timeout fires, the run leaves the node with new context. This framing changes what pause means: it is no longer an interruption of the control flow; it is part of the control flow. And like every node, it has to answer the hard questions explicitly.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrC3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="ANATOMY OF A CHECKPOINT BOUNDARY" data-zh="检查点边界的解剖" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ANATOMY OF A CHECKPOINT BOUNDARY</text>
+<!-- node A -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="104" x="60" y="66"></rect>
+<text data-en="node A" data-zh="节点 A" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="112" y="87">node A</text>
+<path d="M164 83 L198 83" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- checkpoint -->
+<rect fill="var(--accent-dim)" height="44" rx="10" stroke="var(--accent)" stroke-width="2" width="120" x="202" y="61"></rect>
+<text data-en="CHECKPOINT" data-zh="检查点" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="262" y="80">CHECKPOINT</text>
+<text data-en="serialize · persist" data-zh="序列化 · 持久化" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="262" y="96">serialize · persist</text>
+<path d="M322 83 L356 83" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- node B -->
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="104" x="360" y="66"></rect>
+<text data-en="node B" data-zh="节点 B" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="412" y="87">node B</text>
+<path d="M464 83 L498 83" fill="none" marker-end="url(#arrC2)" stroke="var(--text-tertiary)" stroke-width="1.5"></path>
+<!-- run continues -->
+<text data-en="run continues ..." data-zh="运行继续 ..." fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" x="505" y="87">run continues ...</text>
+<!-- state store below checkpoint -->
+<path d="M262 105 C262 130 262 140 262 156" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="96" rx="10" stroke="var(--accent)" stroke-width="1.5" width="260" x="132" y="160"></rect>
+<text data-en="PAUSED STATE" data-zh="已暂停状态" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="262" y="182">PAUSED STATE</text>
+<text data-en="· context window as-is" data-zh="· 上下文窗口原样" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="152" y="202">· context window as-is</text>
+<text data-en="· plan + step counter" data-zh="· 计划 + 步数计数器" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="152" y="220">· plan + step counter</text>
+<text data-en="· journal of side effects" data-zh="· 副作用日志" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="152" y="238">· journal of side effects</text>
+<text data-en="· open tool sessions" data-zh="· 打开中的工具会话" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" x="152" y="256">· open tool sessions</text>
+<!-- resume arrow back up to node B -->
+<path d="M392 208 C420 208 440 160 440 104" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<text data-en="resume → re-enter at node B" data-zh="恢复 → 在节点 B 重新进入" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="475" y="160">resume → re-enter at node B</text>
+<!-- fork arrow to copy -->
+<path d="M132 208 C90 208 70 250 96 268" fill="none" marker-end="url(#arrC3)" stroke="var(--accent-3)" stroke-width="1.2" stroke-dasharray="4,3"></path>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3" width="130" x="100" y="272"></rect>
+<text data-en="fork: a second run" data-zh="分叉：第二个运行" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="165" y="290">fork: a second run</text>
+<text data-en="same state, new branch" data-zh="同一状态，新分支" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="165" y="305">same state, new branch</text>
+</svg>
+<p class="diagram-caption" data-en="Between any two nodes, a checkpoint boundary: the run's context, plan, side-effect journal, and open sessions are serialized to durable storage. Resume re-enters the graph at the exact node after the boundary. Fork loads the same state into a second run — which is how you replay a failure, test a fix, or ask 'what if' of a nondeterministic system without re-rolling the dice." data-zh="在任意两个节点之间，一个检查点边界：运行的上下文、计划、副作用日志和打开的会话，被序列化到持久存储。恢复，会在边界之后的那个确切节点重新进入图。分叉，把同一份状态加载进第二个运行——这正是你重放一次失败、验证一个修复、或对一个非确定性系统问「如果呢」的方式，而不用重新掷骰子。">Between any two nodes, a checkpoint boundary: the run's context, plan, side-effect journal, and open sessions are serialized to durable storage. Resume re-enters the graph at the exact node after the boundary. Fork loads the same state into a second run — which is how you replay a failure, test a fix, or ask "what if" of a nondeterministic system without re-rolling the dice.</p>
+</div>
+<h3 data-en="The checkpoint is where debugging lives" data-zh="检查点，是调试的家">The checkpoint is where debugging lives</h3>
+<p data-en="There is a second payoff that teams discover only after they build real checkpoints, and it is often bigger than the pause itself: replay. Agent runs are nondeterministic — the same input produces a different trajectory every time. That makes the classic debugging move, 'run it again and see if it breaks the same way,' worthless. You cannot reproduce a bug by re-running, because re-running is not reproducing; it is sampling a new execution from a distribution. But a checkpoint is a saved sample. Restoring it and forking is true reproduction: the exact context, the exact plan state, the exact mid-flight moment where the agent chose the wrong tool or trusted a stale file. Every post-mortem on a long-running agent should begin with 'restore the checkpoint and fork it.' Teams that can do this debug in minutes what other teams argue about for days. Teams that cannot do it are left doing archaeology on logs, reconstructing what the agent probably saw from the traces it probably left." data-zh="在真正建成检查点之后，团队会发现第二重回报，而它往往比暂停本身更大：重放。智能体运行是非确定性的——同样的输入，每次产出不同的轨迹。这使得经典的调试动作「再跑一遍，看是不是以同样的方式挂掉」变得一文不值。你无法通过重跑来复现 bug，因为重跑不是复现；它是从分布里再抽一次样。但检查点是一份被保存下来的样本。恢复它并分叉，才是真正的复现：精确的上下文、精确的计划状态、智能体选错工具或信任了过期文件的那个飞行中的确切瞬间。对长时运行智能体的每一次复盘，都应该从「恢复检查点并分叉」开始。能做到这一点的团队，几分钟就能调试完别的团队要争论好几天的问题。做不到的团队，只能对着日志做考古，从它大概留下的痕迹里，重建它大概看到的东西。">There is a second payoff that teams discover only after they build real checkpoints, and it is often bigger than the pause itself: replay. Agent runs are nondeterministic — the same input produces a different trajectory every time. That makes the classic debugging move, "run it again and see if it breaks the same way," worthless: re-running is not reproducing, it is sampling a new execution. But a checkpoint is a saved sample. Restoring it and forking is true reproduction — the exact mid-flight moment where the agent chose the wrong tool. Teams that can do this debug in minutes what other teams argue about for days.</p>
+<p data-en="This is also why the checkpoint boundary must be drawn where side effects can be accounted for, not wherever it happens to be technically convenient. A checkpoint taken between 'the agent decided to send the email' and 'the email was sent' is honest: the journal records an intention, the world records an action, and the gap between the two is precisely the ground a debugger wants to stand on. A checkpoint taken mid-tool-call, with the write half-flushed and the journal silent, is worse than no checkpoint — it is a false witness. The boundary discipline is the feature. Boundaries belong at graph edges, where state is at rest, transactions are closed, and the journal tells the truth about the world." data-zh="这也解释了为什么检查点边界必须画在「副作用可以被对账」的地方，而不是技术上顺手的地方。一个画在「智能体决定发邮件」和「邮件已发出」之间的检查点，是诚实的：日志记录了一个意图，世界记录了一个动作，而两者之间的差距，恰恰是调试者想要站立的地方。一个画在工具调用中途、写操作冲了一半、日志一片沉默的检查点，比没有检查点更糟——它是一个伪证人。边界的纪律，才是功能。边界属于图的边——状态静止、事务闭合、日志对世界说实话的地方。">This is also why the checkpoint boundary must be drawn where side effects can be accounted for, not wherever it is technically convenient. A checkpoint between "the agent decided to send the email" and "the email was sent" is honest: the journal records an intention, the world records an action, and the gap between them is precisely the ground a debugger wants to stand on. A checkpoint taken mid-tool-call, with the write half-flushed and the journal silent, is worse than no checkpoint — it is a false witness.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrV1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrV2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="FIVE VERBS OF CONTROL" data-zh="控制的五个动词" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">FIVE VERBS OF CONTROL</text>
+<path d="M40 60 C160 44 460 44 580 60" fill="none" marker-end="url(#arrV2)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,4"></path>
+<!-- PAUSE -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent)" stroke-width="2" width="100" x="36" y="76"></rect>
+<text data-en="PAUSE" data-zh="暂停" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="86" y="98">PAUSE</text>
+<text data-en="hold at the next" data-zh="在下一个边界" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="86" y="114">hold at the next</text>
+<text data-en="boundary" data-zh="挂起" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="86" y="126">boundary</text>
+<!-- INSPECT -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="100" x="156" y="76"></rect>
+<text data-en="INSPECT" data-zh="检查" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="206" y="98">INSPECT</text>
+<text data-en="read state while" data-zh="读取状态" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="206" y="114">read state while</text>
+<text data-en="held" data-zh="挂起期间" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="206" y="126">held</text>
+<!-- RESUME -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent)" stroke-width="1.5" width="100" x="276" y="76"></rect>
+<text data-en="RESUME" data-zh="恢复" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="326" y="98">RESUME</text>
+<text data-en="re-enter exactly" data-zh="精确重新进入" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="326" y="114">re-enter exactly</text>
+<text data-en="where it stopped" data-zh="停止之处" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="326" y="126">where it stopped</text>
+<!-- FORK -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="100" x="396" y="76"></rect>
+<text data-en="FORK" data-zh="分叉" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="446" y="98">FORK</text>
+<text data-en="branch a copy —" data-zh="分支出一个副本" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="446" y="114">branch a copy —</text>
+<text data-en="replay, test, compare" data-zh="重放、测试、对比" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="446" y="126">replay, test, compare</text>
+<!-- ABORT -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3" width="100" x="516" y="76"></rect>
+<text data-en="ABORT" data-zh="中止" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="566" y="98">ABORT</text>
+<text data-en="terminate, journal" data-zh="终止，写日志" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="566" y="114">terminate, journal</text>
+<text data-en="stays for the audit" data-zh="留给审计" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="566" y="126">stays for the audit</text>
+<!-- bottom note -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="540" x="40" y="180"></rect>
+<text data-en="All five operate on checkpoints. No checkpoints, no verbs — only kill." data-zh="这五个动词，全部作用在检查点上。没有检查点，就没有动词——只有杀死。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="205">All five operate on checkpoints. No checkpoints, no verbs — only kill.</text>
+</svg>
+<p class="diagram-caption" data-en="The full control surface of a long-running agent is five verbs: pause, inspect, resume, fork, abort. Pause holds at a boundary. Inspect reads the held state. Resume re-enters without loss. Fork branches a copy for replay or comparison. Abort terminates but leaves the journal for the audit. Every one of them presupposes the checkpoint — which is why the checkpoint, not the button, is the actual architecture." data-zh="一个长时运行智能体的完整控制面，是五个动词：暂停、检查、恢复、分叉、中止。暂停，在边界处挂起。检查，读取挂起的状态。恢复，无损地重新进入。分叉，为重放或对比分出一个副本。中止，终止运行，但把日志留给审计。每一个都以检查点为前提——这就是为什么真正的架构是检查点，而不是按钮。">The full control surface of a long-running agent is five verbs: pause, inspect, resume, fork, abort. Pause holds at a boundary. Inspect reads the held state. Resume re-enters without loss. Fork branches a copy for replay or comparison. Abort terminates but leaves the journal for the audit. Every one of them presupposes the checkpoint — which is why the checkpoint, not the button, is the actual architecture.</p>
+</div>
+<h3 data-en="Build the seams before you need them" data-zh="在需要接缝之前，先造好接缝">Build the seams before you need them</h3>
+<p data-en="The industry conversation about agents is obsessed with how long they can run — benchmarks measured in task hours, demos of overnight autonomy. The engineering conversation should be obsessed with something else: how runnably-stoppable they are. Autonomy and interruptibility are not opposites; they are complements. The agent that can be paused, inspected, forked, and resumed is precisely the agent that can be trusted to run long, because the cost of being wrong about it is bounded. The agent that cannot be stopped cheaply will either be babysat — which defeats the point — or abandoned to its fate — which is how the incidents happen. A pause button welded onto a synchronous harness is theater. The real feature is a harness where state is at rest at every boundary, where the journal and the world agree at every seam, and where any run can be held, examined, and continued like a conversation rather than launched like a missile. Agents that can only be watched are not colleagues. They are weather." data-zh="行业里关于智能体的讨论，痴迷于它们能跑多久——以任务小时计的基准测试、通宵自主运行的演示。而工程上的讨论，应该痴迷于另一件事：它们有多容易被停下。自主性和可中断性不是对立的；它们是互补的。一个能被暂停、检查、分叉、恢复的智能体，恰恰是那个能被放心地跑很久的智能体，因为「看走眼」的代价是有界的。一个无法被廉价停下的智能体，要么被盯着——这违背了初衷——要么被放任自流——事故就是这样发生的。焊在同步 harness 上的暂停按钮，是一场表演。真正的功能，是一个状态在每个边界都处于静止、日志和世界在每个接缝都保持一致的 harness，是一个任何运行都能像对话一样被挂起、审视、继续、而不是像导弹一样被发射的 harness。只能被观看的智能体，不是同事。它们是天气。">The industry conversation about agents is obsessed with how long they can run. The engineering conversation should be obsessed with something else: how stoppable they are. Autonomy and interruptibility are not opposites; they are complements. The agent that can be paused, inspected, forked, and resumed is precisely the agent that can be trusted to run long, because the cost of being wrong about it is bounded. A pause button welded onto a synchronous harness is theater. The real feature is a harness where state is at rest at every boundary, the journal and the world agree at every seam, and any run can be held, examined, and continued like a conversation rather than launched like a missile. Agents that can only be watched are not colleagues. They are weather.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
