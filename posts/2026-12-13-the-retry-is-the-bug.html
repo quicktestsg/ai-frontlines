@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Retry Is the Bug — AI Frontlines</title>
+<meta content="Every agent harness retries. Timeouts fire, connections drop, and the harness does exactly what it was designed to do: it fires the call again. Retrying a read is free. Retrying a write is a bet that the first write never happened — and the timeout never tells you whether you won that bet. Idempotency for agents is not an error-handling detail; it is a semantic commitment about every tool in the graph." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 13, 2026" data-zh="2026年12月13日">December 13, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Retry Is the Bug" data-zh="重试，本身就是那个 Bug">The Retry Is the Bug</h1>
+<p class="post-header-deck" data-en="Every agent harness retries. Timeouts fire, connections drop, models stutter — and the harness, doing exactly what it was designed to do, fires the call again. Retrying a read is free. Retrying a write is a bet that the first write never happened, and the timeout will never tell you whether you won that bet. In a world of side effects, 'at least once' is not a delivery guarantee. It is a demolition schedule." data-zh="每一个 agent harness 都会重试。超时触发、连接断开、模型卡顿——于是 harness 忠实地执行它被设计来做的事：把调用再发一次。重试一次读操作是免费的；重试一次写操作，是在赌「第一次写从未发生」——而超时永远不会告诉你这场赌局的输赢。在一个充满副作用的世界里，「至少送达一次」不是投递保证，而是拆迁排期表。">Every agent harness retries. Timeouts fire, connections drop, models stutter — and the harness, doing exactly what it was designed to do, fires the call again. Retrying a read is free. Retrying a write is a bet that the first write never happened.</p>
+</header>
+<article class="post-body">
+<p data-en="Retries are the most reliable code in any distributed system, and the most dangerous. Agents make tool calls. Tool calls fail for a hundred innocent reasons: a flaky network, a rate limit, a cold server, a busy database. The harness retries, because retrying is what robust systems do — it is in every textbook, wrapped in exponential backoff, wearing the uniform of good engineering. But between the timeout and the truth lies an ambiguity that the textbook quietly skips: did the call fail, or did only the confirmation fail? The email that timed out may have been sent. The payment that returned a 502 may have cleared. The ticket that hung on a stale connection may already be closed. When the harness retries, it does not know it is re-running a failure. It may be re-running a success." data-zh="重试是任何分布式系统里最可靠的代码，也是最危险的代码。智能体发起工具调用，工具调用因为一百种无辜的原因失败：网络抖动、限流、冷启动的服务器、繁忙的数据库。于是 harness 重试，因为重试正是健壮系统的标配——它在每一本教科书里，裹着指数退避的外衣，穿着好工程的制服。但教科书悄悄跳过了超时与真相之间的那层歧义：失败的究竟是调用本身，还是只是「确认」失败了？超时的那封邮件，可能已经发出。返回 502 的那笔支付，可能已经清算。卡在死连接上的那张工单，可能早已关闭。当 harness 重试时，它并不知道自己是在重跑一次失败。它可能是在重跑一次成功。">Retries are the most reliable code in any distributed system, and the most dangerous. Agents make tool calls. Tool calls fail for a hundred innocent reasons: a flaky network, a rate limit, a cold server. The harness retries, because retrying is what robust systems do. But between the timeout and the truth lies an ambiguity the textbook quietly skips: did the call fail, or did only the confirmation fail? The email that timed out may have been sent. The payment that returned a 502 may have cleared. When the harness retries, it does not know it is re-running a failure. It may be re-running a success.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrR1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrR2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrR3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="WHAT THE HARNESS SEES vs WHAT THE WORLD GETS" data-zh="harness 看到的 vs 世界收到的" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHAT THE HARNESS SEES vs WHAT THE WORLD GETS</text>
+<!-- LEFT: what the harness sees -->
+<text data-en="THE HARNESS TIMELINE" data-zh="harness 的时间线" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="155" y="56">THE HARNESS TIMELINE</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="110" x="100" y="72"></rect>
+<text data-en="tool call sent" data-zh="发出工具调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="91">tool call sent</text>
+<path d="M155 102 L155 118" fill="none" marker-end="url(#arrR1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="110" x="100" y="122"></rect>
+<text data-en="TIMEOUT — no answer" data-zh="超时——没有回应" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="141">TIMEOUT — no answer</text>
+<path d="M155 152 L155 168" fill="none" marker-end="url(#arrR1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="30" rx="7" stroke="var(--accent)" stroke-width="2" width="110" x="100" y="172"></rect>
+<text data-en="RETRY — same call" data-zh="重试——同一个调用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="155" y="191">RETRY — same call</text>
+<path d="M155 202 L155 218" fill="none" marker-end="url(#arrR1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="110" x="100" y="222"></rect>
+<text data-en="success — 200 OK" data-zh="成功——200 OK" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="155" y="241">success — 200 OK</text>
+<text data-en="'the first call failed'" data-zh="「第一次调用失败了」" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="155" y="286">"the first call failed"</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="310" x2="310" y1="48" y2="320"></line>
+<!-- RIGHT: what the world gets -->
+<text data-en="THE WORLD'S LEDGER" data-zh="世界的账本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="465" y="56">THE WORLD'S LEDGER</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="150" x="390" y="72"></rect>
+<text data-en="email delivered" data-zh="邮件已送达" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="93">email delivered</text>
+<text data-en="(it only LOOKED like failure)" data-zh="（它只是看起来像失败）" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="465" y="120">(it only LOOKED like failure)</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="150" x="390" y="130"></rect>
+<text data-en="email delivered again" data-zh="邮件再次送达" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="465" y="151">email delivered again</text>
+<rect fill="var(--bg-surface)" height="44" rx="10" stroke="var(--accent)" stroke-width="2" width="180" x="375" y="182"></rect>
+<text data-en="the customer reads it twice" data-zh="客户把信读了两遍" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="200">the customer reads it twice</text>
+<text data-en="and stops trusting the sender" data-zh="然后不再信任发件人" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="465" y="216">and stops trusting the sender</text>
+<path d="M465 226 L465 246" fill="none" marker-end="url(#arrR3)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="harness log: 'all calls succeeded'" data-zh="harness 日志：「全部调用成功」" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="465" y="266">harness log: "all calls succeeded"</text>
+</svg>
+<p class="diagram-caption" data-en="Left: the harness's honest but incomplete view — a call, a timeout, a retry, a success. Every step is correct engineering. Right: the world's ledger — the first call succeeded silently, the retry succeeded loudly, and the side effect now exists twice. No layer of this stack is lying. That is what makes the bug so hard to see: every individual component behaves exactly as designed, and only the composition is wrong." data-zh="左边：harness 诚实但不完整的视角——一次调用、一次超时、一次重试、一次成功。每一步都是正确的工程。右边：世界的账本——第一次调用悄无声息地成功了，重试又大张旗鼓地成功了一次，副作用现在存在两份。这个技术栈的任何一层都没有撒谎。这正是这个 bug 难以看见的原因：每个组件都完全按设计运行，错的只是它们的组合。">Left: the harness's honest but incomplete view — a call, a timeout, a retry, a success. Every step is correct engineering. Right: the world's ledger — the first call succeeded silently, the retry succeeded loudly, and the side effect now exists twice. No layer of this stack is lying. That is what makes the bug so hard to see: every component behaves exactly as designed, and only the composition is wrong.</p>
+</div>
+<h3 data-en="A timeout is a statement about patience, not about the world" data-zh="超时，是关于耐心的陈述，而不是关于世界的">A timeout is a statement about patience, not about the world</h3>
+<p data-en="The retry problem begins with a category error that distributed systems engineers have understood for decades and agent engineers are rediscovering the expensive way. A timeout does not report the state of the remote system; it reports the state of the caller's patience. When a harness declares 'the tool call failed after thirty seconds,' the only fact established is that the harness stopped waiting. The tool may have completed at second thirty-one. This is why mature infrastructure distinguishes delivery semantics: at-most-once, at-least-once, exactly-once — and why everyone from payment networks to message queues builds 'exactly once' out of 'at least once' plus idempotency, never out of hope. The classic fix is the idempotency key: attach a stable identifier to the operation, and let the receiver recognize a repeat and fold it into the first attempt. 'Charge card 4242, key K123' executed twice charges once. The receiving system, not the sending system, owns the deduplication — because the receiver is the only party that can see both attempts." data-zh="重试问题始于一个范畴错误——分布式系统工程师几十年前就理解了它，而智能体工程师正在用昂贵的方式重新发现它。超时不报告远端系统的状态；它报告的是调用方耐心的状态。当 harness 宣布「工具调用在三十秒后失败」时，唯一被确立的事实是：harness 不再等了。工具可能在第三十一秒完成。这就是为什么成熟的基础设施要区分投递语义：至多一次、至少一次、恰好一次——也是为什么从支付网络到消息队列，所有人都用「至少一次」加幂等性来拼出「恰好一次」，而从不靠祈祷。经典的解法是幂等键：给操作附加一个稳定的标识符，让接收方认出重复，并把重复折叠进第一次尝试。带着键 K123 的「给卡号 4242 扣款」执行两次，只扣一次。去重的所有权在接收系统，而不在发送系统——因为接收方是唯一能同时看见两次尝试的一方。">The retry problem begins with a category error that distributed systems engineers understood decades ago and agent engineers are rediscovering the expensive way. A timeout does not report the state of the remote system; it reports the state of the caller's patience. When a harness declares "the tool call failed after thirty seconds," the only fact established is that the harness stopped waiting. The tool may have completed at second thirty-one. This is why mature infrastructure distinguishes at-most-once, at-least-once, exactly-once — and why everyone from payment networks to message queues builds "exactly once" out of "at least once" plus idempotency, never out of hope.</p>
+<blockquote data-en="The harness chooses when to retry. Only the tool knows what retrying means. Somewhere in the gap between those two sentences, the world gets billed twice. Any architecture that does not close that gap explicitly has simply decided to close it randomly." data-zh="harness 决定何时重试；只有工具知道重试意味着什么。在这两句话之间的缝隙里，世界被扣了两次款。任何没有显式封住这道缝隙的架构，其实只是决定用随机的方式封住它。">The harness chooses when to retry. Only the tool knows what retrying means. Somewhere in the gap between those two sentences, the world gets billed twice.</blockquote>
+<h3 data-en="Agents make this worse, not better" data-zh="智能体让问题更糟，而不是更好">Agents make this worse, not better</h3>
+<p data-en="A human operator who sends an email twice usually notices. An agent loop has no such reflex. Worse, the agent stack multiplies the number of places where a retry can originate: the harness retries the tool call after a timeout; the runtime retries the whole node after a crash; the orchestrator retries the step after a validation failure; the model, unprompted, sometimes simply calls the tool again because it did not like the result. Each of these retries is individually defensible. None of them coordinate with each other. Four retry paths, each with 'at least once' semantics, compose into 'at least four times' semantics — and the probability that at least one duplicate lands approaches certainty as runs get longer. The uncomfortable observation is that agent systems, which pride themselves on autonomy and self-correction, are structurally the worst-positioned software category to handle ambiguity about whether a side effect happened. The model cannot see the payment ledger. The harness cannot see the mailbox. The only component positioned to reconcile the two is the one nobody designs for it: the tool boundary." data-zh="一个人类操作员把同一封邮件发两遍，通常会察觉。智能体循环没有这种反射。更糟的是，智能体技术栈把「重试可以从哪里发起」的位置成倍放大：harness 在超时后重试工具调用；运行时在崩溃后重试整个节点；编排器在校验失败后重试这个步骤；而模型本身，有时没人要求，仅仅因为它不喜欢结果，就会把工具再调一次。这些重试每一个单看都无可指摘。它们彼此互不知情。四条各自「至少一次」的重试路径，组合出「至少四次」的语义——随着运行时间变长，至少一次重复落地的概率趋近必然。一个令人不安的观察是：以自主性和自我纠错为荣的智能体系统，在结构上恰恰是最没有能力处理「副作用是否发生」之歧义的软件类别。模型看不见支付账本，harness 看不见收件箱。唯一有能力对账两者之间关系的组件，是那个从没人专门为它做设计的组件：工具边界。">A human operator who sends an email twice usually notices. An agent loop has no such reflex. Worse, the agent stack multiplies the number of places where a retry can originate: the harness retries the tool call after a timeout; the runtime retries the whole node after a crash; the orchestrator retries the step after a validation failure; and the model, unprompted, sometimes simply calls the tool again because it did not like the result. Each retry is individually defensible. None of them coordinate. Four retry paths with "at least once" semantics compose into "at least four times" semantics — and the probability that at least one duplicate lands approaches certainty as runs get longer.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrI1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrI2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="FOUR SOURCES OF RETRY, ZERO COORDINATION" data-zh="四个重试来源，零协调" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">FOUR SOURCES OF RETRY, ZERO COORDINATION</text>
+<!-- four retry sources -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="130" x="40" y="50"></rect>
+<text data-en="harness retry" data-zh="harness 重试" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="105" y="66">harness retry</text>
+<text data-en="after timeout" data-zh="超时之后" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="105" y="81">after timeout</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="130" x="190" y="50"></rect>
+<text data-en="runtime retry" data-zh="运行时重试" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="255" y="66">runtime retry</text>
+<text data-en="after crash · restart" data-zh="崩溃 · 重启之后" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="255" y="81">after crash · restart</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="130" x="340" y="50"></rect>
+<text data-en="orchestrator retry" data-zh="编排器重试" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="405" y="66">orchestrator retry</text>
+<text data-en="after validation fail" data-zh="校验失败之后" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="405" y="81">after validation fail</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="130" x="490" y="50"></rect>
+<text data-en="model re-call" data-zh="模型重复调用" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="555" y="66">model re-call</text>
+<text data-en="'try again' unprompted" data-zh="没人要求，再来一次" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="555" y="81">"try again" unprompted</text>
+<!-- arrows converging to tool -->
+<path d="M105 90 C105 120 280 120 300 138" fill="none" marker-end="url(#arrI1)" stroke="var(--accent)" stroke-width="1.2"></path>
+<path d="M255 90 C255 115 290 115 298 136" fill="none" marker-end="url(#arrI1)" stroke="var(--accent)" stroke-width="1.2"></path>
+<path d="M405 90 C405 115 330 115 322 136" fill="none" marker-end="url(#arrI1)" stroke="var(--accent)" stroke-width="1.2"></path>
+<path d="M555 90 C555 120 340 120 325 138" fill="none" marker-end="url(#arrI1)" stroke="var(--accent)" stroke-width="1.2"></path>
+<!-- tool boundary -->
+<rect fill="var(--accent-dim)" height="44" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="225" y="142"></rect>
+<text data-en="TOOL BOUNDARY" data-zh="工具边界" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="310" y="160">TOOL BOUNDARY</text>
+<text data-en="the only component that sees all attempts" data-zh="唯一能看见全部尝试的组件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="310" y="177">the only component that sees all attempts</text>
+<!-- arrow to world -->
+<path d="M310 186 L310 206" fill="none" marker-end="url(#arrI2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- world effects -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="140" x="150" y="210"></rect>
+<text data-en="email sent" data-zh="邮件已发送" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="220" y="234">email sent</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="140" x="330" y="210"></rect>
+<text data-en="email sent again" data-zh="邮件又发了一次" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="400" y="234">email sent again</text>
+<text data-en="each retry path is defensible alone; the composition is the incident" data-zh="每条重试路径单独看都无可指摘；组合起来就是事故" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="290">each retry path is defensible alone; the composition is the incident</text>
+</svg>
+<p class="diagram-caption" data-en="Four independent retry paths converge on the same tool call: the harness retries after timeout, the runtime retries after a crash, the orchestrator retries after validation failure, and the model simply re-calls the tool when it dislikes the result. None of them share a ledger. The tool boundary — the only place where every attempt is visible — is the only position from which duplicates can be intercepted. That is not an accident of this diagram; it is an argument for where the deduplication logic must live." data-zh="四条彼此独立的重试路径汇聚到同一个工具调用上：harness 在超时后重试，运行时在崩溃后重试，编排器在校验失败后重试，而模型在不喜欢结果时干脆再调一次。它们没有一个共享账本。工具边界——唯一能看见每一次尝试的地方——是唯一可以拦截重复的位置。这不是这张图的偶然；这是一份论证：去重逻辑必须住在哪里。">Four independent retry paths converge on the same tool call: the harness after timeout, the runtime after a crash, the orchestrator after validation failure, and the model itself when it dislikes the result. None share a ledger. The tool boundary — the only place where every attempt is visible — is the only position from which duplicates can be intercepted.</p>
+</div>
+<h3 data-en="Idempotency is a tool contract, not a harness setting" data-zh="幂等是工具的契约，不是 harness 的设置">Idempotency is a tool contract, not a harness setting</h3>
+<p data-en="The design error most teams make is treating retry behavior as a property of the harness — a global policy, a backoff curve, a max-attempts number. It is not. Retry behavior is a property of the tool, because only the tool knows the semantics of its own side effects. Setting a temperature reading is naturally idempotent: the world converges to the same state no matter how many times it runs. Sending an email is not: the world accumulates. Creating a record is a third case entirely — naturally duplicating, but trivially made idempotent if the tool accepts a caller-supplied key, so a re-run with the same key returns the first run's record instead of minting a second one. These distinctions are invisible from the harness. The harness sees 'call tool, get result.' It cannot know that retrying `set_status` is free and retrying `send_invoice` is a customer-support ticket. Which means the tool must declare its own side-effect class at registration time — pure, idempotent, keyed, or irreversible — and the harness's retry policy must be derived from that declaration, not imposed in ignorance of it." data-zh="大多数团队犯的设计错误，是把重试行为当作 harness 的属性——一个全局策略、一条退避曲线、一个最大尝试次数。它不是。重试行为是工具的属性，因为只有工具知道自己副作用的语义。设置一次温度读数，天然幂等：无论运行多少次，世界都收敛到同一个状态。发送一封邮件不是：世界在累积。创建一条记录又是第三种情形——天然会重复，但如果工具接受调用方提供的键，就能轻易幂等化：用同一个键重跑，返回第一次运行的那条记录，而不是铸造第二条。这些区别对 harness 是不可见的。harness 看到的是「调用工具，得到结果」。它无从知道重试 set_status 是免费的、重试 send_invoice 是一张客服工单。这意味着：工具必须在注册时声明自己的副作用类别——纯、幂等、带键、不可逆——而 harness 的重试策略必须从这份声明推导而来，而不是在对它一无所知的情况下强加上去。">The design error most teams make is treating retry behavior as a property of the harness — a global policy, a backoff curve, a max-attempts number. It is not. Retry behavior is a property of the tool, because only the tool knows the semantics of its own side effects. Setting a temperature is naturally idempotent: the world converges. Sending an email is not: the world accumulates. Creating a record is a third case — naturally duplicating, but trivially made idempotent if the tool accepts a caller-supplied key. These distinctions are invisible from the harness, which means the tool must declare its own side-effect class at registration time, and the harness's retry policy must be derived from that declaration, not imposed in ignorance of it.</p>
+<p data-en="This is where agent systems have an advantage over classic distributed systems, if they choose to take it. In a microservice world, the idempotency key is plumbing that every caller must remember to pass. In an agent graph, the harness generates the key automatically: derive it from the run identifier, the node, and a hash of the declared intent, and stamp it onto every keyed tool call before it leaves the boundary. The model never has to remember idempotency, because idempotency is not the model's job — it is a property of the harness the model happens to live in. A tool registration that says 'this call creates a record, dedupe on key' converts the entire class of duplicate-creation bugs from 'hope the model behaves' to 'structurally impossible.' Engineering is largely the practice of moving correctness from behavior to structure, and this is one of the cleanest moves available." data-zh="在这里，智能体系统比经典分布式系统有一个优势——如果它愿意利用的话。在微服务世界里，幂等键是一种管道，每个调用方都必须记得传递。而在智能体图里，harness 可以自动生成这个键：从运行标识符、节点和已声明意图的哈希派生出它，在每次带键的工具调用离开边界之前盖在它身上。模型永远不必记住幂等，因为幂等不是模型的职责——它是模型恰好栖居的那个 harness 的属性。一份写着「此调用创建记录，按键去重」的工具注册，把整类重复创建的 bug 从「指望模型表现良好」变成「结构上不可能」。工程学很大程度上就是把正确性从行为迁移到结构的实践，而这是可用的最干净的迁移之一。">This is where agent systems have an advantage over classic distributed systems, if they choose to take it. In a microservice world, the idempotency key is plumbing every caller must remember to pass. In an agent graph, the harness generates it automatically: derive it from the run identifier, the node, and a hash of the declared intent, and stamp it onto every keyed tool call. The model never has to remember idempotency, because idempotency is not the model's job — it is a property of the harness the model lives in. A tool registration that says "this call creates a record, dedupe on key" converts the entire class of duplicate-creation bugs from "hope the model behaves" to "structurally impossible."</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrM2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrM3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE SIDE-EFFECT CLASS MATRIX" data-zh="副作用类别矩阵" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE SIDE-EFFECT CLASS MATRIX</text>
+<!-- column headers -->
+<text data-en="TOOL CLASS" data-zh="工具类别" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="130" y="56">TOOL CLASS</text>
+<text data-en="EXAMPLE" data-zh="示例" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="330" y="56">EXAMPLE</text>
+<text data-en="RETRY POLICY" data-zh="重试策略" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="56">RETRY POLICY</text>
+<line stroke="var(--border)" stroke-width="1" x1="60" x2="580" y1="64" y2="64"></line>
+<!-- row 1: pure -->
+<text data-en="pure read" data-zh="纯读" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="130" y="88">pure read</text>
+<text data-en="get_ticket, search, read_file" data-zh="get_ticket、search、read_file" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="88">get_ticket, search, read_file</text>
+<rect fill="var(--accent-dim)" height="22" rx="6" width="130" x="445" y="74"></rect>
+<text data-en="retry freely" data-zh="放心重试" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="89">retry freely</text>
+<line stroke="var(--border)" stroke-width="1" x1="60" x2="580" y1="104" y2="104"></line>
+<!-- row 2: idempotent -->
+<text data-en="idempotent write" data-zh="幂等写" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="130" y="128">idempotent write</text>
+<text data-en="set_status, upsert, tag" data-zh="set_status、upsert、tag" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="128">set_status, upsert, tag</text>
+<rect fill="var(--accent-dim)" height="22" rx="6" width="130" x="445" y="114"></rect>
+<text data-en="retry freely" data-zh="放心重试" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="129">retry freely</text>
+<line stroke="var(--border)" stroke-width="1" x1="60" x2="580" y1="144" y2="144"></line>
+<!-- row 3: keyed create -->
+<text data-en="keyed create" data-zh="带键创建" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="130" y="168">keyed create</text>
+<text data-en="create_record, send_webhook" data-zh="create_record、send_webhook" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="168">create_record, send_webhook</text>
+<rect fill="var(--bg-surface)" height="22" rx="6" stroke="var(--accent)" stroke-width="1.5" width="130" x="445" y="154"></rect>
+<text data-en="retry with same key" data-zh="同键重试" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="169">retry with same key</text>
+<line stroke="var(--border)" stroke-width="1" x1="60" x2="580" y1="184" y2="184"></line>
+<!-- row 4: irreversible -->
+<text data-en="irreversible external" data-zh="不可逆外部操作" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="600" text-anchor="middle" x="130" y="208">irreversible external</text>
+<text data-en="send_email, charge_card" data-zh="send_email、charge_card" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="208">send_email, charge_card</text>
+<rect fill="var(--bg-surface)" height="22" rx="6" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3" width="130" x="445" y="194"></rect>
+<text data-en="never retry silently" data-zh="绝不静默重试" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="510" y="209">never retry silently</text>
+<!-- bottom note -->
+<rect fill="var(--accent-dim)" height="52" opacity="0.5" rx="8" width="520" x="60" y="240"></rect>
+<text data-en="Declared at tool registration, enforced at the boundary." data-zh="在工具注册时声明，在边界处执行。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="262">Declared at tool registration, enforced at the boundary.</text>
+<text data-en="The harness reads the class; it does not guess it." data-zh="harness 读取类别，而不是猜测类别。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="280">The harness reads the class; it does not guess it.</text>
+</svg>
+<p class="diagram-caption" data-en="Four side-effect classes, declared once at tool registration. Pure reads and idempotent writes can be retried without ceremony. Keyed creates can be retried only with the same caller-supplied key, letting the receiver fold duplicates. Irreversible external effects — the ones that touch humans and money — must never be retried silently: on ambiguity, the correct move is to stop and reconcile, or stop and ask. The retry policy is not a number you tune. It is a table you declare." data-zh="四个副作用类别，在工具注册时声明一次。纯读和幂等写可以毫无仪式地重试。带键创建只有在携带同一个调用方提供的键时才能重试，由接收方折叠重复。不可逆的外部效果——那些触碰人类和金钱的——绝不能被静默重试：遇到歧义，正确的动作是停下来对账，或者停下来询问。重试策略不是一个可以调的数字，而是一张必须声明的表。">Four side-effect classes, declared once at tool registration. Pure reads and idempotent writes retry freely. Keyed creates retry only with the same caller-supplied key. Irreversible external effects — the ones that touch humans and money — must never be retried silently: on ambiguity, the correct move is to stop and reconcile, or stop and ask.</p>
+</div>
+<h3 data-en="On ambiguity, reconcile — do not gamble" data-zh="遇到歧义，去对账——不要下注">On ambiguity, reconcile — do not gamble</h3>
+<p data-en="For the last class, the irreversible effects, there is no key that saves you. The email either went out or it did not, and no amount of clever harness design changes the physics of a call that returned nothing. What changes the outcome is what the harness does next. The wrong move — the default move in almost every agent stack today — is to treat 'unknown' as 'failed' and retry, because the retry path is easy and the reconciliation path is hard. The right move is to treat 'unknown' as its own state, distinct from both success and failure, and to resolve it by asking the world: query the sent folder, list the recent charges, search the ticket system. Reconciliation is not always possible — some effects are genuinely unobservable — and in those cases the honest options are compensation (send a follow-up that undoes or contextualizes the first effect) or human escalation. Both are expensive. That is the point. The expense is the signal that makes the system design its tools to be observable, rather than designing its harness to gamble." data-zh="对最后一类——不可逆的效果——没有任何键能救你。邮件要么发出去了，要么没有，而任何聪明的 harness 设计都改变不了「一个调用什么都没返回」的物理事实。能改变结局的，是 harness 接下来做什么。错误的动作——也是今天几乎所有智能体技术栈的默认动作——是把「未知」当作「失败」来重试，因为重试路径容易，对账路径困难。正确的动作，是把「未知」当作一个独立的状态，既不是成功也不是失败，并通过询问世界来解决它：查询已发送文件夹、列出最近的扣款、搜索工单系统。对账并不总是可行——有些效果确实无法观测——在那些情况下，诚实的选择是补偿（发送一封撤销或解释第一次效果的后续动作），或者升级给人类。两者都昂贵。这正是重点。这份昂贵就是那个信号，它促使系统把工具设计成可观测的，而不是把 harness 设计成去赌博的。">For the irreversible effects, there is no key that saves you. The email either went out or it did not. What changes the outcome is what the harness does next. The wrong move — the default in almost every agent stack today — is to treat "unknown" as "failed" and retry. The right move is to treat "unknown" as its own state, distinct from both success and failure, and resolve it by asking the world: query the sent folder, list the recent charges. Reconciliation is not always possible, and then the honest options are compensation or human escalation. Both are expensive. That is the point — the expense is the signal that pushes systems to design observable tools rather than gambling harnesses.</p>
+<p data-en="None of this is new knowledge. Payment processors solved it decades ago; message queues wear it as a badge; database people call two-phase commit a bad first date but a good idea. What is new is the population of builders. Agent engineering has imported millions of practitioners from the application layer, where RPC semantics could be safely ignored because a human sat at the top of every loop, noticing the second email. The agents removed the human from the loop. The idempotency has to go somewhere — and if it does not go into the tool contracts, it goes into the incident reports. The retry will always be correct code. The bug is believing that correctness is local. It is not. In a side-effectful world, correctness is a property of the whole round trip: the call, the ambiguity, the key, the ledger, and the world that has to live with whatever arrives twice." data-zh="这些都不是新知识。支付处理器几十年前就解决了它；消息队列把它当勋章戴；数据库的人说两阶段提交是一次糟糕的初次约会，但是个好主意。新的，是建造者的人群。智能体工程从应用层引进了数百万从业者——在应用层，RPC 语义可以被安全地忽略，因为每个循环的顶端都坐着一个人，会注意到那第二封邮件。智能体把人从循环里移走了。幂等必须去某个地方——如果它不进工具契约，它就会进事故报告。重试永远会是正确的代码。Bug 在于相信正确性是局部的。它不是。在一个充满副作用的世界里，正确性是整个往返的属性：调用、歧义、键、账本，以及那个必须忍受一切被送达两次的世界。">None of this is new knowledge. Payment processors solved it decades ago; message queues wear it as a badge. What is new is the population of builders. Agent engineering imported millions of practitioners from the application layer, where RPC semantics could be safely ignored because a human sat at the top of every loop, noticing the second email. The agents removed the human. The idempotency has to go somewhere — and if it does not go into the tool contracts, it goes into the incident reports. The retry will always be correct code. The bug is believing that correctness is local. In a side-effectful world, correctness is a property of the whole round trip: the call, the ambiguity, the key, the ledger, and the world that has to live with whatever arrives twice.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

@@ -1,5 +1,14 @@
 [
 {
+  "date": "2026-12-13",
+  "slug": "the-retry-is-the-bug",
+  "title_en": "The Retry Is the Bug",
+  "title_zh": "重试，本身就是那个 Bug",
+  "read_time": 9,
+  "excerpt_en": "Every agent harness retries failed tool calls — but a timeout only reports the caller's patience, not the callee's state. The email that timed out may have been sent. Retrying a read is free; retrying a write is a bet that the first write never happened. Idempotency keys, side-effect classes, and why the tool boundary is the only place duplicates can be stopped.",
+  "excerpt_zh": "每个 agent harness 都会重试失败的工具调用——但超时只报告调用方的耐心，不报告远端的状态。超时的那封邮件，可能早已发出。重试读操作免费；重试写操作，是在赌第一次写从未发生。幂等键、副作用分类，以及为什么工具边界是唯一能拦住重复的地方。"
+},
+{
   "date": "2026-12-12",
   "slug": "the-pause-button",
   "title_en": "The Pause Button Is an Architecture",
