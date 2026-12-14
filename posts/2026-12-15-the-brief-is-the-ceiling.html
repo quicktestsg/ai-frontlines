@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Brief Is the Ceiling — AI Frontlines</title>
+<meta content="Every generation of models raises the floor, and each time it does, something else quietly becomes the bottleneck. It is not the model anymore. It is the brief — the task specification handed to the agent. A vague brief does not buy flexibility; it buys the median of everything the model has ever seen. Treat the brief as a program for a literal interpreter, and the ceiling moves." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 15, 2026" data-zh="2026年12月15日">December 15, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Brief Is the Ceiling" data-zh="简报就是天花板">The Brief Is the Ceiling</h1>
+<p class="post-header-deck" data-en="Every model generation raises the floor, and every time it does, the bottleneck quietly moves somewhere else. It has now moved to the brief — the task specification handed to the agent. A vague brief does not buy flexibility. It buys the median of everything the model has ever seen. The agent runs the brief the way an interpreter runs a program: literally, without mercy, filling every gap with its priors. Engineering the brief is no longer management. It is the highest-leverage code in the system." data-zh="每一代模型都在抬高下限，而每一次抬高，瓶颈都会悄悄挪到别处。现在，它挪到了简报上——交给智能体的那份任务说明书。含糊的简报买不来灵活性，它买到的是模型见过的所有事物的中位数。智能体执行简报的方式，就像解释器执行程序：字面地、毫不留情地、用先验填补每一处空白。写好简报，早已不再是管理问题。它是整个系统里杠杆最高的代码。">Every model generation raises the floor, and every time it does, the bottleneck quietly moves somewhere else. It has now moved to the brief. A vague brief does not buy flexibility — it buys the median of everything the model has ever seen.</p>
+</header>
+<article class="post-body">
+<p data-en="There is a pattern that repeats every time a new model generation lands. The demos get better, the failures that dominated last quarter evaporate, and for a few weeks the work feels magical. Then the results settle, and the distribution of outcomes looks suspiciously familiar: a few brilliant runs, a fat middle of adequate ones, and a tail of nonsense. The model changed; the results barely moved. The explanation is uncomfortable. In most agentic systems, the model stopped being the bottleneck two generations ago. What bounds the output now is the task specification — the brief. And almost nobody engineers it. It is typed into a box, in natural language, minutes before the run, and treated as a wish rather than a program." data-zh="每当新一代模型发布，同一个模式都会重演。演示变好了，上一季度主导一切的失败类型消失了，有几周的时间，这项工作感觉像魔法。然后结果尘埃落定，产出的分布却看起来可疑地眼熟：几次惊艳的运行，一大坨「还行」的中间段，再加一条胡话的尾巴。模型换了，结果几乎没动。这个解释让人不太舒服：在大多数智能体系统里，模型早在两代之前就不再是瓶颈了。现在框住产出的，是任务说明书——简报。而几乎没有人把它当作工程对象。它是在运行前几分钟、用自然语言敲进一个输入框里的，被当作一个愿望，而不是一段程序。">There is a pattern that repeats every time a new model generation lands. The demos get better, the failures that dominated last quarter evaporate, and for a few weeks the work feels magical. Then the results settle, and the distribution of outcomes looks suspiciously familiar. The model changed; the results barely moved. The explanation is uncomfortable: in most agentic systems, the model stopped being the bottleneck two generations ago. What bounds the output now is the task specification — the brief. And almost nobody engineers it.</p>
+<p data-en="The intuition failure is subtle. When models were weak, outcome quality tracked model quality, so all attention went to the model. That habit persisted after it stopped being true. A strong model given a vague brief does not produce strong-model output. It produces whatever the average of its training distribution says a response to that vague brief should look like. The model's competence sets the floor; the brief's precision sets the ceiling. Between the two, the ceiling is the one that is actually under control — it is written, by a person, before the run, in a file that can be versioned, reviewed, and improved. The model arrives from a vendor. The brief is the part you own." data-zh="这里的直觉失败很微妙。在模型还很弱的年代，产出质量与模型质量正相关，于是所有注意力都涌向了模型。这个习惯在它失效之后又存活了很久。一个强模型拿到含糊的简报，并不会产出「强模型的产出」。它产出的是训练分布的平均值所认定的、对这样一份含糊简报应有的回应。模型的能力决定下限；简报的精度决定上限。两者之间，上限才是真正可控的那一个——它是人写的，写在运行之前，写在一个可以被版本化、被评审、被迭代的文件里。模型来自供应商。简报才是属于你的那部分。">The intuition failure is subtle. When models were weak, outcome quality tracked model quality, so all attention went to the model. That habit persisted after it stopped being true. A strong model given a vague brief does not produce strong-model output. It produces whatever the average of its training distribution says a response to that brief should look like. The model's competence sets the floor; the brief's precision sets the ceiling — and the ceiling is the part you own.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="SAME MODEL · TWO BRIEFS" data-zh="同一个模型 · 两份简报" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">SAME MODEL · TWO BRIEFS</text>
+<!-- top: vague brief -->
+<text data-en="① VAGUE BRIEF" data-zh="① 含糊的简报" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="56">① VAGUE BRIEF</text>
+<g>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.4" width="130" x="40" y="70"></rect>
+<text data-en="&quot;make it good&quot;" data-zh="「做好一点」" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="105" y="89">&quot;make it good&quot;</text>
+<path d="M170 85 L200 85" fill="none" marker-end="url(#arrC1)" stroke="var(--text-tertiary)" stroke-width="1.4"></path>
+<rect fill="var(--bg-surface)" height="40" rx="9" stroke="var(--text-tertiary)" stroke-width="1.4" width="150" x="202" y="65"></rect>
+<text data-en="model fills gaps" data-zh="模型填补空白" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="277" y="82">model fills gaps</text>
+<text data-en="with its priors" data-zh="用它的先验" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="277" y="97">with its priors</text>
+<path d="M352 85 L382 85" fill="none" marker-end="url(#arrC1)" stroke="var(--text-tertiary)" stroke-width="1.4"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-3)" stroke-width="1.4" width="150" x="384" y="70"></rect>
+<text data-en="the median output" data-zh="中位数产出" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="459" y="89">the median output</text>
+</g>
+<text data-en="vagueness is not flexibility — it is a random sample of everyone else's average" data-zh="含糊不是灵活性——它是对所有人平均值的一次随机抽样" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="start" x="40" y="128">vagueness is not flexibility — it is a random sample of everyone else's average</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="310" x2="310" y1="146" y2="300"></line>
+<!-- bottom: engineered brief -->
+<text data-en="② ENGINEERED BRIEF" data-zh="② 工程化的简报" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="168">② ENGINEERED BRIEF</text>
+<g>
+<rect fill="var(--bg-surface)" height="54" rx="9" stroke="var(--accent)" stroke-width="1.8" width="130" x="40" y="180"></rect>
+<text data-en="goal" data-zh="目标" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="105" y="198">goal</text>
+<text data-en="constraints" data-zh="约束" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="105" y="213">constraints</text>
+<text data-en="resources" data-zh="资源" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="105" y="228">resources</text>
+<path d="M170 207 L200 207" fill="none" marker-end="url(#arrC2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="40" rx="9" stroke="var(--accent)" stroke-width="1.5" width="150" x="202" y="187"></rect>
+<text data-en="model runs a" data-zh="模型执行的是" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="277" y="204">model runs a</text>
+<text data-en="literal program" data-zh="一段字面的程序" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="277" y="219">literal program</text>
+<path d="M352 207 L382 207" fill="none" marker-end="url(#arrC2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent)" stroke-width="1.4" width="150" x="384" y="192"></rect>
+<text data-en="the intended output" data-zh="意图中的产出" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="459" y="211">the intended output</text>
+</g>
+<text data-en="precision is not micromanagement — it is the only lever that actually reaches the output" data-zh="精确不是微观管理——它是唯一真正够得到产出的杠杆" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="start" x="40" y="258">precision is not micromanagement — it is the only lever that actually reaches the output</text>
+<text data-en="same model · same tools · different brief · different species of result" data-zh="同一个模型 · 同样的工具 · 不同的简报 · 不同物种的结果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="310" y="296">same model · same tools · different brief · different species of result</text>
+</svg>
+<p class="diagram-caption" data-en="The same model, given two different briefs. On top, a vague brief: the model fills every unspecified dimension from its priors, and the output regresses to the median of its training distribution — competent, forgettable, roughly what everyone else gets. Below, an engineered brief: goal, constraints, and resources stated precisely enough that the model is executing a program rather than guessing at a wish. Nothing about the model changed. Everything about the reachable output did." data-zh="同一个模型，拿到两份不同的简报。上面，一份含糊的简报：模型用先验填补每一个未被指定的维度，产出向训练分布的中位数回归——合格、平庸、和所有人拿到的差不多。下面，一份工程化的简报：目标、约束、资源被表述得足够精确，以至于模型执行的是一段程序，而不是在猜一个愿望。模型没有变。可达产出的上限，全变了。">The same model, given two different briefs. On top, a vague brief: the model fills every unspecified dimension from its priors, and the output regresses to the median of its training distribution. Below, an engineered brief: goal, constraints, and resources stated precisely enough that the model is executing a program rather than guessing at a wish. Nothing about the model changed. Everything about the reachable output did.</p>
+</div>
+<h3 data-en="A brief is a program for a literal interpreter" data-zh="简报是给字面解释器的程序">A brief is a program for a literal interpreter</h3>
+<p data-en="The most useful mental model for a strong model is not a colleague, and it is not a search engine. It is an extraordinarily capable interpreter with an enormous standard library and no judgment about your intentions. If a function's argument is underspecified, a code interpreter does not guess what you meant; it uses the default, or errors. Language models always use the default — the default being the statistical center of everything they have read. This is why a brief with soft adjectives in it ('robust', 'clean', 'production-ready') behaves exactly like a function call with missing arguments: it runs, it produces something, and the something is average by construction. The fix is the same as in code. Specify the arguments. Define what the words mean as checks, not as vibes. The discipline of writing for a literal interpreter is uncomfortable precisely because it exposes how much of a normal work brief is vibes — and how much of what gets blamed on the model is actually a missing argument." data-zh="对强模型最有用的心智模型，不是同事，也不是搜索引擎。它是一个能力惊人的解释器，带着一个巨大的标准库，却对你的意图没有任何判断。如果一个函数的参数没写清楚，代码解释器不会猜你是什么意思；它会用默认值，或者报错。而语言模型永远使用默认值——默认值，就是它读过的所有东西的统计中心。这就是为什么一份塞满柔性形容词的简报（「健壮」「干净」「生产可用」）的行为，和一个缺参数的函数调用一模一样：它能跑，它产出一些东西，而那东西在构造上就是平庸的。修法与写代码相同。把参数写清楚。把那些词定义为检查项，而不是氛围。为一个字面解释器而写作的纪律之所以令人不适，正是因为它暴露了一份寻常工作简报里有多少是氛围——以及被归咎于模型的问题里，有多少其实是缺了参数。">The most useful mental model for a strong model is not a colleague, and it is not a search engine. It is an extraordinarily capable interpreter with no judgment about your intentions. If a function's argument is underspecified, a code interpreter does not guess what you meant; it uses the default, or errors. Language models always use the default — the statistical center of everything they have read. This is why a brief full of soft adjectives behaves exactly like a function call with missing arguments: it runs, it produces something, and the something is average by construction. The fix is the same as in code: specify the arguments.</p>
+<blockquote data-en="A vague brief is not a request for creativity. It is a request for the model's training data to vote on what you wanted. The majority wins, and the majority has never seen your problem." data-zh="一份含糊的简报，不是在请求创造力。它是在请求模型的训练数据，为你想要的东西投票。多数派获胜——而多数派从未见过你的问题。">A vague brief is not a request for creativity. It is a request for the model's training data to vote on what you wanted. The majority wins, and the majority has never seen your problem.</blockquote>
+<h3 data-en="The contract has four clauses" data-zh="这份契约有四个条款">The contract has four clauses</h3>
+<p data-en="An engineered brief is not a longer brief. Length is the lazy approximation of precision, and it fails because everything in the brief is context, and context is a budget. An engineered brief is a complete one, and completeness has a checklist. First, the goal, stated as a measurable end state rather than an activity. Second, the constraints: what must not change, what is out of scope, what counts as failure. Third, the resources: which files, tools, and prior artifacts the run is allowed to touch, and which it must not. Fourth — and this is the clause almost always missing — the acceptance checks: the specific, executable conditions under which the output counts as done. Not 'works well'. 'Passes the existing test suite, adds tests for the new path, and leaves the public API signature unchanged.' A brief with these four clauses is a contract. A brief without them is a vibe with tokens attached, and the model will honor exactly the parts that were stated." data-zh="一份工程化的简报，不是一份更长的简报。长度是精度的懒惰近似，而且注定失败，因为简报里的一切都是上下文，而上下文是有预算的。工程化的简报是一份完备的简报，而完备有一张清单。第一，目标：表述为一个可度量的终态，而不是一项活动。第二，约束：什么不能动、什么在范围之外、什么算失败。第三，资源：允许这次运行接触哪些文件、工具和既有工件，哪些不许碰。第四——也是几乎总是缺席的那一条——验收检查：产出被判定为「完成」的具体、可执行的条件。不是「运行良好」，而是「通过现有测试套件、为新路径补上测试、公共 API 签名保持不变」。有这四个条款的简报，是一份契约。没有的，是一段附带了 token 的氛围，而模型会一字不差地只履行被写下来的那部分。">An engineered brief is not a longer brief. Length is the lazy approximation of precision, and it fails because everything in the brief is context, and context is a budget. An engineered brief is a complete one, and completeness has a checklist: the goal as a measurable end state; the constraints — what must not change, what counts as failure; the resources — what the run may touch and what it must not; and the acceptance checks — the executable conditions under which the output counts as done. A brief with these four clauses is a contract. Without them, it is a vibe with tokens attached.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrK1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrK2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+<marker id="arrK3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="THE BRIEF AS A CONTRACT" data-zh="简报即契约" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE BRIEF AS A CONTRACT</text>
+<!-- left column: four clauses -->
+<text data-en="THE FOUR CLAUSES" data-zh="四个条款" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="120" y="52">THE FOUR CLAUSES</text>
+<rect fill="var(--accent-dim)" height="34" rx="8" stroke="var(--accent)" stroke-width="1.6" width="140" x="50" y="62"></rect>
+<text data-en="① GOAL" data-zh="① 目标" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="120" y="76">① GOAL</text>
+<text data-en="a measurable end state" data-zh="可度量的终态" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="120" y="89">a measurable end state</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.4" width="140" x="50" y="104"></rect>
+<text data-en="② CONSTRAINTS" data-zh="② 约束" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="120" y="118">② CONSTRAINTS</text>
+<text data-en="what must not change" data-zh="什么不能变" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="120" y="131">what must not change</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-2)" stroke-width="1.4" width="140" x="50" y="146"></rect>
+<text data-en="③ RESOURCES" data-zh="③ 资源" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="120" y="160">③ RESOURCES</text>
+<text data-en="what may be touched" data-zh="可以碰什么" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="120" y="173">what may be touched</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-3)" stroke-width="1.6" width="140" x="50" y="188"></rect>
+<text data-en="④ CHECKS" data-zh="④ 验收检查" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="120" y="202">④ CHECKS</text>
+<text data-en="executable · almost always missing" data-zh="可执行 · 几乎总是缺席" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="120" y="215">executable · almost always missing</text>
+<!-- arrows from clauses to agent loop -->
+<path d="M190 130 C240 130 250 140 280 145" fill="none" marker-end="url(#arrK2)" stroke="var(--accent-2)" stroke-width="1.3"></path>
+<path d="M190 205 C240 205 255 185 285 175" fill="none" marker-end="url(#arrK2)" stroke="var(--accent-3)" stroke-width="1.3"></path>
+<!-- right: agent loop -->
+<text data-en="THE RUN IT UNLOCKS" data-zh="它解锁的运行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="450" y="52">THE RUN IT UNLOCKS</text>
+<rect fill="var(--bg-surface)" height="40" rx="9" stroke="var(--accent)" stroke-width="1.8" width="130" x="285" y="120"></rect>
+<text data-en="agent" data-zh="智能体" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="350" y="136">agent</text>
+<text data-en="runs the program" data-zh="执行这段程序" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="350" y="151">runs the program</text>
+<path d="M415 140 L450 140" fill="none" marker-end="url(#arrK1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="40" rx="9" stroke="var(--accent-3)" stroke-width="1.6" width="110" x="452" y="120"></rect>
+<text data-en="self-check" data-zh="自检" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="507" y="136">self-check</text>
+<text data-en="against ④" data-zh="对照条款④" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="507" y="151">against ④</text>
+<path d="M507 160 C507 195 440 195 410 178" fill="none" marker-end="url(#arrK3)" stroke="var(--text-tertiary)" stroke-width="1.2" stroke-dasharray="3,2"></path>
+<text data-en="revise" data-zh="修正" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="475" y="196">revise</text>
+<text data-en="a run that can grade itself terminates on evidence, not on vibes" data-zh="能给自己评分的运行，以证据终止，而不是以感觉终止" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="268">a run that can grade itself terminates on evidence, not on vibes</text>
+<text data-en="omit clause ④ and the loop has no exit condition anyone can trust" data-zh="漏掉条款④，这个循环就不再有任何人能信任的退出条件" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="288">omit clause ④ and the loop has no exit condition anyone can trust</text>
+</svg>
+<p class="diagram-caption" data-en="An engineered brief compiles into a contract with four clauses: a goal stated as a measurable end state, the constraints that define failure, the resources the run may touch, and the acceptance checks that define done. The fourth clause is the one that changes the shape of the run: an agent that can check its own output against executable conditions enters a revise loop that terminates on evidence. An agent without that clause loops until it runs out of budget — or worse, stops when it feels finished, which is not the same thing." data-zh="一份工程化的简报，编译成一份有四个条款的契约：一个被表述为可度量终态的目标、定义失败的约束、运行可以接触的资源、以及定义「完成」的验收检查。第四个条款，是真正改变运行形状的那一个：能把产出对照可执行条件自查的智能体，进入一个以证据为终止条件的修正循环。没有这一条，智能体要么循环到预算耗尽——要么更糟，在「感觉自己做完了」的时候停下，而那不是同一件事。">An engineered brief compiles into a contract with four clauses: a measurable goal, the constraints that define failure, the resources the run may touch, and the acceptance checks that define done. The fourth clause changes the shape of the run: an agent that can check its own output against executable conditions enters a revise loop that terminates on evidence. An agent without that clause loops until it runs out of budget — or worse, stops when it feels finished, which is not the same thing.</p>
+</div>
+<h3 data-en="Examples outperform adjectives" data-zh="示例胜过形容词">Examples outperform adjectives</h3>
+<p data-en="The cheapest unit of precision in a brief is not more words. It is an example. One before-and-after pair communicates a standard that a paragraph of adjectives cannot, because the model can pattern-match against a concrete instance far more reliably than it can decode 'concise but thorough'. A counter-example does double duty: it marks the failure mode the model would otherwise drift toward — which is, inevitably, the median. Teams that write great briefs accumulate these pairs as an asset: this is what a good merge commit message looks like, this is what a bad one looks like, here is a report we shipped and one we rejected. The examples are the training set for the run, supplied at inference time, by the only party that actually knows what good means. This is also why briefs belong in version control rather than in a chat input. A brief that lives in a file gets reviewed, gets diffed against last week's, and gets better. A brief that lives in a chat box gets retyped, badly, at 2 p.m., forever." data-zh="简报里最便宜的精度单位，不是更多的词。是一个示例。一对「改前/改后」，能传达一整段形容词都传达不了的标准，因为模型对具体实例做模式匹配的可靠性，远高于它对「简洁但全面」的解码能力。一个反例则身兼二职：它标记出模型原本会漂移向的那个失败模式——而那不可避免地是中位数。写出好简报的团队，会把这些示例对积累成一项资产：一条好的合并提交信息长这样、一条坏的这样、这是我们交付过的一份报告、这是我们否掉的一份。示例就是这次运行的训练集，由唯一真正知道「好」是什么的一方，在推理时刻现场提供。这也是简报应该进版本控制、而不是留在聊天输入框里的原因。活在文件里的简报会被评审、会和上周的做 diff、会越来越好。活在聊天框里的简报，只会在每个下午两点，被糟糕地重新敲一遍，永远如此。">The cheapest unit of precision in a brief is not more words. It is an example. One before-and-after pair communicates a standard that a paragraph of adjectives cannot, because the model can pattern-match against a concrete instance far more reliably than it can decode 'concise but thorough'. A counter-example does double duty: it marks the failure mode the model would otherwise drift toward — the median. This is also why briefs belong in version control: a brief that lives in a file gets reviewed, diffed, and improved. A brief that lives in a chat box gets retyped, badly, forever.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrV1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="OUTPUT DISTRIBUTION vs BRIEF QUALITY" data-zh="产出分布 vs 简报质量" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">OUTPUT DISTRIBUTION vs BRIEF QUALITY</text>
+<!-- axes -->
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="90" y1="50" y2="240"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="560" y1="240" y2="240"></line>
+<text data-en="density of runs" data-zh="运行密度" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="66" y="150" transform="rotate(-90 66 150)">density of runs</text>
+<text data-en="quality of output" data-zh="产出质量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="325" y="262">quality of output</text>
+<!-- target line -->
+<line stroke="var(--accent)" stroke-dasharray="6,4" stroke-width="1.6" x1="470" x2="470" y1="58" y2="240"></line>
+<text data-en="target" data-zh="目标" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="470" y="48">target</text>
+<!-- wide vague distribution -->
+<path d="M110 236 C160 226 200 190 250 160 C300 130 350 122 410 122 C450 122 480 128 520 140 C540 148 552 156 558 162" fill="none" stroke="var(--accent-3)" stroke-width="1.8"></path>
+<text data-en="vague brief: wide, centered on the median" data-zh="含糊简报：分布宽，中心在中位数" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="260" y="110">vague brief: wide, centered on the median</text>
+<!-- narrow engineered distribution -->
+<path d="M400 236 C425 228 445 180 462 130 C470 106 478 96 486 106 C500 124 520 190 545 232" fill="none" stroke="var(--accent)" stroke-width="2.2"></path>
+<text data-en="engineered brief: narrow, centered on the target" data-zh="工程化简报：分布窄，中心在目标" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="450" y="80">engineered brief: narrow, centered on the target</text>
+<text data-en="what the model upgrade moves: the whole curve, slightly" data-zh="升级模型能移动的：整条曲线，移动一点点" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="start" x="96" y="64">what the model upgrade moves: the whole curve, slightly</text>
+<text data-en="what the brief moves: the center and the spread" data-zh="简报能移动的：中心，和离散度" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="310" y="288">what the brief moves: the center and the spread</text>
+</svg>
+<p class="diagram-caption" data-en="A model upgrade shifts both distributions a little to the right — real, but marginal. A brief upgrade moves the center of the distribution onto the target and collapses the spread, which is the difference between 'sometimes excellent' and 'reliably what was asked for'. Reliability, not brilliance, is what makes an agent worth delegating to, and reliability is bought with specification, not with a stronger model." data-zh="一次模型升级，会把两条分布都往右挪一点——真实，但有限。一次简报升级，会把分布的中心移到目标上，并收窄离散度——这是「偶尔出色」与「稳定拿到所要求的东西」之间的差别。让智能体值得被托付的，是可靠性而不是才华，而可靠性是用规格说明买来的，不是用更强的模型。">A model upgrade shifts both distributions a little to the right — real, but marginal. A brief upgrade moves the center of the distribution onto the target and collapses the spread, which is the difference between 'sometimes excellent' and 'reliably what was asked for'. Reliability is bought with specification, not with a stronger model.</p>
+</div>
+<h3 data-en="The brief is versioned code" data-zh="简报是被版本管理的代码">The brief is versioned code</h3>
+<p data-en="None of this requires new infrastructure, which is the tell that it is being ignored for cultural reasons rather than technical ones. The brief can be a file next to the code. It can be reviewed in the same pull request as the change it describes. It can have a history, and that history is the cheapest dataset in the building: every revision is an admission of what the previous brief failed to specify, and every failure that got traced back to a missing clause is a label. The organizations that figure this out will not have better prompts in any mystical sense. They will simply be the ones who stopped typing their highest-leverage program into an input box at 2 p.m., started treating it as the artifact it already was, and found — usually to their embarrassment — that their model had been better than their instructions for quite some time." data-zh="这些没有一项需要新的基础设施——这恰恰说明它被无视是出于文化原因，而非技术原因。简报可以是代码旁边的一个文件。它可以在描述某次变更的同一条 pull request 里被评审。它可以有历史，而这段历史是整栋楼里最便宜的数据集：每一次修订，都是对上一版简报漏掉了什么的一次供认；每一次被追溯到缺失条款的失败，都是一条现成的标注。把这个想明白的组织，不会在任何神秘意义上拥有更好的 prompt。他们只是那些不再在下午两点把杠杆最高的程序敲进输入框的人，那些开始把它当作它本来就是的工件的人——然后发现，通常带着几分难堪：他们的模型，早在很久之前，就比他们的指令更好了。">None of this requires new infrastructure — the tell that it is being ignored for cultural rather than technical reasons. The brief can be a file next to the code, reviewed in the same pull request as the change it describes, with a history that is the cheapest dataset in the building: every revision is an admission of what the previous brief failed to specify. The teams that figure this out will not have better prompts in any mystical sense. They will simply be the ones who stopped typing their highest-leverage program into an input box, and found — usually to their embarrassment — that their model had been better than their instructions for quite some time.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
