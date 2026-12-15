@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fan-Out Is Cheap. Merge Is Expensive. — AI Frontlines</title>
+<meta content="Every multi-agent demo shows the same thing: tasks splitting into parallel streams and agents working simultaneously. What the demo never shows is the moment the streams have to become one artifact again. Fan-out is a throughput trick that almost always works. Merge is the reconciliation problem that scales against you, because parallel agents do not produce competing answers — they produce incompatible worlds. The engineering effort that separates a toy swarm from a working system is spent almost entirely on the merge." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 16, 2026" data-zh="2026年12月16日">December 16, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Fan-Out Is Cheap. Merge Is Expensive." data-zh="发散很便宜，收敛很昂贵。">Fan-Out Is Cheap. Merge Is Expensive.</h1>
+<p class="post-header-deck" data-en="Every multi-agent demo shows the same highlight reel: one task splitting into parallel streams, ten agents working at once, walls of progress scrolling by. What the demo never shows is the moment the streams must become one artifact again. Parallel agents do not produce competing answers to be averaged — they produce incompatible worlds to be reconciled. The fan-out is a throughput trick that almost always works. The merge is a coordination problem that scales against the swarm. The engineering effort that separates a toy swarm from a working system is spent, almost entirely, on the merge." data-zh="每一个多智能体演示都在放同一段集锦：一个任务裂成并行支流，十个智能体同时开工，进度刷屏。演示从来不放的，是这些支流必须重新变成一份工件的那一刻。并行的智能体产出的不是可以求平均的竞争性答案——它们产出的是需要调和的不兼容世界。发散是一个几乎总能奏效的吞吐技巧；收敛是一个随规模与你为敌的协调问题。把玩具蜂群和能用系统区分开的那部分工程投入，几乎全部花在收敛上。">Every multi-agent demo shows the same highlight reel: one task splitting into parallel streams, ten agents working at once. What the demo never shows is the moment the streams must become one artifact again. Parallel agents do not produce competing answers — they produce incompatible worlds. Fan-out almost always works. Merge scales against you.</p>
+</header>
+<article class="post-body">
+<p data-en="The fan-out is seductive because its math is honest. If a task decomposes into independent subtasks, and each subtask takes an agent ten minutes, then ten agents finish in ten minutes instead of a hundred. That arithmetic holds. What the arithmetic quietly assumes is that the outputs can be combined at zero cost — that 'merge' is a step so trivial it does not deserve a box in the diagram. In practice the merge is where the system spends its complexity budget, and unlike the fan-out, its cost does not stay flat as the swarm grows. Spawning the eleventh agent costs the same as the first. Merging the eleventh output does not." data-zh="发散之所以诱人，是因为它的算术是诚实的。如果一个任务能分解为相互独立的子任务，每个子任务花一个智能体十分钟，那么十个智能体十分钟就能干完，而不是一百分钟。这个算式成立。它悄悄假设的是：产出可以以零成本合并——「收敛」这一步简单到不配在图里拥有一个方框。而在实践中，收敛恰恰是系统花掉复杂度预算的地方，而且与发散不同，它的成本不会随着蜂群变大而保持平坦。生成第十一个智能体的成本和第一个一样。合并第十一份产出则不然。">The fan-out is seductive because its math is honest. If a task decomposes into independent subtasks, and each takes an agent ten minutes, ten agents finish in ten minutes instead of a hundred. That arithmetic holds. What it quietly assumes is that outputs combine at zero cost — that merge is a step too trivial to deserve a box in the diagram. In practice the merge is where the system spends its complexity budget, and unlike the fan-out, its cost does not stay flat as the swarm grows. Spawning the eleventh agent costs the same as the first. Merging the eleventh output does not.</p>
+<p data-en="The reason hides in what an agent actually produces. Ask two agents to 'refactor the billing module' and they do not return two variants of the same change. They return two theories of the module: one introduced a BillingContext object, the other moved logic into rate_calculator.py; one renamed three functions, the other deleted one of them and inlined a fourth. Each world is locally coherent. Neither is wrong. Merging them is not a union operation — it is a reconciliation, closer to a semantic merge conflict than a concatenation, and nobody taught the agents to produce diffs that a machine can reconcile. The swarm did ten hours of work in one hour, and then a human spends three deciding which theory of the billing module survives." data-zh="原因藏在智能体究竟产出什么。让两个智能体去「重构计费模块」，它们不会带回同一处变更的两个版本。它们带回的是关于这个模块的两种理论：一个引入了 BillingContext 对象，另一个把逻辑挪进了 rate_calculator.py；一个重命名了三个函数，另一个删掉了其中一个，还把第四个内联了。每个世界在局部都是自洽的。没有哪个是错的。合并它们不是求并集——而是一次调和，更接近语义层面的合并冲突，而不是拼接，而从来没有人教过这些智能体产出机器可以调和的 diff。蜂群用一小时干完了十小时的活，然后一个人类花三个小时，决定计费模块的哪种理论活下来。">The reason hides in what an agent actually produces. Ask two agents to 'refactor the billing module' and they do not return two variants of the same change. They return two theories of the module: one introduced a BillingContext object, the other moved logic into rate_calculator.py. Each world is locally coherent. Neither is wrong. Merging them is not a union — it is a reconciliation, closer to a semantic merge conflict than a concatenation. The swarm did ten hours of work in one hour, then a human spends three deciding which theory survives.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrM2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="WHERE THE CLOCK ACTUALLY GOES" data-zh="时间到底花在了哪" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHERE THE CLOCK ACTUALLY GOES</text>
+<!-- orchestrator -->
+<rect fill="var(--accent-dim)" height="34" rx="8" stroke="var(--accent)" stroke-width="1.8" width="140" x="55" y="70"></rect>
+<text data-en="task" data-zh="任务" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="125" y="92">task</text>
+<!-- fan-out arrows -->
+<path d="M195 87 C240 87 250 62 285 55" fill="none" marker-end="url(#arrM1)" stroke="var(--accent)" stroke-width="1.4"></path>
+<path d="M195 87 C240 87 250 87 285 87" fill="none" marker-end="url(#arrM1)" stroke="var(--accent)" stroke-width="1.4"></path>
+<path d="M195 87 C240 87 250 112 285 119" fill="none" marker-end="url(#arrM1)" stroke="var(--accent)" stroke-width="1.4"></path>
+<!-- three parallel agents -->
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent)" stroke-width="1.4" width="120" x="287" y="40"></rect>
+<text data-en="agent A · world 1" data-zh="智能体 A · 世界 1" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="347" y="59">agent A · world 1</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent)" stroke-width="1.4" width="120" x="287" y="72"></rect>
+<text data-en="agent B · world 2" data-zh="智能体 B · 世界 2" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="347" y="91">agent B · world 2</text>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent)" stroke-width="1.4" width="120" x="287" y="104"></rect>
+<text data-en="agent C · world 3" data-zh="智能体 C · 世界 3" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="347" y="123">agent C · world 3</text>
+<!-- merge arrows -->
+<path d="M407 55 C450 55 460 74 492 80" fill="none" marker-end="url(#arrM2)" stroke="var(--accent-3)" stroke-width="1.4"></path>
+<path d="M407 87 L492 87" fill="none" marker-end="url(#arrM2)" stroke="var(--accent-3)" stroke-width="1.4"></path>
+<path d="M407 119 C450 119 460 100 492 94" fill="none" marker-end="url(#arrM2)" stroke="var(--accent-3)" stroke-width="1.4"></path>
+<!-- merge box: the expensive one -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-3)" stroke-width="2" width="100" x="494" y="60"></rect>
+<text data-en="MERGE" data-zh="收敛" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="544" y="83">MERGE</text>
+<text data-en="reconcile 3 worlds" data-zh="调和 3 个世界" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="544" y="99">reconcile 3 worlds</text>
+<text data-en="no spec for this" data-zh="此处没有规格" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="544" y="112">no spec for this</text>
+<!-- timeline annotations -->
+<text data-en="fan-out: ~1 min · cost stays flat per agent" data-zh="发散：约 1 分钟 · 每个智能体成本恒定" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="start" x="55" y="166">fan-out: ~1 min · cost stays flat per agent</text>
+<text data-en="parallel work: 10 min wall-clock · this is the part demos show" data-zh="并行工作：10 分钟实际耗时 · 演示只放这一段" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="start" x="55" y="188">parallel work: 10 min wall-clock · this is the part demos show</text>
+<text data-en="merge: 30–180 min · grows faster than the swarm · usually a human" data-zh="收敛：30–180 分钟 · 增长快于蜂群 · 通常是人类" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="start" x="55" y="210">merge: 30–180 min · grows faster than the swarm · usually a human</text>
+<!-- growth curves -->
+<text data-en="COST vs SWARM SIZE" data-zh="成本 vs 蜂群规模" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="248">COST vs SWARM SIZE</text>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="80" x2="80" y1="258" y2="316"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="80" x2="580" y1="316" y2="316"></line>
+<path d="M80 314 C160 312 240 310 320 308 C400 306 480 304 560 302" fill="none" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="fan-out" data-zh="发散" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" x="566" y="300">fan-out</text>
+<path d="M80 314 C170 306 260 290 350 268 C440 246 520 226 560 216" fill="none" stroke="var(--accent-3)" stroke-width="2"></path>
+<text data-en="merge" data-zh="收敛" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="start" x="566" y="218">merge</text>
+<text data-en="agents →" data-zh="智能体数 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="330" y="328">agents →</text>
+</svg>
+<p class="diagram-caption" data-en="The wall-clock anatomy of a swarm run. The fan-out and the parallel work behave the way the arithmetic promises: cost per agent is flat, wall-clock time collapses. The merge is the box nobody specced. It grows super-linearly with the number of worlds being reconciled, and because no reducer was designed, it defaults to the most expensive interpreter available — a human holding two incompatible theories of the same module." data-zh="一次蜂群运行的实际耗时解剖。发散与并行工作，如算术所承诺的那样运转：单个智能体成本恒定，实际耗时塌缩。而收敛是那个没有人写规格的方框。它随被调和世界的数量超线性增长，而且因为没有设计任何归并器，它会默认使用可用的最昂贵解释器——一个拿着同一个模块两套不兼容理论的人类。">The wall-clock anatomy of a swarm run. The fan-out and the parallel work behave as the arithmetic promises: cost per agent is flat, wall-clock collapses. The merge is the box nobody specced. It grows super-linearly with the number of worlds being reconciled, and because no reducer was designed, it defaults to the most expensive interpreter available — a human holding two incompatible theories of the same module.</p>
+</div>
+<h3 data-en="Agents emit worlds, not answers" data-zh="智能体产出的是世界，不是答案">Agents emit worlds, not answers</h3>
+<p data-en="The mental model most people carry into multi-agent systems is a committee: several experts, one question, pick the best answer. That model is fine while outputs are short texts, which is why research fan-out — generate N candidate solutions, score them, keep the winners — works so well. It breaks the moment outputs are artifacts with structure: files, schemas, plans, interfaces. Two artifacts cannot be voted on, because they disagree not on content but on form. One used snake_case, the other kebab-case; one wrapped everything in a FeatureFlags service, the other scattered conditionals. Majority voting over incompatible forms produces a chimera, and a chimera is worse than either parent, because each parent was at least self-consistent. The failure is not that the agents were weak. It is that the merge was designed as an afterthought for outputs that were designed as worlds." data-zh="多数人带进多智能体系统的心智模型是一个委员会：几位专家，一个问题，选出最好的答案。当产出是短文本时，这个模型没问题——这正是研究型发散（生成 N 个候选解，打分，留下赢家）如此有效的原因。而当产出是带结构的工件——文件、schema、方案、接口——它就碎了。两份工件没法投票，因为它们分歧的不是内容，而是形态。一个用了 snake_case，另一个用 kebab-case；一个把一切都包进 FeatureFlags 服务，另一个到处散落条件判断。对不兼容形态做多数投票，产出的是一个嵌合体，而嵌合体比任何一个母体都糟，因为每个母体至少是自洽的。失败不在于智能体太弱，而在于收敛被当作事后才想的事，为一批天生就是世界的产出而设计。">The mental model most people carry into multi-agent systems is a committee: several experts, one question, pick the best answer. That works while outputs are short texts — which is why research fan-out, generate N candidates and score them, works so well. It breaks when outputs are artifacts with structure: files, schemas, plans, interfaces. Two artifacts cannot be voted on, because they disagree not on content but on form. Majority voting over incompatible forms produces a chimera, and a chimera is worse than either parent, because each parent was at least self-consistent.</p>
+<blockquote data-en="A single agent converges on one world by default. A swarm constructs N worlds in parallel and then has to invent, on the spot, the physics that decides which parts of each world survive. That invention is the actual job." data-zh="单个智能体默认收敛到一个世界。蜂群并行构造 N 个世界，然后不得不现场发明一套物理法则，来决定每个世界的哪些部分得以存活。这项发明，才是真正的工作。">A single agent converges on one world by default. A swarm constructs N worlds in parallel and then has to invent, on the spot, the physics that decides which parts of each world survive. That invention is the actual job.</blockquote>
+<h3 data-en="Three merge strategies, three bills" data-zh="三种收敛策略，三张账单">Three merge strategies, three bills</h3>
+<p data-en="Watch what teams actually do when the swarm returns. The first strategy is last-wins: write outputs to the same location and let whichever agent finishes second overwrite the first. It is free, and it converts the swarm into a slot machine — all the parallel work happened, only the final spinner's world exists. The second is human reconciliation: park the outputs side by side and let a person splice them. That preserves quality but quietly re-serializes the whole task — the human becomes the single-threaded bottleneck the fan-out was supposed to eliminate, and the ten hours of parallelism are paid back as three hours of serial, expert attention. The third strategy is the only one that scales: a structured reducer. Agents emit typed, composable patches instead of whole artifacts, and a deterministic process — code, not judgment — applies the patches to a shared base. The merge stops being a negotiation and becomes a function. But this strategy has a price paid upfront, before any agent runs: the output schema, the ownership map of who may touch what, and the patch format must all be designed first. The reducer is a compiler for divergence, and compilers are written before the program runs, not during." data-zh="观察蜂群返回时团队实际会做什么。第一种策略是「后来者胜」：让产出写到同一个位置，谁第二个完成就覆盖第一个。它免费，但同时也把蜂群变成老虎机——所有并行工作都发生了，可只有最后落下的那个世界存在。第二种是人类调和：把产出并排放好，让人来拼接。这能保住质量，却悄悄把整个任务重新串行化——人类变成了发散本想消除的单线程瓶颈，十小时的并行，以三小时串行的专家注意力偿还。第三种策略是唯一可扩展的：结构化归并器。智能体产出类型化、可组合的补丁，而不是整件工件；一个确定性过程——代码，而不是判断——把补丁应用到共享基座上。收敛不再是谈判，而变成一个函数。但这种策略有一笔预付成本，必须在任何智能体开跑之前付清：输出 schema、谁可以碰什么的归属图、补丁格式，都得先设计。归并器是发散的编译器，而编译器是在程序运行之前写的，不是在运行之中。">Watch what teams actually do when the swarm returns. The first strategy is last-wins: outputs write to the same location and the last finisher overwrites everyone. It is free, and it converts the swarm into a slot machine. The second is human reconciliation: park the outputs side by side and let a person splice them — quality survives, but the human becomes the single-threaded bottleneck the fan-out was supposed to eliminate. The third is the only one that scales: a structured reducer. Agents emit typed, composable patches instead of whole artifacts, and deterministic code applies them to a shared base. The merge stops being a negotiation and becomes a function — but the schema, the ownership map, and the patch format must be designed before any agent runs.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THREE WAYS TO BECOME ONE ARTIFACT" data-zh="变成一份工件的三种方式" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THREE WAYS TO BECOME ONE ARTIFACT</text>
+<!-- strategy 1: last-wins -->
+<text data-en="① LAST-WINS" data-zh="① 后来者胜" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="45" y="56">① LAST-WINS</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--text-tertiary)" stroke-width="1.2" width="86" x="45" y="66"></rect>
+<text data-en="world A" data-zh="世界 A" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="88" y="83">world A</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--text-tertiary)" stroke-width="1.2" width="86" x="45" y="98"></rect>
+<text data-en="world B" data-zh="世界 B" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="88" y="115">world B</text>
+<path d="M131 79 C170 79 180 93 218 93" fill="none" marker-end="url(#arrS1)" stroke="var(--text-tertiary)" stroke-width="1.2" stroke-dasharray="3,2"></path>
+<path d="M131 111 C170 111 180 97 218 97" fill="none" marker-end="url(#arrS1)" stroke="var(--text-tertiary)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.4" width="86" x="220" y="84"></rect>
+<text data-en="B only" data-zh="只剩 B" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="263" y="101">B only</text>
+<text data-en="cost: free · result: N−1 worlds silently discarded" data-zh="成本：免费 · 结果：N−1 个世界被无声丢弃" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="start" x="320" y="93">cost: free · result: N−1 worlds silently discarded</text>
+<text data-en="the swarm was a slot machine" data-zh="蜂群只是一台老虎机" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="start" x="320" y="110">the swarm was a slot machine</text>
+<!-- strategy 2: human reconciliation -->
+<text data-en="② HUMAN RECONCILIATION" data-zh="② 人类调和" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="45" y="152">② HUMAN RECONCILIATION</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-2)" stroke-width="1.4" width="86" x="45" y="162"></rect>
+<text data-en="world A" data-zh="世界 A" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="88" y="179">world A</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-2)" stroke-width="1.4" width="86" x="45" y="194"></rect>
+<text data-en="world B" data-zh="世界 B" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="88" y="211">world B</text>
+<path d="M131 175 C170 175 180 189 218 189" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-2)" stroke-width="1.2"></path>
+<path d="M131 207 C170 207 180 193 218 193" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-2)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="7" stroke="var(--accent-2)" stroke-width="1.6" width="86" x="220" y="176"></rect>
+<text data-en="a person" data-zh="一个人" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="263" y="190">a person</text>
+<text data-en="splices" data-zh="拼接" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="263" y="201">splices</text>
+<text data-en="cost: expert serial time · the bottleneck returns" data-zh="成本：专家串行时间 · 瓶颈回来了" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="start" x="320" y="189">cost: expert serial time · the bottleneck returns</text>
+<text data-en="parallelism is paid back, with interest, in attention" data-zh="并行以注意力偿还，还带利息" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="start" x="320" y="206">parallelism is paid back, with interest, in attention</text>
+<!-- strategy 3: structured reducer -->
+<text data-en="③ STRUCTURED REDUCER" data-zh="③ 结构化归并器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="45" y="248">③ STRUCTURED REDUCER</text>
+<rect fill="var(--accent-dim)" height="26" rx="6" stroke="var(--accent)" stroke-width="1.6" width="86" x="45" y="258"></rect>
+<text data-en="patch A" data-zh="补丁 A" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="88" y="275">patch A</text>
+<rect fill="var(--accent-dim)" height="26" rx="6" stroke="var(--accent)" stroke-width="1.6" width="86" x="45" y="290"></rect>
+<text data-en="patch B" data-zh="补丁 B" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="88" y="307">patch B</text>
+<path d="M131 271 C170 271 180 280 218 283" fill="none" marker-end="url(#arrS3)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M131 303 C170 303 180 294 218 291" fill="none" marker-end="url(#arrS3)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="38" rx="8" stroke="var(--accent)" stroke-width="1.8" width="86" x="220" y="268"></rect>
+<text data-en="reduce()" data-zh="reduce()" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="263" y="284">reduce()</text>
+<text data-en="deterministic" data-zh="确定性" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="263" y="298">deterministic</text>
+<text data-en="cost: schema design upfront · result: merge is a function" data-zh="成本：预付 schema 设计 · 结果：收敛是一个函数" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="start" x="320" y="281">cost: schema design upfront · result: merge is a function</text>
+<text data-en="divergence becomes programmable; worlds become composable" data-zh="发散变得可编程，世界变得可组合" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="start" x="320" y="298">divergence becomes programmable; worlds become composable</text>
+</svg>
+<p class="diagram-caption" data-en="Three strategies for turning N parallel worlds into one artifact, with what each really costs. Last-wins is free and silently discards everything but the final writer — the swarm degenerates into a slot machine. Human reconciliation preserves quality but re-serializes the task around the one component that cannot scale: expert attention. The structured reducer has agents emit typed patches against a shared base, applied by deterministic code — the merge becomes a function, not a negotiation, and the price is schema design paid before the first agent ever runs." data-zh="把 N 个并行世界变成一份工件的三种策略，以及各自的真实代价。后来者胜免费，却无声丢弃除最后写入者之外的一切——蜂群退化成老虎机。人类调和保住质量，却让任务围绕唯一无法扩展的组件重新串行化：专家注意力。结构化归并器让智能体针对共享基座产出类型化补丁，由确定性代码应用——收敛变成一个函数，而不是一场谈判；代价是必须在第一个智能体开跑之前付清的 schema 设计。">Three strategies for turning N parallel worlds into one artifact. Last-wins is free and silently discards everything but the final writer. Human reconciliation preserves quality but re-serializes the task around the one component that cannot scale: expert attention. The structured reducer has agents emit typed patches applied by deterministic code — the merge becomes a function, and the price is schema design paid before the first agent runs.</p>
+</div>
+<h3 data-en="Design the contract before spawning the swarm" data-zh="先设计契约，再放蜂群">Design the contract before spawning the swarm</h3>
+<p data-en="The structured reducer does not appear by accident. It falls out of three decisions made before the fan-out, and all three are cheap to state and expensive to skip. First, the shared base: every agent reads the same starting state, so patches are defined against something stable rather than against each other's outputs. Second, the ownership map: partition the artifact space so no two agents own the same bytes — agent one owns the schema, agent two owns the loader, agent three owns the tests. Ownership partitions turn semantic merge conflicts into boundary violations, which are detectable mechanically. Third, the patch format: outputs are declared as typed diffs — add this file, rename this symbol, insert this case — never as whole artifacts. Given these three, the reducer is usually boring code, and boring code is exactly what a merge should compile into. The pattern is old; it is the same reason package managers, CRDTs, and merge queues work. Divergence is safe precisely when the units of divergence were designed to be composable." data-zh="结构化归并器不会凭空出现。它源自在发散之前做出的三个决定——三个说出来都便宜、跳过去都昂贵的决定。第一，共享基座：每个智能体读取相同的起始状态，这样补丁是针对某个稳定之物定义的，而不是针对彼此的产出。第二，归属图：对工件空间做划分，使没有两个智能体拥有相同的字节——智能体一拥有 schema，智能体二拥有 loader，智能体三拥有测试。归属划分把语义合并冲突变成边界违规，而边界违规是机器可检测的。第三，补丁格式：产出被声明为类型化的 diff——增加此文件、重命名此符号、插入此分支——永远不是整件工件。有了这三样，归并器通常就是无聊的代码，而无聊恰恰是收敛应该编译成的样子。这个模式很老；包管理器、CRDT 和合并队列能工作，靠的都是它。发散之所以安全，恰恰是因为发散的单元被设计成了可组合的。">The structured reducer does not appear by accident. It falls out of three decisions made before the fan-out, all cheap to state and expensive to skip. First, the shared base: every agent reads the same starting state, so patches are defined against something stable. Second, the ownership map: partition the artifact space so no two agents own the same bytes — this turns semantic merge conflicts into boundary violations, which machines can detect. Third, the patch format: outputs are typed diffs, never whole artifacts. Given these three, the reducer is boring code — and boring code is exactly what a merge should compile into. It is the same reason package managers, CRDTs, and merge queues work.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrU1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="USEFUL OUTPUT vs SWARM SIZE" data-zh="有效产出 vs 蜂群规模" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">USEFUL OUTPUT vs SWARM SIZE</text>
+<!-- axes -->
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="90" y1="50" y2="240"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="560" y1="240" y2="240"></line>
+<text data-en="useful output" data-zh="有效产出" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="60" y="150" transform="rotate(-90 60 150)">useful output</text>
+<text data-en="number of parallel agents" data-zh="并行智能体数量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="325" y="262">number of parallel agents</text>
+<!-- unstructured merge: inverted U -->
+<path d="M110 238 C170 210 230 150 300 110 C370 74 450 96 530 170" fill="none" stroke="var(--accent-3)" stroke-width="2"></path>
+<text data-en="ad-hoc merge" data-zh="临时收敛" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="196" y="196">ad-hoc merge</text>
+<text data-en="peak, then drown in reconciliation" data-zh="先登顶，后溺亡于调和" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="240" y="86">peak, then drown in reconciliation</text>
+<!-- structured reducer: rising -->
+<path d="M110 238 C200 200 320 150 450 108 C500 92 540 84 560 80" fill="none" stroke="var(--accent)" stroke-width="2.2"></path>
+<text data-en="structured reducer" data-zh="结构化归并器" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="452" y="130">structured reducer</text>
+<text data-en="divergence stays programmable" data-zh="发散始终可编程" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="400" y="52">divergence stays programmable</text>
+<!-- crossover annotation -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="380" x2="380" y1="58" y2="240"></line>
+<text data-en="past this point, more agents make it worse — unless the merge was designed" data-zh="过了这条线，更多智能体只会更糟——除非收敛被设计过" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="310" y="288">past this point, more agents make it worse — unless the merge was designed</text>
+</svg>
+<p class="diagram-caption" data-en="Useful output as a function of swarm size. With an ad-hoc merge, the curve is an inverted U: adding agents helps until the cost of reconciling their worlds overtakes the parallel work, and every additional agent after that point subtracts value. With a structured reducer, the curve keeps rising, because reconciliation is a function of the patch format rather than of the number of worlds. The crossover is not a property of the model or the task — it is a property of the merge design, which means the point at which scale starts hurting is a choice." data-zh="有效产出随蜂群规模的变化。用临时收敛时，曲线是一条倒 U：增加智能体一开始有用，直到调和诸世界的成本超过并行工作的收益，此后的每一个额外智能体都在减损价值。用结构化归并器时，曲线持续上升，因为调和成本是补丁格式的函数，而不是世界数量的函数。这个交叉点不是模型或任务的属性——它是收敛设计的属性，也就是说，规模从哪里开始变痛，是一个选择。">Useful output as a function of swarm size. With an ad-hoc merge the curve is an inverted U: adding agents helps until reconciliation costs overtake the parallel work, and every agent after that subtracts value. With a structured reducer the curve keeps rising, because reconciliation is a function of the patch format, not the number of worlds. The crossover is a property of merge design — the point at which scale starts hurting is a choice.</p>
+</div>
+<h3 data-en="Knowing when not to fan out" data-zh="知道何时不该发散">Knowing when not to fan out</h3>
+<p data-en="The last discipline is the cheapest: checking whether the task decomposes at all. Fan-out buys latency, never correctness. If the subtasks are genuinely independent — map tiles, independent files, disjoint test suites — the parallelism is real and the patches will compose. If each decision depends on the previous one, parallel agents do not produce a speedup; they produce several wrong answers to a sequential problem, arriving simultaneously, each internally coherent and mutually incompatible. A useful smell test: if a single competent human would work through the task strictly in order, the swarm is not going to outperform the human by standing side by side. The systems that hold up in production are not the ones with the most agents. They are the ones where someone sat down before the run, drew the ownership map, defined the patch format, and proved — on paper, for free — that the merge would be a function. Fan-out is a loan of throughput. The merge is where the interest is collected, and the rate is set by whoever designed the reducer, or by nobody." data-zh="最后一条纪律最便宜：检查任务到底能不能分解。发散买到的是延迟，从来不是正确性。如果子任务真的相互独立——地图瓦片、互不相关的文件、不相交的测试套件——并行就是真实的，补丁也能组合。而如果每个决定都依赖上一个，并行智能体不会带来加速；它们只会对一个串行问题同时送来好几个错误答案，每一个内部自洽，彼此互不兼容。一个好用的嗅探测试：如果一位称职的人类会严格按顺序做完这个任务，蜂群并肩站着也跑不过他。生产环境中站得住的系统，不是智能体最多的那些。是在开跑之前，有人坐下来画了归属图、定义了补丁格式、并在纸上免费证明了「收敛会是一个函数」的那些。发散是一笔吞吐的贷款。利息在收敛处收取，而利率由设计了归并器的人决定——或者，由没有人决定。">The last discipline is the cheapest: checking whether the task decomposes at all. Fan-out buys latency, never correctness. If the subtasks are genuinely independent, the patches will compose. If each decision depends on the previous one, parallel agents produce several wrong answers to a sequential problem, arriving simultaneously, each internally coherent and mutually incompatible. The systems that hold up in production are not the ones with the most agents. They are the ones where someone drew the ownership map, defined the patch format, and proved — on paper, for free — that the merge would be a function. Fan-out is a loan of throughput. The merge is where the interest is collected, and the rate is set by whoever designed the reducer, or by nobody.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
