@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Every Agent Starts Lost — AI Frontlines</title>
+<meta content="Watch any coding agent on a cold start: the first twenty tool calls are not work, they are a stranger reading a city map upside down. Every run rebuilds the same orientation and throws it away, and the bill is paid in latency, tokens, and confidently wrong turns. The fix is treating orientation as an artifact: a persistent, queryable map of the territory that the agent maintains instead of re-derives. The second run into the same repository should never pay the first run's toll." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 19, 2026" data-zh="2026年12月19日">December 19, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Every Agent Starts Lost" data-zh="每个智能体都从迷路开始">Every Agent Starts Lost</h1>
+<p class="post-header-deck" data-en="Watch any coding agent on a cold start and the first twenty tool calls are not work — they are a stranger reading a city map upside down. List the root, grep for the entry point, open three files, close two, grep again with better words. Every run rebuilds the same orientation from scratch and then throws it away, and the bill is paid in latency, tokens, and wrong turns taken with total confidence. The fix is treating orientation as an artifact rather than an incidental cost of inference: a persistent, queryable map of the territory — landmarks, routes, hazards, ownership — that the agent maintains instead of re-derives. The second run into the same repository should never pay the first run's toll." data-zh="观察任何一个冷启动的编码智能体，前二十次工具调用都不是在干活——而是一个陌生人倒拿着城市地图找路。列出根目录，grep 入口函数，打开三个文件，关掉两个，换个更好的关键词再 grep 一遍。每一次运行都从零重建同一份方位感，然后把它扔掉，账单以延迟、token 和「满有把握地走错路」的形式支付。解法是把方位感当作工件，而不是推理的附带成本：一份持久、可查询的领地地图——地标、路线、危险区、归属——由智能体维护，而不是每次重新推导。第二次进入同一个仓库，不应该再交第一次的过路费。">Watch any coding agent on a cold start: the first twenty tool calls are not work, they are a stranger reading a city map upside down. Every run rebuilds the same orientation and throws it away. The fix is treating orientation as an artifact: a persistent, queryable map of the territory that the agent maintains instead of re-derives.</p>
+</header>
+<article class="post-body">
+<p data-en="The cold-start ritual is so universal it has become invisible. Give a fresh session any task in any repository — fix the flaky test, add the endpoint, find why builds got slow — and the same dance begins. List the root. Grep for a plausible symbol. Open a file, read forty lines, realize it is the wrong file, close it. Grep again with better words. This navigation-before-execution phase is not a warm-up; in typical agentic coding runs it accounts for a fifth to a third of all tool calls. It looks like intelligence — the agent is exploring, reasoning, adapting its search. It is actually a toll booth. The toll is paid in latency and tokens, but the more expensive currency is the wrong turn taken with confidence: the agent edits the file that merely looks like the right file, because it has no map and only guesses. And the defining insult is that the toll is paid in full on every single run. The session ends, the window empties, and the next run — same repository, same agent, same day — walks in as a complete stranger and pays again." data-zh="冷启动的仪式感如此普遍，以至于已经变得隐形。给一个全新会话下达任何仓库里的任何任务——修掉不稳定的测试，加一个接口，查清楚构建为什么变慢——同一支舞就会开场。列根目录。grep 一个看起来靠谱的符号。打开一个文件，读四十行，发现找错了，关掉。换个更好的关键词再 grep 一遍。这段「先导航后执行」的阶段不是热身；在典型的智能体编码运行里，它占掉全部工具调用的五分之一到三分之一。它看起来像智能——智能体在探索、推理、修正搜索词。它实际上是一个收费站。通行费以延迟和 token 支付，但更贵的货币是「自信地走错路」：智能体修改了那个 merely 长得像正确文件的文件，因为它没有地图，只有猜测。而真正的侮辱在于：这笔过路费每一次运行都全额支付。会话结束，窗口清空，下一次运行——同一个仓库，同一个智能体，同一天——以一个彻底的陌生人身份走进来，再交一遍。">The cold-start ritual is so universal it has become invisible. Give a fresh session any task in any repository and the same dance begins: list the root, grep for a plausible symbol, open a file, realize it is the wrong file, close it, grep again with better words. Navigation-before-execution accounts for a fifth to a third of all tool calls in typical runs. It looks like intelligence. It is actually a toll booth — and the defining insult is that the toll is paid in full on every single run, because the session ends, the window empties, and the next run walks in as a complete stranger.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE TOLL BOOTH ON EVERY COLD START" data-zh="每次冷启动都要过的收费站" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE TOLL BOOTH ON EVERY COLD START</text>
+<!-- run 1 -->
+<text data-en="run #1" data-zh="第 1 次运行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="40" y="84">run #1</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,4" width="200" x="110" y="62"></rect>
+<text data-en="orientation · ~25 calls" data-zh="定位 · 约 25 次调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="210" y="83">orientation · ~25 calls</text>
+<rect fill="var(--accent-dim)" height="34" rx="8" stroke="var(--accent)" stroke-width="1.5" width="230" x="330" y="62"></rect>
+<text data-en="execution · the actual task" data-zh="执行 · 任务本身" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="445" y="83">execution · the actual task</text>
+<!-- run 2 -->
+<text data-en="run #2" data-zh="第 2 次运行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="40" y="144">run #2</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,4" width="200" x="110" y="122"></rect>
+<text data-en="orientation · ~25 calls, again" data-zh="定位 · 又是约 25 次调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="210" y="143">orientation · ~25 calls, again</text>
+<rect fill="var(--accent-dim)" height="34" rx="8" stroke="var(--accent)" stroke-width="1.5" width="230" x="330" y="122"></rect>
+<text data-en="execution" data-zh="执行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="445" y="143">execution</text>
+<!-- run 3 -->
+<text data-en="run #3" data-zh="第 3 次运行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="40" y="204">run #3</text>
+<rect fill="var(--bg-surface)" height="34" rx="8" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,4" width="200" x="110" y="182"></rect>
+<text data-en="orientation · ~25 calls, forever" data-zh="定位 · 约 25 次调用，永远如此" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="210" y="203">orientation · ~25 calls, forever</text>
+<rect fill="var(--accent-dim)" height="34" rx="8" stroke="var(--accent)" stroke-width="1.5" width="230" x="330" y="182"></rect>
+<text data-en="execution" data-zh="执行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="445" y="203">execution</text>
+<!-- annotation -->
+<path d="M210 222 C210 240 220 248 240 250" fill="none" marker-end="url(#arrM1)" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4,4"></path>
+<text data-en="the map is rebuilt from zero, then discarded, then rebuilt —" data-zh="地图从零重建，然后被丢弃，然后再重建——" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="330" y="252">the map is rebuilt from zero, then discarded, then rebuilt —</text>
+<text data-en="the toll never amortizes because nothing survives the reset" data-zh="过路费永远无法摊销，因为没有任何东西能在重置后幸存" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="330" y="268">the toll never amortizes because nothing survives the reset</text>
+<text data-en="session reset = institutional memory reset" data-zh="会话重置 = 机构记忆重置" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="310" y="290">session reset = institutional memory reset</text>
+</svg>
+<p class="diagram-caption" data-en="Three consecutive runs into the same repository. The orientation phase — listing, grepping, opening, discarding — is nearly identical every time, because everything the previous run learned evaporates with the session. The work phase stays constant; the toll phase stays constant too, and never amortizes. A human engineer's second day in a codebase is cheaper than their first. An agent's second run costs exactly what its first run cost, forever, unless the harness deliberately persists what the run learned." data-zh="连续三次进入同一个仓库。定位阶段——列目录、grep、打开、丢弃——每一次都几乎一模一样，因为上一次运行学到的一切都随会话蒸发。干活的部分恒定，交过路费的部分也恒定，而且永远无法摊销。人类工程师在代码库里的第二天比第一天便宜；而智能体的第二次运行永远和第一次一样贵——除非 harness 刻意持久化运行所学到的那些东西。">Three consecutive runs into the same repository. The orientation phase is nearly identical every time, because everything the previous run learned evaporates with the session. A human engineer's second day in a codebase is cheaper than their first; an agent's second run costs exactly what its first run cost, forever.</p>
+</div>
+<h3 data-en="The map is not more context" data-zh="地图不是更多的上下文">The map is not more context</h3>
+<p data-en="The reflexive fix is wrong: do not pour the repository summary into the context window. That trades the toll for rent — a recurring token bill for information the task may not even need, and a diluted window where the truly relevant must compete with the merely descriptive. The map must be external to the window and queryable, because orientation is not a blob, it is an index. What belongs on it: landmarks — entry points, public interfaces, the load-bearing files that everything else imports; routes — how a change in one module propagates, which tests guard which paths; hazards — the slow test suite, the flaky area, the file with a thousand git blames where every edit rages a war; territories — which module belongs to which concern, so the agent knows when it has crossed a border it does not understand. Crucially, the map also records the negative space: the directories that looked promising and contained nothing, the grep terms that led to dead ends. On a cold start the agent does not read the atlas; it asks the map one question — 'where does this kind of change live?' — and receives three paths and a warning, for the price of one query." data-zh="条件反射式的修法是错的：不要把仓库摘要倒进上下文窗口。那是把过路费换成了租金——一张循环收取的 token 账单，买的是任务未必需要的信息，还有一个被稀释的窗口，真正相关的内容必须与仅仅是描述性的内容竞争。地图必须位于窗口之外、可查询，因为方位感不是一团东西，而是一份索引。该放进地图的：地标——入口、公共接口、被其他一切 import 的承重墙文件；路线——一个模块的变更如何传播，哪些测试守卫哪些路径；危险区——跑得慢的测试套件、不稳定的区域、那份 git blame 上千行、每次编辑都会引发战争的文件；领地——哪个模块属于哪个关注点，让智能体知道自己何时越过了不理解边界。更关键的是，地图还要记录负空间：那些看起来有料实则空空如也的目录、那些通向死胡同的 grep 关键词。冷启动时，智能体不是通读整本地图册；它向地图问一个问题——「这类变更住在哪里？」——然后拿到三条路径和一条警告，代价只是一次查询。">The reflexive fix is wrong: do not pour the repository summary into the context window. That trades the toll for rent. The map must be external to the window and queryable, because orientation is not a blob, it is an index: landmarks (entry points, load-bearing files), routes (how changes propagate), hazards (slow suites, flaky areas, war-zone files), territories (which module belongs to which concern), and the negative space of dead ends that cost real tokens to discover and are worth their weight in gold to remember.</p>
+<blockquote data-en="A cold-start agent does not lack intelligence. It lacks the memory of already having been here. The map is that memory, externalized — and unlike the window, it does not empty when the session ends." data-zh="冷启动的智能体缺的不是智能。它缺的是「曾经来过」的记忆。地图就是这份记忆的外化——而且和窗口不同，会话结束时它不会被清空。">A cold-start agent does not lack intelligence. It lacks the memory of already having been here. The map is that memory, externalized — and unlike the window, it does not empty when the session ends.</blockquote>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrM3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE MAP: A QUERYABLE COMPRESSION OF THE TERRITORY" data-zh="地图：领地的可查询压缩" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE MAP: A QUERYABLE COMPRESSION OF THE TERRITORY</text>
+<!-- agent -->
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--accent)" stroke-width="1.8" width="120" x="40" y="70"></rect>
+<text data-en="agent loop" data-zh="智能体循环" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="100" y="96">agent loop</text>
+<text data-en="cold, no memory" data-zh="冷启动，零记忆" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="100" y="112">cold, no memory</text>
+<!-- map card -->
+<rect fill="var(--accent-dim)" height="190" rx="12" stroke="var(--accent)" stroke-width="2" width="250" x="230" y="46"></rect>
+<text data-en="the map (external, persistent)" data-zh="地图（外部，持久）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="355" y="68">the map (external, persistent)</text>
+<text data-en="LANDMARKS   entry points · load-bearing files" data-zh="地标        入口 · 承重墙文件" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="248" y="92">LANDMARKS   entry points · load-bearing files</text>
+<text data-en="ROUTES      how changes propagate · test guards" data-zh="路线        变更如何传播 · 测试守卫" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="248" y="114">ROUTES      how changes propagate · test guards</text>
+<text data-en="HAZARDS     slow suites · flaky zones · war files" data-zh="危险区      慢测试 · 不稳定区 · 战争文件" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="248" y="136">HAZARDS     slow suites · flaky zones · war files</text>
+<text data-en="TERRITORIES module borders · ownership" data-zh="领地        模块边界 · 归属" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="248" y="158">TERRITORIES module borders · ownership</text>
+<text data-en="NEGATIVE SPACE  dead ends already paid for" data-zh="负空间      已经付过学费的死胡同" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="248" y="180">NEGATIVE SPACE  dead ends already paid for</text>
+<text data-en="every entry carries provenance + confidence" data-zh="每个条目带来源与置信度" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="355" y="222">every entry carries provenance + confidence</text>
+<!-- territory -->
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--text-tertiary)" stroke-width="1.4" width="120" x="480" y="70"></rect>
+<text data-en="the territory" data-zh="领地本身" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="540" y="96">the territory</text>
+<text data-en="the repository" data-zh="代码仓库" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="540" y="112">the repository</text>
+<!-- query / slice arrows -->
+<path d="M168 88 C196 84 208 82 226 82" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.6"></path>
+<text data-en="query" data-zh="查询" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="197" y="66">query</text>
+<path d="M226 122 C208 126 196 128 168 124" fill="none" marker-end="url(#arrM2)" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="4,3"></path>
+<text data-en="slice: 3 paths + 1 warning" data-zh="切片：3 条路径 + 1 条警告" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" x="180" y="140">slice: 3 paths + 1 warning</text>
+<!-- traces distillation -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent-3)" stroke-width="1.6" width="180" x="230" y="262"></rect>
+<text data-en="traces of every run" data-zh="每次运行的轨迹" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="320" y="282">traces of every run</text>
+<text data-en="what was opened · what helped · what led nowhere" data-zh="打开过什么 · 什么有用 · 什么通向死胡同" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="320" y="298">what was opened · what helped · what led nowhere</text>
+<path d="M320 258 C320 248 340 238 348 240" fill="none" marker-end="url(#arrM3)" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3"></path>
+<text data-en="distillation" data-zh="蒸馏" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="400" y="240">distillation</text>
+</svg>
+<p class="diagram-caption" data-en="The map lives outside the context window and answers questions instead of occupying space. The agent queries it ('where does this kind of change live?') and receives a slice — a few paths plus a hazard warning — at the cost of one lookup instead of twenty exploratory tool calls. The map is not written by hand and not generated once; it is distilled continuously from the traces of every run, which already record what the agent opened, what actually helped, and what led nowhere. The negative space is the quietly most valuable layer: dead ends cost real tokens to discover and are free to remember." data-zh="地图住在上下文窗口之外，回答问题而不是占据空间。智能体向它查询（「这类变更住在哪里？」），得到一个切片——几条路径加一条危险警告——代价是一次查找，而不是二十次探索性工具调用。地图不由人手编写，也不一次性生成；它由每次运行的轨迹持续蒸馏而来，轨迹里本来就记录着智能体打开过什么、什么真的有用、什么通向死胡同。负空间是悄无声息却最值钱的一层：发现死胡同要花真金白银的 token，记住它们却是免费的。">The map lives outside the context window and answers questions instead of occupying space. The agent queries it and receives a slice — a few paths plus a hazard warning — at the cost of one lookup instead of twenty exploratory calls. The map is distilled continuously from run traces, which already record what was opened, what helped, and what led nowhere. The negative space is the quietly most valuable layer: dead ends cost real tokens to discover and are free to remember.</p>
+</div>
+<h3 data-en="Maps rot — so they need trust levels" data-zh="地图会腐烂——所以需要信任等级">Maps rot — so they need trust levels</h3>
+<p data-en="The obvious objection: codebases move, and a stale map confidently pointing at a demolished building is worse than no map. The objection is right about the failure and wrong about the conclusion. The answer is not to rebuild the map from scratch — that is the toll booth again — but to make every map entry carry its own provenance and confidence, and to re-validate lazily and locally. When the agent asks for a street, the map returns the street plus the cost of checking it still exists: one stat call, one grep for the old symbol. The economy is decisive: re-deriving the neighborhood costs twenty calls; verifying the map's claim about the neighborhood costs one. A stale map entry usually fails that single check loudly, and the agent re-explores exactly one region instead of the whole territory — the street gets rebuilt, not the city. Regions churn at different rates, too: a stable core module might be good for months, while the freshly refactored service directory has a half-life measured in days. Per-region confidence, decaying with time and with upstream churn signals like a renames-heavy commit, gives the harness exactly what it needs: spend trust where trust is cheap, re-verify where it is not." data-zh="最明显的反对意见：代码库在动，而一份自信地指向已拆除建筑的过期地图，比没有地图更糟。这个反对对故障的判断是对的，对结论的判断是错的。答案不是从零重建地图——那又回到收费站了——而是让每个地图条目自带来源与置信度，并做惰性、局部的再验证。智能体询问一条街道时，地图返回这条街道，外加检查它是否仍存在所需的成本：一次 stat 调用，一次对旧符号的 grep。经济账一目了然：重新推导整个街区要二十次调用；验证地图对街区的断言只要一次。过期的条目通常会在这一次检查中响亮地失败，于是智能体只需重新探索一个区域，而不是整个领地——重建的是这条街，不是这座城。各区域的变质速度也不同：稳定的核心模块可以几个月不变，而刚重构完的服务目录的半衰期以天计。按区域设置置信度，随时间和上游变动信号（比如满是改名的提交）衰减，harness 由此得到它真正需要的东西：在信任便宜的地方花信任，在不便宜的地方重新验证。">The obvious objection — stale maps confidently pointing at demolished buildings — is right about the failure and wrong about the conclusion. Every map entry carries provenance and confidence, and re-validation is lazy and local: the map returns the street plus the cost of one check that it still exists. Re-deriving the neighborhood costs twenty calls; verifying the map's claim costs one. Per-region confidence, decaying with time and upstream churn, tells the harness where to spend trust and where to re-verify.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM4" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="COST PER RUN: TWO HARNESS DESIGNS" data-zh="每次运行的成本：两种 harness 设计" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">COST PER RUN: TWO HARNESS DESIGNS</text>
+<!-- axes -->
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="90" y1="50" y2="250"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="570" y1="250" y2="250"></line>
+<text data-en="cost of getting oriented" data-zh="定位成本" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="58" y="150" transform="rotate(-90 58 150)">cost of getting oriented</text>
+<text data-en="run number →" data-zh="运行次数 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="272">run number →</text>
+<!-- flat toll line -->
+<path d="M92 90 C160 88 300 88 420 88 C500 88 550 88 568 88" fill="none" stroke="var(--accent-3)" stroke-width="2.2"></path>
+<text data-en="no map: full toll, every run" data-zh="无地图：每次都交全额过路费" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle" x="330" y="74">no map: full toll, every run</text>
+<!-- amortizing line -->
+<path d="M92 66 C130 90 160 150 210 186 C280 224 400 228 568 230" fill="none" stroke="var(--accent)" stroke-width="2.4"></path>
+<text data-en="run #1 pays extra: it builds the map" data-zh="第 1 次运行多花钱：它在建地图" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="104" y="56">run #1 pays extra: it builds the map</text>
+<text data-en="later runs: one query + one cheap verify" data-zh="后续运行：一次查询 + 一次廉价验证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="330" y="212">later runs: one query + one cheap verify</text>
+<!-- break-even -->
+<circle cx="150" cy="126" fill="var(--accent)" r="5"></circle>
+<text data-en="break-even" data-zh="回本点" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" x="150" y="112">break-even</text>
+<text data-en="a repository that is worked on weekly breaks even within days —" data-zh="一个每周都被维护的仓库，几天内就能回本——" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="310" y="296">a repository that is worked on weekly breaks even within days —</text>
+<text data-en="the map converts a recurring toll into compound interest" data-zh="地图把循环收取的过路费变成复利" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="310" y="312">the map converts a recurring toll into compound interest</text>
+</svg>
+<p class="diagram-caption" data-en="Orientation cost per run under two harness designs. Without a map, every run pays the full exploration toll — the line is flat and the repository never gets easier to work in. With a maintained map, the first run pays a premium (building the map) and every later run pays a query plus one cheap verification, decaying toward a floor. The lines cross early for any repository touched regularly. The map does not just save tokens; it changes the shape of the curve from constant to compounding, which is the difference between renting familiarity and owning it." data-zh="两种 harness 设计下每次运行的定位成本。没有地图，每次运行都支付全额探索过路费——曲线是平的，仓库永远变得更好上手。有维护的地图时，第一次运行多付溢价（建图），之后的每次运行只付一次查询加一次廉价验证，逐渐衰减到地板。对任何经常被改动的仓库，两条线很早就会交叉。地图省的不只是 token；它把曲线从恒定改成复利，而这就是「租用熟悉感」与「拥有熟悉感」的区别。">Orientation cost per run under two designs. Without a map the line is flat: every run pays the full toll. With a maintained map, run one pays a premium and later runs decay toward a floor of one query plus one cheap check. The lines cross early for any regularly-touched repository — the map changes the curve from constant to compounding, the difference between renting familiarity and owning it.</p>
+</div>
+<h3 data-en="The map is what makes fan-out affordable" data-zh="地图才是让扇出变得划算的东西">The map is what makes fan-out affordable</h3>
+<p data-en="Parallel subagents multiply the orientation problem before they multiply anything useful. Every worker in a fan-out starts lost in its own copy of the stranger's dance: the same greps, the same wrong files, the same twenty discarded calls — now executed concurrently by eight workers who cannot even learn from each other's dead ends. This is a quiet reason swarm runs underperform their demos: the coordination budget is spent not on merging divergent work but on paying eight tolls in parallel. A shared map fixes the entry condition. Workers inherit the map at spawn, begin already knowing where the landmarks are and which regions are hazardous, and — the part that compounds — write their findings back. One worker's newly discovered dead end becomes a map entry before the other seven have a chance to pay for it. The map becomes the substrate the swarm coordinates on: annotations reconcile at merge time far more easily than worldviews, because two agents that consulted the same map at least disagree about the same territory. Orientation, it turns out, is not a per-agent cost. It is a shared facility, and shared facilities are exactly what harness engineering is for." data-zh="并行子智能体在放大任何有用的东西之前，先放大了定位问题。扇出结构里的每个工人都要在自己的副本里重跳一遍陌生人之舞：同样的 grep，同样的错文件，同样二十次被丢弃的调用——现在是八个工人并发执行，而且互相无法从彼此的死胡同中学到任何东西。这是蜂群运行跑不赢演示的一个安静原因：协调预算没有花在合并分歧的工作上，而是花在并行支付八份过路费上。共享地图修好了入场条件。工人们在生成时继承地图，一开始就知道地标在哪、哪些区域危险，而且——真正产生复利的部分——会把新发现写回地图。一个工人刚发现的死胡同，赶在其他七个付学费之前就变成了地图条目。地图由此成为蜂群协作的基座：注释在合并时的调和，远比世界观的调和容易，因为两个查阅过同一张地图的智能体，至少是在为同一片领地争吵。定位终究不是每个智能体的私账。它是一项共享设施，而共享设施正是 harness 工程存在的意义。">Parallel subagents multiply the orientation problem before they multiply anything useful: every worker in a fan-out starts lost, running the same greps and paying the same toll concurrently, unable to learn from each other's dead ends. A shared map fixes the entry condition — workers inherit it at spawn, begin already oriented, and write findings back, so one worker's dead end becomes a map entry before the other seven pay for it. Two agents that consulted the same map at least disagree about the same territory.</p>
+<p data-en="The summary is uncomfortable for anyone shipping agent products: a harness whose agents start every task as a stranger has no institutional memory, and a system with no memory scales its ignorance at the same rate it scales its compute. Add a hundred more runs and you get a hundred more identical tolls, a hundred more confident wrong turns into the same wrong files. The repository should get easier to work in the more it is worked on — that is what happens with human teams, whose onboarding cost amortizes into folklore, wikis, and the engineer who just knows where things live. An agent team gets the same property only if the harness builds it deliberately: a map, persisted between runs, maintained with trust levels, shared across workers, distilled from traces the system already produces. None of this requires new models. It requires deciding that orientation is a product feature, not a per-session accident. The second run should never pay the first run's toll — and if it does, that is not an inference cost. That is a missing artifact." data-zh="对于任何在交付智能体产品的人来说，这个结论并不舒服：一个让智能体每次都以陌生人身份开始任务的 harness，没有任何机构记忆，而一个没有记忆的系统，会让自己的无知与算力同速扩张。多跑一百次运行，就多交一百份一模一样的过路费，多一百次自信满满地拐进同一个错文件。仓库本该越用越好上手——人类团队正是如此，入职成本摊销成传说、wiki，和那个「就是知道东西在哪」的工程师。智能体团队想要同样的属性，只有一条路：harness 刻意把它造出来——一张在运行之间持久化的地图，带信任等级地维护，跨工人共享，由系统本来就在产生的轨迹蒸馏而成。这一切都不需要新模型。需要的只是认定：定位是产品功能，不是每次会话的意外。第二次运行不该再交第一次的过路费——如果它还在交，那不是推理成本。那是一块缺失的工件。">A harness whose agents start every task as a stranger has no institutional memory, and a system with no memory scales its ignorance at the same rate it scales its compute. The repository should get easier to work in the more it is worked on — human teams get this for free, as folklore and the engineer who just knows where things live. An agent team gets it only if the harness builds it deliberately: a map, persisted between runs, maintained with trust levels, shared across workers, distilled from traces the system already produces. The second run should never pay the first run's toll — and if it does, that is not an inference cost. That is a missing artifact.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
