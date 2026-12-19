@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A Prompt Is a Migration, Not a Setting — AI Frontlines</title>
+<meta content="Every prompt edit recompiles the interpreter that all future requests run through, yet most teams ship prompt changes the way they toggle a config flag: pasted into a dashboard, no version, no review, no rollback. The result is behavior drift nobody can explain. The fix is treating every prompt change as a migration: numbered, reviewed, gated by a golden-set regression suite, and paired with a reverse migration. Fast shipping is not the opposite of this discipline — it is the product of it." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 20, 2026" data-zh="2026年12月20日">December 20, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="A Prompt Is a Migration, Not a Setting" data-zh="提示词是迁移，不是配置">A Prompt Is a Migration, Not a Setting</h1>
+<p class="post-header-deck" data-en="A prompt is not a knob on a running system — it is the running system. Every edit recompiles the interpreter that every future request executes, which makes a casual prompt paste one of the highest-blast-radius operations in the entire stack. Yet most teams ship prompt changes like settings: edited in a dashboard, applied instantly, with no version number, no review, and no way back. The fix is to steal the discipline databases earned decades ago: treat each prompt change as a migration — numbered, reviewed, gated by a golden-set regression suite, and paired with a reverse migration. Fast prompt iteration is not the opposite of this discipline. It is only safe because of it." data-zh="提示词不是运行中系统上的一个旋钮——它就是那个运行中的系统。每一次编辑都在重新编译所有后续请求要执行的解释器，这让一次随手粘贴的提示词改动成为整个技术栈中爆炸半径最大的操作之一。然而大多数团队交付提示词改动的方式像改配置：在控制台里编辑，立即生效，没有版本号，没有评审，也没有回头路。解法是借用数据库几十年前就学会的纪律：把每一次提示词变更当作一次迁移——有编号、经过评审、由黄金集回归测试把关、并且附带一条反向迁移。提示词的快速迭代不是这条纪律的反面；恰恰是因为有了它，快才是安全的。">A prompt is not a knob on a running system — it is the running system. Every edit recompiles the interpreter every future request executes, yet teams ship prompt changes like settings. The fix: treat each change as a migration — numbered, reviewed, gated by a golden set, reversible.</p>
+</header>
+<article class="post-body">
+<p data-en="Somewhere right now, a team is fixing an agent outage by pasting a new paragraph into a prompt field in a web console. The change works. The incident closes. Nobody writes down what the paragraph was, what the old one said, or which behaviors depended on the difference. Two weeks later, a subtle regression surfaces — the agent stopped asking a clarifying question it used to ask, and a workflow downstream quietly started handling ambiguity badly. The team debugs the model, the tools, the retrieval pipeline. It never occurs to anyone to ask what changed in the prompt, because the prompt is filed mentally under configuration, and configuration does not have behavior. This filing mistake is the root cause. A prompt is not a setting. It is the source code of a live system, and editing it live, unversioned, is the same class of operation as hot-patching a database schema by hand from a shell prompt." data-zh="此时此刻，某个团队正在通过往网页控制台的提示词输入框里粘贴一段新文字来修复一次智能体故障。改动生效了。事故关闭了。没有人记下这段新文字是什么、旧的是什么、有哪些行为依赖于这个差异。两周后，一个隐蔽的回归浮出水面——智能体不再像以前那样先问一个澄清性问题，下游的某个工作流悄悄开始把歧义处理得一塌糊涂。团队排查模型、排查工具、排查检索管线。没有人想到去问提示词改了什么，因为在大家的心理分类里，提示词属于「配置」，而配置没有行为。这个归档错误就是根因。提示词不是配置。它是一个在线系统的源代码，而在没有版本控制的情况下直接改它，和从 shell 里手工热补丁数据库 schema 是同一类操作。">Somewhere right now, a team is fixing an agent outage by pasting a new paragraph into a prompt field in a web console. The change works, the incident closes, and nobody records what changed. Two weeks later a subtle regression surfaces, and nobody thinks to ask what changed in the prompt — because the prompt is filed under configuration, and configuration does not have behavior. That filing mistake is the root cause.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE UNGOVERNED PROMPT EDIT" data-zh="无人治理的提示词改动" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE UNGOVERNED PROMPT EDIT</text>
+<!-- production line -->
+<rect fill="var(--bg-surface)" height="60" rx="10" stroke="var(--text-tertiary)" stroke-width="1.5" width="200" x="60" y="60"></rect>
+<text data-en="production agent" data-zh="线上智能体" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="160" y="86">production agent</text>
+<text data-en="every request runs through it" data-zh="每个请求都经过它" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="160" y="102">every request runs through it</text>
+<!-- edit events -->
+<rect fill="var(--accent-dim)" height="40" rx="8" stroke="var(--accent)" stroke-width="1.5" width="180" x="310" y="70"></rect>
+<text data-en="prompt edited in dashboard" data-zh="在控制台里改提示词" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="400" y="88">prompt edited in dashboard</text>
+<text data-en="applied instantly · no version" data-zh="立即生效 · 无版本号" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="400" y="102">applied instantly · no version</text>
+<path d="M260 90 C280 90 290 90 308 90" fill="none" marker-end="url(#arrP1)" stroke="var(--accent)" stroke-width="1.6"></path>
+<!-- outputs -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="5,4" width="180" x="510" y="70"></rect>
+<text data-en="every future output" data-zh="所有后续输出" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="600" y="88">every future output</text>
+<text data-en="recompiled · nobody logged it" data-zh="被重编译 · 无人记录" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="600" y="102">recompiled · nobody logged it</text>
+<path d="M492 90 C500 90 502 90 508 90" fill="none" marker-end="url(#arrP1)" stroke="var(--accent)" stroke-width="1.6"></path>
+<!-- drift annotation -->
+<path d="M400 116 C400 150 380 160 330 164" fill="none" marker-end="url(#arrP1)" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4,4"></path>
+<text data-en="two weeks later: a behavior nobody can explain —" data-zh="两周后：一个没人能解释的行为——" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="310" y="196">two weeks later: a behavior nobody can explain —</text>
+<text data-en="the diff that caused it was never written down" data-zh="造成它的那个 diff 从未被记录" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="310" y="214">the diff that caused it was never written down</text>
+<text data-en="you cannot bisect a change you never recorded" data-zh="你无法二分定位一个从未被记录的变更" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="310" y="262">you cannot bisect a change you never recorded</text>
+</svg>
+<p class="diagram-caption" data-en="The ungoverned prompt edit. A paragraph pasted into a console is not a tweak — it is a new interpreter compiled over the old one, effective for every request that follows. Because no version, diff, or author is recorded, the regression that surfaces weeks later cannot be bisected or reverted; the only path is archaeology, reconstructing old prompts from memory and chat logs. Teams pay this tax repeatedly while believing they are being agile." data-zh="无人治理的提示词改动。往控制台里粘贴的一段文字不是微调——它是在旧解释器之上编译出的一个新解释器，对后续每一个请求生效。因为没有任何版本、diff 或作者被记录下来，几周后浮现的回归既无法二分定位，也无法回滚；唯一的路径是考古——凭着记忆和聊天记录重建旧提示词。团队一边反复交这笔税，一边还以为自己很敏捷。">The ungoverned prompt edit. A paragraph pasted into a console is a new interpreter compiled over the old one, effective for every request that follows. With no version, diff, or author recorded, the later regression cannot be bisected or reverted — the only path is archaeology. Teams pay this tax repeatedly while believing they are being agile.</p>
+</div>
+<h3 data-en="The blast radius is the whole behavior surface" data-zh="爆炸半径是整个行为面">The blast radius is the whole behavior surface</h3>
+<p data-en="The intuition that makes prompt edits feel safe is that they look small. A sentence added, an instruction softened, an example swapped. But size of diff is not size of effect. A prompt is executed by a statistical interpreter, and statistical interpreters do not isolate changes — they redistribute them. Strengthening one instruction weakens the relative weight of every other instruction in the window. Adding an example changes the distribution of outputs for inputs that resemble nothing in the example. The edit that fixes the flaky case quietly reshapes the ninety-nine cases that were fine. This is why the change process matters more than the change content: the author of the edit cannot see the blast radius, no matter how carefully they reason, because the blast radius only shows up across the full distribution of real traffic. The process has to see it for them. A migration gate — a regression suite run across representative traffic before rollout — is how a team gets eyes on the cases the author was not thinking about." data-zh="让人觉得提示词改动很安全的直觉是：它看起来很小。加一句话，软化一条指令，换一个示例。但 diff 的大小不等于影响的大小。提示词由一个统计解释器执行，而统计解释器不会隔离变更——它只会重新分配变更。强化一条指令，就相对削弱了窗口里其他所有指令的权重。加入一个示例，就改变了与该示例毫不相似的输入的输出分布。修好那个不稳定 case 的那次编辑，悄悄重塑了九十九个本来没问题的 case。这就是为什么变更流程比变更内容更重要：编辑的作者无论推理得多仔细，都看不见爆炸半径，因为爆炸半径只在真实流量的完整分布上显现。流程必须替他看见。迁移门禁——在上线前跨代表性流量运行回归测试——就是团队让作者没想到的那些 case 被看见的方式。">The intuition that makes prompt edits feel safe is that they look small. But size of diff is not size of effect: a statistical interpreter does not isolate changes, it redistributes them. Strengthening one instruction weakens the relative weight of every other one. The edit that fixes the flaky case quietly reshapes the ninety-nine cases that were fine — and the author cannot see that, because the blast radius only shows up across the full distribution of real traffic.</p>
+<blockquote data-en="A prompt change without a regression suite is not a prompt change. It is an unlogged mutation of every future output — shipped with confidence borrowed from a system that no longer exists." data-zh="一个没有回归测试的提示词改动，不是提示词改动。它是对所有后续输出的一次未记日志的突变——带着从一个已经不复存在的系统那里借来的信心上线。">A prompt change without a regression suite is not a prompt change. It is an unlogged mutation of every future output — shipped with confidence borrowed from a system that no longer exists.</blockquote>
+<h3 data-en="Steal the discipline from databases" data-zh="把数据库的纪律偷过来">Steal the discipline from databases</h3>
+<p data-en="Databases solved this problem decades ago, and the solution was not better discipline around ad-hoc edits — it was making ad-hoc edits structurally impossible. A schema change arrives as a migration: a numbered, reviewed, ordered file that runs once, atomically, against the live system, and is then a permanent part of the system's history. The number gives it an address; the ordering gives it provenance; the review gives it a second pair of eyes; the atomicity guarantees the system is never caught half-changed; and the permanent record means any question about why the system behaves the way it does has an answer that can be looked up. Prompts deserve the same treatment, translated: a prompt change arrives as prompt_v014_tighten_tool_choice, a numbered diff against a baseline file in the repository, reviewed like code, evaluated against a golden set, then applied and recorded. The live system never runs an unversioned prompt — not because anyone is vigilant, but because the deployment path simply has no door labeled 'paste paragraph here'. The discipline is in the architecture, not in the vigilance, because vigilance fails precisely on the hectic afternoon when a fix is urgent and a console is open." data-zh="数据库几十年前就解决了这个问题，而解决方案不是围绕临时编辑建立更好的纪律——而是让临时编辑在结构上变得不可能。schema 变更以迁移的形式到达：一个有编号、经评审、有顺序的文件，对在线系统原子地运行一次，然后成为系统历史的永久部分。编号给了它一个地址；顺序给了它来源；评审给了它第二双眼睛；原子性保证系统永远不会停在改了一半的状态；而永久记录意味着任何关于「系统为什么是这个行为」的问题都有一个查得到的答案。提示词值得同样的待遇，翻译过来就是：一次提示词变更以 prompt_v014_tighten_tool_choice 的形式到达——一个针对仓库中基线文件的有编号 diff，像代码一样被评审，在黄金集上评估，然后被应用并记录。在线系统永远不会运行一个无版本的提示词——不是因为谁很警觉，而是因为部署路径上根本没有一扇写着「在此粘贴段落」的门。纪律长在架构里，而不是长在警觉里，因为警觉恰恰在最需要它的那个下午失灵：修复十万火急，控制台正好开着。">Databases solved this decades ago, and the solution was not better discipline around ad-hoc edits — it was making them structurally impossible. Schema changes arrive as migrations: numbered, reviewed, ordered, atomic, permanently recorded. Translate that for prompts: a change arrives as prompt_v014_tighten_tool_choice, a numbered diff against a baseline in the repo, reviewed like code, evaluated against a golden set, applied and recorded. The live system never runs an unversioned prompt — because the deployment path has no door labeled 'paste paragraph here'.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrP3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE PROMPT MIGRATION PIPELINE" data-zh="提示词迁移流水线" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE PROMPT MIGRATION PIPELINE</text>
+<!-- migration file -->
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--accent)" stroke-width="1.8" width="170" x="40" y="60"></rect>
+<text data-en="prompt_v014" data-zh="prompt_v014" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="125" y="86">prompt_v014</text>
+<text data-en="numbered diff · reviewed" data-zh="带编号的 diff · 已评审" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="125" y="102">numbered diff · reviewed</text>
+<!-- golden set -->
+<rect fill="var(--accent-dim)" height="88" rx="12" stroke="var(--accent)" stroke-width="2" width="190" x="250" y="48"></rect>
+<text data-en="golden set gate" data-zh="黄金集门禁" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="345" y="70">golden set gate</text>
+<text data-en="curated inputs × expected behaviors" data-zh="精选输入 × 预期行为" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="345" y="88">curated inputs × expected behaviors</text>
+<text data-en="graded, not eyeballed" data-zh="打分，而非目测" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="345" y="104">graded, not eyeballed</text>
+<text data-en="the blast radius, made visible" data-zh="让爆炸半径显形" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="345" y="120">the blast radius, made visible</text>
+<!-- rollout -->
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--accent)" stroke-width="1.8" width="150" x="480" y="60"></rect>
+<text data-en="apply + record" data-zh="应用并记录" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="555" y="86">apply + record</text>
+<text data-en="atomic · versioned live" data-zh="原子 · 带版本的线上" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="555" y="102">atomic · versioned live</text>
+<!-- arrows -->
+<path d="M210 92 C230 92 232 92 248 92" fill="none" marker-end="url(#arrP2)" stroke="var(--accent)" stroke-width="1.6"></path>
+<path d="M440 92 C460 92 462 92 478 92" fill="none" marker-end="url(#arrP2)" stroke="var(--accent)" stroke-width="1.6"></path>
+<!-- reject arrow -->
+<path d="M345 136 C345 170 300 182 240 180" fill="none" marker-end="url(#arrP3)" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3"></path>
+<text data-en="fail: rejected, never reaches production" data-zh="失败：被拒绝，到不了线上" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="300" y="200">fail: rejected, never reaches production</text>
+<!-- rollback -->
+<path d="M555 124 C555 210 420 240 210 240 C130 240 90 200 84 150" fill="none" marker-end="url(#arrP3)" stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4,3"></path>
+<text data-en="reverse migration: revert in seconds, with the old version already on disk" data-zh="反向迁移：几秒内回滚，旧版本早已在磁盘上" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="310" y="258">reverse migration: revert in seconds, with the old version already on disk</text>
+<!-- audit -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--text-tertiary)" stroke-width="1.4" width="220" x="200" y="272"></rect>
+<text data-en="audit log: v13 → v14 · author · date · gate score" data-zh="审计日志：v13 → v14 · 作者 · 日期 · 门禁分数" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="310" y="292">audit log: v13 → v14 · author · date · gate score</text>
+<text data-en="every future 'why does it behave this way' has an address" data-zh="未来每一个「它为什么是这个行为」都有地址可查" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="308">every future 'why does it behave this way' has an address</text>
+</svg>
+<p class="diagram-caption" data-en="The prompt migration pipeline. A change enters as a numbered, reviewed diff against the repository baseline. It must pass the golden set — a graded regression suite of curated inputs and expected behaviors — before it is applied atomically to the live system, where it is recorded in an audit log with author, date, and gate score. Failures never reach production. A reverse migration ships with every forward one, so rollback is a command, not an archaeology project. The uncomfortable-looking ceremony exists to make the fast path safe: with this pipeline, a prompt hotfix ships in minutes; without it, the same hotfix ships in seconds and is repaid in weeks." data-zh="提示词迁移流水线。一次变更以针对仓库基线的、带编号、经评审的 diff 形式进入。它必须先通过黄金集——一套由精选输入和预期行为组成、带评分的回归测试——然后才被原子地应用到线上系统，并以作者、日期和门禁分数记入审计日志。失败的变更永远到不了线上。每条正向迁移都附带一条反向迁移，于是回滚是一条命令，而不是一个考古项目。这套看起来繁琐的仪式存在的意义，是让快车道变得安全：有了这条流水线，提示词热修几分钟就能上线；没有它，同一个热修几秒钟上线，然后用几周来偿还。">The prompt migration pipeline. A change enters as a numbered, reviewed diff, must pass the graded golden set, and is applied atomically and recorded in an audit log. Failures never reach production, and a reverse migration ships with every forward one, so rollback is a command, not an archaeology project. The ceremony makes the fast path safe: with it, a hotfix ships in minutes; without it, the same hotfix ships in seconds and is repaid in weeks.</p>
+</div>
+<h3 data-en="The golden set is the schema check" data-zh="黄金集就是 schema 检查">The golden set is the schema check</h3>
+<p data-en="A migration against a database is gated by what the schema guarantees: types, constraints, referential integrity. A migration against a prompt has no such machinery for free — it must be built, and the built artifact is the golden set: a curated corpus of real inputs paired with expected behaviors, run against the new prompt before it ships. The curation matters more than the size. Fifty cases chosen to cover the behavior surface — the common path, the known edge cases, the cases that previous regressions came from — outperform five thousand scraped samples, because the set's job is not to measure average quality but to catch distributional shifts: the clarifying question that stopped being asked, the tool that stopped being preferred, the refusal that started firing on inputs it used to accept. The expectations should be graded where possible and eyeballed where not, but even eyeballing through a diff view — old behavior beside new behavior — beats the console paste, because it makes the redistribution visible. And the golden set compounds: every regression that escapes to production becomes a new case in it, which is the only version of 'never again' that actually holds." data-zh="针对数据库的迁移由 schema 保证把关：类型、约束、引用完整性。针对提示词的迁移没有免费送来的这套机制——它必须被亲手建造，而建出来的工件就是黄金集：一个精选的真实输入语料库，每个输入配上预期行为，在提示词上线前对新版本运行。精选比规模重要得多。五十个覆盖行为面的 case——常见路径、已知的边缘情况、以前出过回归的那些情况——胜过五千个抓来的样本，因为这个集合的任务不是测量平均质量，而是捕捉分布偏移：那个不再被问起的澄清性问题、那个不再被优先选择的工具、那个开始对以前照单全收的输入触发的拒绝。预期行为能打分就打分，不能打分至少目测——但即便是目测，用 diff 视图（旧行为与新行为并排）也完胜控制台粘贴，因为它让重新分布显形。而且黄金集会复利：每一个逃到线上的回归都变成集合里的新 case，这是唯一一种真正守得住的「下不为例」。">A database migration is gated by schema guarantees: types, constraints, integrity. A prompt migration must build its own gate — the golden set: a curated corpus of real inputs paired with expected behaviors. Curation beats size: fifty cases covering the behavior surface outperform five thousand scraped samples, because the job is not to measure average quality but to catch distributional shifts. And the set compounds: every escaped regression becomes a new case — the only 'never again' that actually holds.</p>
+<h3 data-en="Rollback is what makes speed honest" data-zh="回滚才让速度诚实">Rollback is what makes speed honest</h3>
+<p data-en="The objection to all of this is always speed: prompt iteration is the fastest lever in the system, and gating it feels like paying tolls on the only highway worth driving. The objection has the economics backwards. The reason database teams can ship schema changes quickly is not that they tolerate risk — it is that every migration is reversible in a known, bounded time. Reversibility is precisely what converts speed from a loan into an asset. A team that can revert a prompt in thirty seconds will try bolder changes than a team whose only rollback is remembering what the field said last Tuesday, because the cost of being wrong is capped. The reverse migration deserves the same care as the forward one: it is generated from the same diff, gated by the same golden set — run backwards, expecting the old behaviors — and rehearsed, not assumed. The teams that iterate on prompts fastest in practice are almost never the ones with the loosest process. They are the ones whose process makes every change addressable, testable, and reversible, which means the hundredth experiment costs the same as the first. Discipline is not the tax on iteration. Discipline is the thing that keeps iteration from getting more expensive every week, which is what actually kills it." data-zh="对这一切的反对意见永远是速度：提示词迭代是整个系统里最快的杠杆，给它设门禁就像在唯一值得开的那条高速上设收费站。这个反对意见把经济账算反了。数据库团队之所以能把 schema 变更交付得很快，不是因为他们容忍风险——而是因为每条迁移都能够在已知、有界的时间内回退。可逆性恰恰是把速度从贷款变成资产的东西。一个能在三十秒内回滚提示词的团队，会做出比「唯一回滚手段是回忆上周二那个输入框里写的是什么」的团队更大胆的尝试，因为犯错的成本被封顶了。反向迁移值得和正向迁移同样的用心：它从同一个 diff 生成，由同一个黄金集把关——反向运行，预期旧行为——并且要演练，而不是想当然。实践中提示词迭代最快的团队，几乎从来不是流程最松的团队。而是那些流程让每一次变更都可寻址、可测试、可回退的团队——于是第一百次实验和第一次一样便宜。纪律不是对迭代收的税。纪律是防止迭代每周变得更贵的东西，而那个才是真正杀死迭代的东西。">The objection is always speed: prompt iteration is the fastest lever, and gating it feels like tolls on the only highway worth driving. The economics are backwards. Database teams ship schema changes quickly not because they tolerate risk, but because every migration is reversible in bounded time — and reversibility converts speed from a loan into an asset. A team that can revert a prompt in thirty seconds tries bolder changes than one whose rollback is remembering last Tuesday's field. The teams that iterate fastest are almost never the loosest ones.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP4" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="EXPLAINABLE BEHAVIOR: TWO PROMPT HISTORIES" data-zh="可解释的行为：两段提示词历史" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">EXPLAINABLE BEHAVIOR: TWO PROMPT HISTORIES</text>
+<!-- axes -->
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="90" y1="50" y2="250"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.2" x1="90" x2="570" y1="250" y2="250"></line>
+<text data-en="distance from intended behavior" data-zh="偏离预期行为的程度" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="52" y="150" transform="rotate(-90 52 150)">distance from intended behavior</text>
+<text data-en="time →" data-zh="时间 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="330" y="272">time →</text>
+<!-- unversioned drift -->
+<path d="M92 88 C130 84 150 120 180 150 C230 200 260 180 300 140 C330 110 350 170 390 200 C440 236 500 210 568 190" fill="none" stroke="var(--accent-3)" stroke-width="2.2"></path>
+<text data-en="console edits: drift accumulates invisibly" data-zh="控制台编辑：漂移在无形中累积" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle" x="330" y="90">console edits: drift accumulates invisibly</text>
+<!-- versioned steps -->
+<path d="M92 130 L170 130 L170 120 L250 120 L250 96 L330 96 L330 92 L410 92 L410 84 L568 84" fill="none" stroke="var(--accent)" stroke-width="2.4"></path>
+<text data-en="migrations: every step is gated and labeled" data-zh="迁移：每一步都有门禁、有标签" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="800" text-anchor="middle" x="330" y="118">migrations: every step is gated and labeled</text>
+<!-- version markers -->
+<circle cx="170" cy="120" fill="var(--accent)" r="4"></circle>
+<circle cx="250" cy="96" fill="var(--accent)" r="4"></circle>
+<circle cx="330" cy="92" fill="var(--accent)" r="4"></circle>
+<circle cx="410" cy="84" fill="var(--accent)" r="4"></circle>
+<text data-en="v13  v14  v15  v16  v17" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" x="330" y="60">v13  v14  v15  v16  v17</text>
+<text data-en="each step is an address — any change in behavior traces to one numbered diff" data-zh="每一步都是一个地址——任何行为变化都能追溯到某个带编号的 diff" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="310" y="296">each step is an address — any change in behavior traces to one numbered diff</text>
+</svg>
+<p class="diagram-caption" data-en="Behavior over time under two prompt histories. With console edits, behavior wanders: each unrecorded change nudges the distribution somewhere, nothing is anchored, and the distance from intended behavior is only ever discovered by users. With migrations, behavior moves in labeled steps — each one gated by the golden set, recorded with author and score, and reversible. The two lines can even pass through the same points; the difference is that on the migration line, every point has an address, so a regression is a lookup, not a mystery. Teams do not need the drift line to be low; they need it to be explainable — and only one of these lines is." data-zh="两种提示词历史下的行为随时间变化。控制台编辑下，行为游走：每一次未被记录的变更都把分布推往某处，没有任何锚点，偏离预期行为的距离永远只能由用户来发现。迁移模式下，行为以带标签的步进移动——每一步都经过黄金集把关、记录了作者和分数、并且可回退。两条线甚至可能经过同样的点；区别在于迁移线上每个点都有地址，于是一次回归是一次查询，而不是一个悬案。团队需要的不是漂移线低；团队需要的是它可解释——而这两条线里只有一条做得到。">Behavior over time under two prompt histories. Console edits wander: nothing is anchored, and drift is discovered by users. Migrations move in labeled steps — gated, recorded, reversible. The two lines can even pass through the same points; the difference is that on the migration line every point has an address, so a regression is a lookup, not a mystery.</p>
+</div>
+<p data-en="The uncomfortable summary: the prompt is the highest-leverage source file in an agentic system, and it is routinely the least-governed artifact in the same system. That mismatch does not show up on any dashboard until the day a regression has no explanation and the fix has no history. The repair is not more care or better memory — it is borrowing a pattern with forty years of load-testing behind it: migrations, gates, audit trails, reverse paths. Every prompt change becomes addressable, testable, and reversible, and the side effect is counterintuitive but reliable: iteration gets faster, because experiments stop accumulating hidden debt. The teams that paste paragraphs into consoles are not moving quickly. They are borrowing speed — and the interest compounds in exactly the place nobody is watching: the behavior of every request the system will ever serve." data-zh="不太好听的总结：提示词是智能体系统里杠杆最大的源文件，却常常是同一个系统里治理得最差的工件。这种错配在任何仪表盘上都看不出来——直到某一天，一个回归无法解释，一个修复没有历史。修复方式不是更小心或更好的记性——而是借用一个经过四十年负载检验的模式：迁移、门禁、审计轨迹、反向路径。于是每一次提示词变更都变得可寻址、可测试、可回退，而副作用反直觉但可靠：迭代反而变快了，因为实验不再累积隐性债务。那些往控制台里粘贴段落的团队并不是动作快。他们是在借用速度——而利息恰恰在没人盯着的地方复利增长：这个系统未来要服务的每一个请求的行为。">The prompt is the highest-leverage source file in an agentic system and routinely the least-governed artifact in it. The repair is not more care — it is borrowing a pattern with forty years of load-testing behind it: migrations, gates, audit trails, reverse paths. The side effect is counterintuitive but reliable: iteration gets faster, because experiments stop accumulating hidden debt. Pasting paragraphs into consoles is not speed. It is borrowed speed — and the interest compounds exactly where nobody is watching.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
