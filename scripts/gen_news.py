@@ -59,12 +59,58 @@ def extract_tweet_id(url):
     return match.group(1) if match else None
 
 
-def fetch_tweet_data(tweet_id):
-    """Fetch structured tweet data from Twitter's syndication API."""
-    url = f"https://cdn.syndication.twimg.com/tweet-result?id={tweet_id}&token=a"
+def _fetch_fxtwitter(tweet_id):
+    """Fetch tweet data via the public fxtwitter API and map it into the
+    syndication-style structure the card generator expects.
+    Used as a fallback when the syndication endpoint is unavailable (403)."""
+    url = f"https://api.fxtwitter.com/status/{tweet_id}"
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(req, timeout=10) as resp:
-        return json.loads(resp.read())
+        d = json.loads(resp.read())["tweet"]
+
+    # fxtwitter: "Fri Dec 18 17:59:56 +0000 2026" -> ISO "2026-12-18T17:59:56Z"
+    iso = ""
+    try:
+        iso = datetime.strptime(d.get("created_at", ""), "%a %b %d %H:%M:%S %z %Y").isoformat()
+        iso = iso.replace("+00:00", "Z")
+    except ValueError:
+        pass
+
+    author = d.get("author", {})
+    media = d.get("media", {}) or {}
+    photos = [{"url": p.get("url", "")} for p in (media.get("photos") or [])]
+    videos = media.get("videos") or []
+    video = {"poster": videos[0].get("thumbnail_url", "")} if videos else {}
+
+    return {
+        "id_str": str(d.get("id", tweet_id)),
+        "text": d.get("text", ""),
+        "created_at": iso,
+        "favorite_count": d.get("likes", 0),
+        "reply_count": d.get("replies", 0),
+        "retweet_count": d.get("retweets", 0),
+        "user": {
+            "name": author.get("name", ""),
+            "screen_name": author.get("screen_name", ""),
+            "profile_image_url_https": author.get("avatar_url", ""),
+            "is_blue_verified": bool(author.get("verification")),
+        },
+        "photos": photos,
+        "video": video,
+    }
+
+
+def fetch_tweet_data(tweet_id):
+    """Fetch structured tweet data — Twitter syndication API first,
+    fxtwitter mirror as fallback."""
+    url = f"https://cdn.syndication.twimg.com/tweet-result?id={tweet_id}&token=a"
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return json.loads(resp.read())
+    except Exception as e:
+        print(f"  syndication failed for {tweet_id} ({e}); falling back to fxtwitter", file=sys.stderr)
+    return _fetch_fxtwitter(tweet_id)
 
 
 def format_count(n):
