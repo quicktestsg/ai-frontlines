@@ -1,6 +1,30 @@
 {
   "tweets": [
     {
+      "id": "2134118897267728668",
+      "url": "https://x.com/Sam_McCandlish/status/2134118897267728668",
+      "label": "Anthropic",
+      "color": "#D4A574",
+      "fetched_at": "2026-12-20T08:04:58.124019+00:00",
+      "translation_zh": "Anthropic 扩大 Claude 在 AI 研究上的安全限制：从下一代 Opus 模型起将直接拦截 LLM 预训练相关研究，被拦截的请求会自动回退到旧版模型；自 Fable 5.2 起也通过训练调整放缓公开模型在 LLM 研究上的能力增长，使其不会显著超越 Opus 5.5。公司同时宣布将下一次大模型预训练至少推迟六周。",
+      "tweet_data": {
+        "id_str": "2134118897267728668",
+        "text": "We’re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we’ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier Claude model automatically in our apps. API developers can opt in to that fallback. Since Fable 5.2, we’ve also made training changes that slow how quickly our publicly released models improve at LLM research.\n\nBoth measures are designed to keep these models from advancing substantially beyond the capabilities of Opus 5.5 in this area.\n\nI don’t take this decision lightly, and I know it won’t be popular. Some legitimate research will be blocked, and sometimes unrelated work, too. We’re working hard to make these blocks more accurate over time and reduce false positives. But the pace of AI development is accelerating, and I think that requires us to act.\n\nIn particular, models are getting increasingly capable at discovering compute multipliers: algorithms that allow developers to build even more powerful models with the same amount of compute.\n\nIf compute multipliers became trivial to discover, the risks of powerful AI would spread fast.  I don’t want Claude to help build dangerous models without safeguards that others could use to build bioweapons or launch cyberattacks. I don’t want Claude to feed an intelligence explosion that humans can’t control, or help authoritarian governments close the gap with democracies.\n\nTo be clear, we aren’t blocking all AI research. Everyday coding isn’t targeted, and neither is non-LLM machine learning in areas like finance, recommendation systems, or fraud prevention.\n\nOur own research models don’t have these limits. The same risks apply to us, but when our models help us find a compute multiplier, we do our best to guard it, test what we build with it, and slow down when we need to. When a released model helps someone else find one, we can't do any of that.\n\nIn parallel, we’re taking steps to manage our own risks, delaying our next major pretraining run by at least six weeks, testing a two-week waiting period before we use our next frontier models on capabilities work, and embedding external evaluators to help assess our safety and security. We would prefer that steps like these are backed by laws that apply to every frontier developer, including us.\n\nI want Claude to keep getting more useful, and I also want AI development to move at a pace that AI safety can keep up with. This is our attempt to do both. I think the risks of accelerating AI development will be much lower if each developer tackles these concerns head-on. I’ve set out more of my thinking here: https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "created_at": "2026-12-19T02:49:29Z",
+        "favorite_count": 12438,
+        "reply_count": 9665,
+        "retweet_count": 1992,
+        "user": {
+          "name": "Sam McCandlish",
+          "screen_name": "Sam_McCandlish",
+          "profile_image_url_https": "https://pbs.twimg.com/profile_images/2118416035359641600/XUNoqiP-_200x200.jpg",
+          "is_blue_verified": true
+        },
+        "photos": [],
+        "video": {}
+      }
+    },
+    {
       "id": "2133985631860846733",
       "url": "https://x.com/AnthropicAI/status/2133985631860846733",
       "label": "Anthropic",
