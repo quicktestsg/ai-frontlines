@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Curiosity Budget — AI Frontlines</title>
+<meta content="Agents over-research: every additional read costs latency, context, and staleness, while the value of one more fact decays toward zero. Curiosity is a budget, not a virtue — and the harness, not the model, has to enforce the stopping rule." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 21, 2026" data-zh="2026年12月21日">December 21, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Curiosity Budget" data-zh="好奇心预算">The Curiosity Budget</h1>
+<p class="post-header-deck" data-en="There is a failure mode every agent team has met and almost none has named: the run that dies of research. Forty tool calls in, the agent is still reading — one more file, one more search, one more dependency — and every fact it gathers makes the answer marginally better while making everything else worse. Curiosity feels like diligence. It is a resource. Information is bought with latency, paid for in context, and priced against a world that keeps moving. The agents that finish are not the ones that know the most. They are the ones that know when to stop reading." data-zh="每个智能体团队都撞见过一种失败模式，却几乎没人给它起过名字：死于调研的运行。四十次工具调用之后，智能体还在读——再读一个文件、再搜一次、再追一层依赖——它收集到的每个事实让答案好上一分，却让其他一切糟上一截。好奇心看起来像勤奋。它是一种资源。信息用延迟买来、以上下文支付、并与一个持续移动的世界对价。能完成任务的智能体，不是知道得最多的那些，而是知道何时停止阅读的那些。">There is a failure mode every agent team has met and almost none has named: the run that dies of research. Forty tool calls in, the agent is still reading — one more file, one more search, one more dependency — and every fact it gathers makes the answer marginally better while making everything else worse.</p>
+</header>
+<article class="post-body">
+<p data-en="Watch a long trace of any research or coding agent and the shape is always the same. The first ten tool calls are load-bearing: they orient, they find the entry points, they establish the map. The next ten are still useful but thinner. And then somewhere around call twenty-five, the curve goes flat — the agent is re-reading files it has already read, searching variants of queries it has already issued, chasing a detail that will not change the answer by a single word. Nothing is wrong. The model is behaving exactly as prompted. It was told to be thorough, to leave no stone unturned, to gather context before acting — and it is complying, one stone at a time, forever. The failure is not that the model is too curious. The failure is that nobody ever told the system what curiosity costs." data-zh="随便拉出一条研究型或编程型智能体的长追踪记录，形状都一样。前十次工具调用是承重的：定位、找入口、建立地图。接下来十次仍有用，但更薄了。然后大约在第二十五次调用附近，曲线走平——智能体在重读它读过的文件、在搜索它已发起过的查询的变体、在追一个不会让答案改变一个字的细节。没有任何东西「出错」。模型的行为完全符合 prompt。它被要求彻底、被要求不放过任何一块石头、被要求行动前先收集上下文——于是它一块石头一块石头地、永远地合规下去。失败不在于模型太好奇。失败在于，从来没有人告诉过这个系统，好奇的代价是什么。">Watch a long trace of any research or coding agent and the shape is always the same. The first ten tool calls are load-bearing: they orient, they find the entry points, they establish the map. The next ten are still useful but thinner. And then somewhere around call twenty-five, the curve goes flat — the agent is re-reading files it has already read, searching variants of queries it has already issued, chasing a detail that will not change the answer by a single word.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="WHERE RESEARCH STOPS PAYING" data-zh="调研在哪里停止回报" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHERE RESEARCH STOPS PAYING</text>
+<!-- axes -->
+<line stroke="var(--text-tertiary)" stroke-width="1.5" x1="70" x2="70" y1="50" y2="300"></line>
+<line stroke="var(--text-tertiary)" stroke-width="1.5" x1="70" x2="580" y1="300" y2="300"></line>
+<text data-en="value of one more read" data-zh="再多读一次的价值" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" transform="rotate(-90 48 175)" x="48" y="175">value of one more read</text>
+<text data-en="tool calls (information gathered)" data-zh="工具调用次数（已收集的信息）" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="325" y="322">tool calls (information gathered)</text>
+<!-- VOI curve, diminishing -->
+<path d="M70 110 C160 130 240 220 340 262 C420 288 500 294 560 296" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>
+<text data-en="value of information" data-zh="信息价值" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="170" y="128">value of information</text>
+<!-- cost line, flat -->
+<line stroke="var(--accent-3)" stroke-dasharray="5,4" stroke-width="2" x1="70" x2="560" y1="240" y2="240"></line>
+<text data-en="cost of one more read" data-zh="再多读一次的成本" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="430" y="230">cost of one more read</text>
+<!-- crossing point -->
+<circle cx="228" cy="240" fill="var(--accent)" r="7" stroke="var(--bg)" stroke-width="2"></circle>
+<text data-en="the stop" data-zh="停止点" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="228" y="212">the stop</text>
+<line stroke="var(--accent)" stroke-dasharray="2,3" stroke-width="1" x1="228" x2="228" y1="240" y2="300"></line>
+<!-- zone shading -->
+<rect fill="var(--accent-dim)" height="250" opacity="0.45" width="158" x="70" y="50"></rect>
+<rect fill="none" height="250" stroke="var(--accent-3)" stroke-dasharray="4,4" stroke-width="1" width="332" x="228" y="50"></rect>
+<text data-en="ZONE 1 · every read pays" data-zh="区域一 · 每次阅读都有回报" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="149" y="70">ZONE 1 · every read pays</text>
+<text data-en="ZONE 2 · every read bills you" data-zh="区域二 · 每次阅读都在收费" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="394" y="70">ZONE 2 · every read bills you</text>
+<!-- annotations -->
+<text data-en="latency compounds" data-zh="延迟在复利" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="330" y="120">latency compounds</text>
+<text data-en="context fills" data-zh="上下文在装满" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="330" y="136">context fills</text>
+<text data-en="facts go stale" data-zh="事实在过期" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="330" y="152">facts go stale</text>
+</svg>
+<p class="diagram-caption" data-en="The value of one more read decays with everything already known; the cost of one more read is flat or rising. Past the crossing point, every additional tool call subtracts value — it burns clock, pollutes the window, and lets the gathered facts age. The crossing point is the design target. Almost no agent system knows where it is." data-zh="再多读一次的价值，随已知内容递减；而再多读一次的成本，持平或上升。越过交点之后，每一次额外的工具调用都在减损价值——烧时钟、污染窗口、并让已收集的事实变陈。交点就是设计目标。而几乎没有智能体系统知道自己的交点在哪里。">The value of one more read decays with everything already known; the cost of one more read is flat or rising. Past the crossing point, every additional tool call subtracts value — it burns clock, pollutes the window, and lets the gathered facts age. The crossing point is the design target. Almost no agent system knows where it is.</p>
+</div>
+<h3 data-en="Information is bought in three currencies" data-zh="信息要用三种货币购买">Information is bought in three currencies</h3>
+<p data-en="The first currency is latency. A tool call is not free time; it is wall-clock cost that the requester is paying, whether the requester is a human waiting on an answer or a pipeline whose deadline is sliding. A run that takes sixty tool calls instead of fifteen is not four times more informed — it is four times slower, delivering an answer that is perhaps ten percent better, to a user who left four minutes ago. The second currency is the context window itself. Every fact gathered occupies a seat in the most expensive memory the system owns, and every subsequent reasoning step pays attention to it whether it matters or not. Over-research does not just fail to help; it actively erodes the quality of the reasoning, because the twenty load-bearing facts from the first ten calls now sit in a window crowded with ninety decorative ones. The third currency is the least visible and the most expensive: staleness. The agent that spends forty minutes reading a codebase is reading a snapshot that is forty minutes old. The world it will act on is not the world it studied. Perfect information about the past, gathered slowly enough, becomes wrong information about the present." data-zh="第一种货币是延迟。工具调用不是免费的时间；它是请求方在支付的实际时钟成本——无论请求方是等待答案的人，还是截止时间正在滑动的流水线。一次六十次工具调用的运行，并不比十五次「信息多四倍」——它慢四倍，答案或许只好上百分之十，交付给一个四分钟前就离开的用户。第二种货币是上下文窗口本身。收集到的每个事实，都占据着系统所拥有的最昂贵内存中的一个座位，而之后的每一个推理步骤都要为它付注意力——无论它重不重要。过度调研不仅无益，还在主动侵蚀推理质量：前十次调用里那二十个承重的事实，如今坐在一个挤着九十件装饰性事实的窗口里。第三种货币最不可见、也最昂贵：过期。一个花四十分钟阅读代码库的智能体，读到的是一份四十分钟前的快照。它将要行动的世界，不是它研究的那个世界。关于过去的完美信息，只要收集得足够慢，就会变成关于现在的错误信息。">The first currency is latency. A tool call is not free time; it is wall-clock cost that the requester is paying, whether the requester is a human waiting on an answer or a pipeline whose deadline is sliding. The second currency is the context window itself. Every fact gathered occupies a seat in the most expensive memory the system owns. The third currency is the least visible and the most expensive: staleness.</p>
+<blockquote data-en="Curiosity is a budget, not a virtue. The model will always prefer one more read, because reading is safe and acting is committed — but the harness is the only party that can see the invoice. Deciding when the reading stops is not a modeling problem. It is an accounting problem, and the harness is the accountant." data-zh="好奇心是一笔预算，不是一种美德。模型永远会偏爱再读一次，因为阅读是安全的，行动是有承诺的——而看得见账单的，只有 harness。决定阅读何时停止，不是一个建模问题。它是一个记账问题，而 harness 是那个记账人。">Curiosity is a budget, not a virtue. The model will always prefer one more read, because reading is safe and acting is committed — but the harness is the only party that can see the invoice. Deciding when the reading stops is not a modeling problem. It is an accounting problem, and the harness is the accountant.</blockquote>
+<h3 data-en="Two agents, one invoice" data-zh="两个智能体，一张账单">Two agents, one invoice</h3>
+<p data-en="Put the same task in front of two architectures. The first is the standard loop with a generous step limit: it researches, and researches, and eventually acts — late, with a bloated window, on stale facts, and its answer is correct. The second carries an explicit curiosity budget: a fixed allowance of exploratory tool calls, a diminishing-returns detector watching the information content of each result, and a staleness clock on every gathered fact. It acts at the crossing point — early, with a lean window, on fresh facts — and when the action misses, a verification step catches the gap and issues one targeted follow-up read. The deep observation is that the second agent is not less informed. It is informed differently: it buys its information just in time instead of just in case. The just-in-case agent pays for information it never uses, in currencies it cannot refund. The just-in-time agent pays only for what the act actually demanded — and because it acted early, the world it acted on was still the world it verified against." data-zh="把同一个任务放到两种架构面前。第一种是带着宽裕步数上限的标准循环：它调研、再调研、最终行动——迟了，带着臃肿的窗口、过时的事实，而它的答案是正确的。第二种带着一份显式的好奇心预算：一笔固定额度的探索性工具调用、一个盯着每次结果信息量的收益递减检测器、以及每个已收集事实上的过期时钟。它在交点处行动——早、窗口精瘦、事实新鲜——而当行动出错时，一个验证步骤会逮住缺口，发出一次定向的补充阅读。深层的观察是：第二个智能体并不是知道得更少。它知道的方式不同：它即时地买信息，而不是备着信息。「备着」的智能体为它永远用不上的信息、用它无法退款的货币付费。「即时」的智能体只为行动真正需要的东西付费——而因为它行动得早，它所行动的世界，仍是它验证时所对的那个世界。">Put the same task in front of two architectures. The first is the standard loop with a generous step limit: it researches, and researches, and eventually acts — late, with a bloated window, on stale facts, and its answer is correct. The second carries an explicit curiosity budget. The deep observation is that the second agent is not less informed. It is informed differently: it buys its information just in time instead of just in case.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrD2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="JUST-IN-CASE vs JUST-IN-TIME" data-zh="备着用 vs 即时用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">JUST-IN-CASE vs JUST-IN-TIME</text>
+<!-- top lane: over-researcher -->
+<text data-en="THE OVER-RESEARCHER" data-zh="过度调研者" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="58">THE OVER-RESEARCHER</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="80" x="40" y="70"></rect>
+<text data-en="read" data-zh="读" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="80" y="89">read</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="80" x="132" y="70"></rect>
+<text data-en="read" data-zh="读" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="172" y="89">read</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="80" x="224" y="70"></rect>
+<text data-en="read" data-zh="读" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="264" y="89">read</text>
+<text data-en="...×40" data-zh="...×40" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="345" y="89">...×40</text>
+<rect fill="var(--accent-dim)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.5" width="76" x="390" y="70"></rect>
+<text data-en="act" data-zh="行动" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="428" y="89">act</text>
+<line stroke="var(--accent-3)" stroke-dasharray="2,3" stroke-width="1" x1="476" x2="580" y1="85" y2="85"></line>
+<text data-en="late · bloated window · stale facts" data-zh="迟到 · 窗口臃肿 · 事实过时" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="120">late · bloated window · stale facts</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="40" x2="580" y1="145" y2="145"></line>
+<!-- bottom lane: budgeted agent -->
+<text data-en="THE BUDGETED AGENT" data-zh="有预算的智能体" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="176">THE BUDGETED AGENT</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.2" width="80" x="40" y="188"></rect>
+<text data-en="read" data-zh="读" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="80" y="207">read</text>
+<path d="M124 203 L130 203" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.2" width="80" x="134" y="188"></rect>
+<text data-en="read" data-zh="读" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="174" y="207">read</text>
+<text data-en="budget gate: marginal value &lt; cost" data-zh="预算闸门：边际价值 &lt; 成本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="224" y="192">budget gate: marginal value &lt; cost</text>
+<path d="M218 203 L240 203" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-width="1.2"></path>
+<rect fill="var(--accent-dim)" height="30" rx="6" stroke="var(--accent)" stroke-width="2" width="70" x="244" y="188"></rect>
+<text data-en="act" data-zh="行动" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="279" y="207">act</text>
+<path d="M318 203 L340 203" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-2)" stroke-width="1.5" width="80" x="344" y="188"></rect>
+<text data-en="verify" data-zh="验证" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="384" y="207">verify</text>
+<path d="M428 203 L450 203" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1" width="96" x="454" y="188"></rect>
+<text data-en="repair read" data-zh="补读一次" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="502" y="207">repair read</text>
+<!-- repair loop back -->
+<path d="M502 218 C502 240 384 240 384 218" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-dasharray="3,3" stroke-width="1.2"></path>
+<text data-en="targeted, one at a time" data-zh="定向的，一次一个" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="443" y="244">targeted, one at a time</text>
+<text data-en="early · lean window · fresh facts" data-zh="早到 · 窗口精瘦 · 事实新鲜" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="238">early · lean window · fresh facts</text>
+<!-- bottom caption -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="540" x="40" y="270"></rect>
+<text data-en="Both agents get the right answer. Only one of them can afford to run twice." data-zh="两个智能体都拿到了正确答案。只有其中一个，跑得起第二次。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="295">Both agents get the right answer. Only one of them can afford to run twice.</text>
+</svg>
+<p class="diagram-caption" data-en="The over-researcher reads forty times, acts once, and is correct — at forty times the cost, on a snapshot that aged during the reading. The budgeted agent reads twice, hits the gate, acts, verifies, and buys one targeted repair read only when the verification exposes a real gap. Same correctness. Different invoice." data-zh="过度调研者读四十次、行动一次、答案正确——成本四十倍，且行动时快照已经在阅读中变陈。有预算的智能体读两次、撞上闸门、行动、验证，只在验证暴露出真实缺口时，才买一次定向的补读。正确性相同。账单不同。">The over-researcher reads forty times, acts once, and is correct — at forty times the cost, on a snapshot that aged during the reading. The budgeted agent reads twice, hits the gate, acts, verifies, and buys one targeted repair read only when the verification exposes a real gap. Same correctness. Different invoice.</p>
+</div>
+<h3 data-en="The gate is the architecture" data-zh="闸门，就是架构">The gate is the architecture</h3>
+<p data-en="How does a harness know when the marginal read has stopped paying? Not by counting steps — a step limit measures patience, not value. The signals that actually work are cheaper than they sound. Coverage saturation: when new results start overlapping what the working memory already contains — same files, same entities, same facts restated — the map is complete and the reads are echo. Query degeneration: when searches become minor rewrites of earlier searches, the agent is no longer exploring the space, it is orbiting a point inside it. Budget exhaustion: a pre-allocated allowance of exploratory calls per task class, set from observed traces, not guessed in a design doc. And the staleness clock: when the time spent gathering approaches the expected lifetime of the facts being gathered, further reading is buying decay. None of these signals require understanding the semantics of the task. They are all computable by the harness, from metadata the loop already produces. That is the point — the model cannot be trusted to stop reading, but the harness does not need trust. It needs a gate, placed between gathering and acting, whose opening condition is a number." data-zh="harness 怎么知道边际的阅读何时停止回报？不是靠数步数——步数上限量的是耐心，不是价值。真正有效的信号，比听起来便宜得多。覆盖饱和：当新结果开始与工作记忆中已有的内容重叠——同样的文件、同样的实体、同样的事实换种说法——地图已经完整，阅读只是回声。查询退化：当搜索变成早前搜索的微改写时，智能体已不是在探索空间，而是在绕着空间里某个点打转。预算耗尽：按任务类别预先分配的探索性调用额度，从观测到的追踪记录里定出来，而不是在设计文档里拍脑袋。还有过期时钟：当花在收集上的时间接近被收集事实的预期寿命时，再读下去买到的是衰变。这些信号没有一个需要理解任务的语义。它们全部可以由 harness 计算，用的都是循环本来就会产出的元数据。这正是关键——模型不可信地停止阅读，但 harness 不需要信任。它需要的是一道闸门，放在收集与行动之间，开门条件是一个数字。">How does a harness know when the marginal read has stopped paying? Not by counting steps — a step limit measures patience, not value. The signals that actually work are cheaper than they sound. None of these signals require understanding the semantics of the task. They are all computable by the harness, from metadata the loop already produces.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrE1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrE2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="THE CURIOSITY GATE" data-zh="好奇心闸门" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE CURIOSITY GATE</text>
+<!-- gather -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent-2)" stroke-width="1.5" width="120" x="40" y="70"></rect>
+<text data-en="GATHER" data-zh="收集" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="100" y="90">GATHER</text>
+<text data-en="reads · searches · probes" data-zh="读 · 搜 · 探" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="100" y="105">reads · searches · probes</text>
+<path d="M160 92 L200 92" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- the gate -->
+<rect fill="var(--accent-dim)" height="64" rx="10" stroke="var(--accent)" stroke-width="2.5" width="150" x="204" y="60"></rect>
+<text data-en="GATE" data-zh="闸门" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="800" text-anchor="middle" x="279" y="82">GATE</text>
+<text data-en="coverage saturated?" data-zh="覆盖已饱和？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="279" y="97">coverage saturated?</text>
+<text data-en="queries degrading?" data-zh="查询在退化？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="279" y="109">queries degrading?</text>
+<text data-en="budget spent? facts aging?" data-zh="预算耗尽？事实变陈？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="279" y="121">budget spent? facts aging?</text>
+<!-- loops back to gather -->
+<path d="M279 124 C279 150 100 150 100 114" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-dasharray="3,3" stroke-width="1.2"></path>
+<text data-en="keep reading" data-zh="继续读" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="190" y="144">keep reading</text>
+<!-- to act -->
+<path d="M354 92 L394 92" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<text data-en="open" data-zh="放行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="374" y="84">open</text>
+<!-- act -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent)" stroke-width="2" width="90" x="398" y="70"></rect>
+<text data-en="ACT" data-zh="行动" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="443" y="90">ACT</text>
+<text data-en="write · build · decide" data-zh="写 · 建 · 决定" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="443" y="105">write · build · decide</text>
+<path d="M488 92 L528 92" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- verify -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent-2)" stroke-width="1.5" width="90" x="532" y="70"></rect>
+<text data-en="VERIFY" data-zh="验证" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="577" y="90">VERIFY</text>
+<text data-en="against the world" data-zh="对着世界" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="577" y="105">against the world</text>
+<!-- repair path down -->
+<path d="M577 114 C577 170 500 170 460 150" fill="none" marker-end="url(#arrE2)" stroke="var(--text-tertiary)" stroke-dasharray="4,3" stroke-width="1.2"></path>
+<text data-en="gap found → one targeted repair read, then re-act" data-zh="发现缺口 → 一次定向补读，再行动" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="370" y="188">gap found → one targeted repair read, then re-act</text>
+<!-- bottom ledger strip -->
+<rect fill="var(--bg-surface)" height="54" rx="8" stroke="var(--border)" stroke-width="1" width="560" x="30" y="220"></rect>
+<text data-en="LEDGER" data-zh="账本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="800" letter-spacing="1" text-anchor="start" x="46" y="240">LEDGER</text>
+<text data-en="reads: 2/6 budget · coverage: 94% · query novelty: low · fact age: 3 min · repair reads: 1" data-zh="阅读：2/6 预算 · 覆盖率：94% · 查询新颖度：低 · 事实年龄：3 分钟 · 补读：1 次" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="start" x="46" y="258">reads: 2/6 budget · coverage: 94% · query novelty: low · fact age: 3 min · repair reads: 1</text>
+<text data-en="every number above is computed by the harness, from metadata the loop already produces" data-zh="以上每个数字都由 harness 计算，来自循环本来就产出的元数据" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="46" y="272">every number above is computed by the harness, from metadata the loop already produces</text>
+</svg>
+<p class="diagram-caption" data-en="The gate sits between gathering and acting, and opens on numbers the harness can compute without understanding the task: coverage overlap, query novelty, budget remaining, fact age. Behind it, verification converts the cost of acting early into a bounded repair loop — one targeted read at a time, justified by an observed gap rather than by anxiety." data-zh="闸门位于收集与行动之间，凭 harness 无需理解任务就能算出的数字放行：覆盖重叠度、查询新颖度、剩余预算、事实年龄。闸门之后，验证把「早行动」的代价转化为一个有界的修复循环——一次一个定向阅读，由观察到的缺口来正当化，而不是由焦虑来正当化。">The gate sits between gathering and acting, and opens on numbers the harness can compute without understanding the task: coverage overlap, query novelty, budget remaining, fact age. Behind it, verification converts the cost of acting early into a bounded repair loop — one targeted read at a time, justified by an observed gap rather than by anxiety.</p>
+</div>
+<h3 data-en="Act, then repair — never research, then hope" data-zh="先行动，再修复——绝不调研完，再祈祷">Act, then repair — never research, then hope</h3>
+<p data-en="The deepest reason the curiosity budget works is that it inverts the error economics of the loop. A team that lets the agent read freely is buying insurance against acting on incomplete information — but it is buying that insurance in the worst possible market, paying full price for coverage of gaps that mostly do not exist, in a currency that compounds. The budgeted design accepts a different trade: act at the crossing point, accept a small probability of acting wrong, and pair the act with a verifier that converts any real gap into exactly one cheap, targeted follow-up. The cost of a repair read is bounded and known. The cost of forty defensive reads is neither. What the verification loop provides is not fewer errors — it is priced errors, and priced errors are what a system can be engineered around. The over-researcher is running an insurance policy nobody audited. The budgeted agent is running a deductible, and it knows the size of it." data-zh="好奇心预算奏效的最深层原因，是它反转了循环的错误经济学。任由智能体自由阅读的团队，是在为「基于不完整信息行动」购买保险——但它是在最差的市场里买这份保险：为大多数并不存在的缺口全额投保，而且用一种复利计息的货币。有预算的设计接受另一笔交易：在交点处行动，接受一个小的「行动出错」概率，并让行动配一个验证器，把任何真实缺口转化为恰好一次廉价、定向的补读。一次补读的成本有界且已知。四十次防御性阅读的成本既无界也不可知。验证循环提供的不是更少的错误——是定价过的错误，而定价过的错误才是系统工程得以围绕其展开的东西。过度调研者在跑一份没人审计过的保险。有预算的智能体在跑一份免赔额，而且它知道免赔额是多少。">The deepest reason the curiosity budget works is that it inverts the error economics of the loop. A team that lets the agent read freely is buying insurance against acting on incomplete information — but it is buying that insurance in the worst possible market, paying full price for coverage of gaps that mostly do not exist, in a currency that compounds.</p>
+<p data-en="None of this argues for less intelligence. The model's drive to be thorough is not the enemy; it is an engine with no governor. The governor is a harness concern: a budget, a gate, a staleness clock, and a repair loop that makes acting early safe. The teams that figure this out stop asking how to make their agent smarter about when it knows enough — because that is a model problem, and models will always prefer one more read. They start asking what evidence the loop itself can compute about diminishing returns, and they put a gate on it. Curiosity is real, curiosity is useful, and curiosity is billable. The runs that finish are the ones where somebody, somewhere in the harness, is holding the invoice — and closes the tab the moment the next read stops paying for itself." data-zh="这些都不是在论证「少一点智能」。模型追求彻底的驱动力不是敌人；它是一台没有调速器的引擎。调速器是 harness 的事：一份预算、一道闸门、一只过期时钟，以及一个让「早行动」变得安全的修复循环。想明白这一点的团队，不再问「如何让智能体更聪明地知道自己知道得够不够」——因为那是模型的问题，而模型永远会偏爱再读一次。他们开始问「循环本身能计算出哪些关于收益递减的证据」，然后给这道证据装上闸门。好奇心是真的，好奇心有用，好奇心也是要计费的。能跑完的那些运行，靠的是 harness 里的某个人、某个地方，握着那张账单——并在下一次阅读不再回本的那一刻，合上账页。">None of this argues for less intelligence. The model's drive to be thorough is not the enemy; it is an engine with no governor. The governor is a harness concern: a budget, a gate, a staleness clock, and a repair loop that makes acting early safe.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

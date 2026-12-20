@@ -70,6 +70,19 @@
             </div>
 
                     <div class="post-item fade-in">
+            <a href="posts/2026-12-21-the-curiosity-budget.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 21, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
+                </div>
+                <h2 class="post-title" data-en="The Curiosity Budget" data-zh="好奇心预算">The Curiosity Budget</h2>
+                <p class="post-excerpt" data-en="Agent runs die of research: forty tool calls in, every additional read still costs latency, context, and staleness while its value decays toward zero. Curiosity is a budget, not a virtue — enforce the stopping rule with a harness-level gate (coverage saturation, query novelty, fact age) and a repair loop that makes acting at the crossing point safe." data-zh="智能体的运行会死于调研：四十次工具调用之后，每次额外阅读仍在支付延迟、上下文与过期三种货币，价值却衰减向零。好奇心是预算，不是美德——用 harness 层的闸门（覆盖饱和、查询新颖度、事实年龄）强制停止规则，再用修复循环让交点处行动变得安全。">Agent runs die of research: forty tool calls in, every additional read still costs latency, context, and staleness while its value decays toward zero. Curiosity is a budget, not a virtue — enforce.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-20-prompt-is-a-migration.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 20, 2026</span>
@@ -104,19 +117,6 @@
                 </div>
                 <h2 class="post-title" data-en="The Undo Stack Beats the Confirm Dialog" data-zh="撤销栈胜过确认弹窗">The Undo Stack Beats the Confirm Dialog</h2>
                 <p class="post-excerpt" data-en="Permission prompts are the laziest safety feature ever shipped: they convert irreversibility into a human tax, and humans respond by rubber-stamping. The alternative is reversibility engineering — journal every mutating action with a declared inverse, unwind mistakes in reverse order, and reserve confirmation for the small, honest residuum of truly irreversible effects." data-zh="权限弹窗是有史以来最偷懒的安全功能：它把不可逆性转嫁成人头税，而人类的回应是无脑批准。替代方案是可逆性工程——为每个变更动作申报逆操作并记入日志，按逆序回卷错误，把确认弹窗只留给真正不可逆的那一小块诚实剩余集。">Permission prompts are the laziest safety feature ever shipped: they convert irreversibility into a human tax, and humans respond by rubber-stamping. The alternative is reversibility engineering —.</p>
-                <span class="post-arrow">→</span>
-            </a>
-        </div>
-
-        <div class="post-item fade-in">
-            <a href="posts/2026-12-17-what-survives-the-compaction.html" class="post-item-inner">
-                <div class="post-meta">
-                    <span class="post-date">December 17, 2026</span>
-                    <span class="post-dot"></span>
-                    <span class="post-read" data-i18n="blog.read9">9 min read</span>
-                </div>
-                <h2 class="post-title" data-en="What Survives the Compaction" data-zh="压缩之后，还剩下什么">What Survives the Compaction</h2>
-                <p class="post-excerpt" data-en="When the context window fills, the harness compresses — and the most valuable context (dead ends, decisions, reasons) is exactly what a narrative summarizer drops. The window is a cache, not a database: write irreplaceable state through to ledgers the agent itself maintains, and compaction becomes harmless garbage collection." data-zh="上下文窗口一满，harness 就开始压缩——而最有价值的上下文（死胡同、决定、理由）恰恰是叙事型摘要器最会丢的东西。窗口是缓存，不是数据库：把不可替代的状态直写到智能体自己维护的账本里，压缩就变成无害的垃圾回收。">When the context window fills, the harness compresses — and the most valuable context (dead ends, decisions, reasons) is exactly what a narrative summarizer drops. The window is a cache, not a.</p>
                 <span class="post-arrow">→</span>
             </a>
         </div>
@@ -196,6 +196,55 @@ I want Claude to keep getting more useful, and I also want AI development to mov
 
         <article class="tweet-card fade-in">
             <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@OpenAI · Dec 19</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="We believe in the importance of preserving human understanding as we develop frontier AI.
+
+Even today, it&#x27;s not always easy for researchers to determine what choices Codex made.
+
+We&#x27;re sharing early findings on human oversight of AI-assisted research at OpenAI, drawing on internal usage and interviews with researchers and program managers. 
+
+We study how agents influence research design decisions, measure human comprehension of Codex sessions and internal systems, and explain how models are assisting humans making consequential decisions.
+
+This work will help us develop better ways to measure and preserve human understanding as models play a greater role in research progress.
+
+https://openai.com/index/human-oversight-of-ai-research/" data-zh="OpenAI 发布「人机监督」研究早期发现：即使在今天，研究人员也未必能判断 Codex 做出了哪些选择。研究基于内部使用数据和对研究人员、项目经理的访谈，考察智能体如何影响研究设计决策、测量人类对 Codex 会话与内部系统的理解程度，并解释模型如何辅助人类做出重大决策，为模型更深参与科研的进程中度量和保存人类理解力提供方法。">We believe in the importance of preserving human understanding as we develop frontier AI.
+
+Even today, it&#x27;s not always easy for researchers to determine what choices Codex made.
+
+We&#x27;re sharing early findings on human oversight of AI-assisted research at OpenAI, drawing on internal usage and interviews with researchers and program managers. 
+
+We study how agents influence research design decisions, measure human comprehension of Codex sessions and internal systems, and explain how models are assisting humans making consequential decisions.
+
+This work will help us develop better ways to measure and preserve human understanding as models play a greater role in research progress.
+
+https://openai.com/index/human-oversight-of-ai-research/</div>
+            <div class="tweet-footer">
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    504
+                </a>
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    283
+                </a>
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    3.1K
+                </a>
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
                     <span class="tweet-name">Anthropic<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
@@ -261,42 +310,6 @@ Built for speed and efficiency, it brings best-in-class intelligence across codi
             </div>
         </article>
 
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_bigger.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@OpenAI · Dec 19</span>
-                </div>
-                <span class="news-badge" style="background:#10A37F">OpenAI</span>
-            </div>
-            <div class="tweet-body" data-en="GPT-Live-1.2 is also better at reasoning through what you say and following spoken instructions—including how much detail you want and when it should chime in.
-
-Conversations are more natural and expressive, with 15 new voices in ChatGPT and more authentic, consistent accents https://t.co/vmEuNF2G07" data-zh="GPT-Live-1.2 在理解你所说内容、遵循口头指令方面也更出色——包括你想要多少细节、它什么时候该插话。对话更自然更有表现力，ChatGPT 新增 15 个声音，口音也更真实、更稳定。">GPT-Live-1.2 is also better at reasoning through what you say and following spoken instructions—including how much detail you want and when it should chime in.
-
-Conversations are more natural and expressive, with 15 new voices in ChatGPT and more authentic, consistent accents https://t.co/vmEuNF2G07</div>
-        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HZ1UsCQa4AARszv.png">
-            <img src="https://pbs.twimg.com/media/HZ1UsCQa4AARszv.png" alt="" class="tweet-media" loading="lazy" />
-        </div>
-            <div class="tweet-footer">
-                <a href="https://x.com/OpenAI/status/2133960982728946135" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/OpenAI/status/2133960982728946135" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    0
-                </a>
-                <a href="https://x.com/OpenAI/status/2133960982728946135" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    607
-                </a>
-                <a href="https://x.com/OpenAI/status/2133960982728946135" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
             </div>
         </div>
     </section>
@@ -305,6 +318,19 @@ Conversations are more natural and expressive, with 15 new voices in ChatGPT and
     <section class="post-list tab-pane" id="pane-blog">
 
                 <div class="post-item fade-in">
+            <a href="posts/2026-12-21-the-curiosity-budget.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 21, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
+                </div>
+                <h2 class="post-title" data-en="The Curiosity Budget" data-zh="好奇心预算">The Curiosity Budget</h2>
+                <p class="post-excerpt" data-en="Agent runs die of research: forty tool calls in, every additional read still costs latency, context, and staleness while its value decays toward zero. Curiosity is a budget, not a virtue — enforce the stopping rule with a harness-level gate (coverage saturation, query novelty, fact age) and a repair loop that makes acting at the crossing point safe." data-zh="智能体的运行会死于调研：四十次工具调用之后，每次额外阅读仍在支付延迟、上下文与过期三种货币，价值却衰减向零。好奇心是预算，不是美德——用 harness 层的闸门（覆盖饱和、查询新颖度、事实年龄）强制停止规则，再用修复循环让交点处行动变得安全。">Agent runs die of research: forty tool calls in, every additional read still costs latency, context, and staleness while its value decays toward zero. Curiosity is a budget, not a virtue — enforce.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-20-prompt-is-a-migration.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 20, 2026</span>
@@ -2200,6 +2226,55 @@ I want Claude to keep getting more useful, and I also want AI development to mov
                     12.4K
                 </a>
                 <a href="https://x.com/Sam_McCandlish/status/2134118897267728668" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@OpenAI · Dec 19</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="We believe in the importance of preserving human understanding as we develop frontier AI.
+
+Even today, it&#x27;s not always easy for researchers to determine what choices Codex made.
+
+We&#x27;re sharing early findings on human oversight of AI-assisted research at OpenAI, drawing on internal usage and interviews with researchers and program managers. 
+
+We study how agents influence research design decisions, measure human comprehension of Codex sessions and internal systems, and explain how models are assisting humans making consequential decisions.
+
+This work will help us develop better ways to measure and preserve human understanding as models play a greater role in research progress.
+
+https://openai.com/index/human-oversight-of-ai-research/" data-zh="OpenAI 发布「人机监督」研究早期发现：即使在今天，研究人员也未必能判断 Codex 做出了哪些选择。研究基于内部使用数据和对研究人员、项目经理的访谈，考察智能体如何影响研究设计决策、测量人类对 Codex 会话与内部系统的理解程度，并解释模型如何辅助人类做出重大决策，为模型更深参与科研的进程中度量和保存人类理解力提供方法。">We believe in the importance of preserving human understanding as we develop frontier AI.
+
+Even today, it&#x27;s not always easy for researchers to determine what choices Codex made.
+
+We&#x27;re sharing early findings on human oversight of AI-assisted research at OpenAI, drawing on internal usage and interviews with researchers and program managers. 
+
+We study how agents influence research design decisions, measure human comprehension of Codex sessions and internal systems, and explain how models are assisting humans making consequential decisions.
+
+This work will help us develop better ways to measure and preserve human understanding as models play a greater role in research progress.
+
+https://openai.com/index/human-oversight-of-ai-research/</div>
+            <div class="tweet-footer">
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    504
+                </a>
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    283
+                </a>
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    3.1K
+                </a>
+                <a href="https://x.com/OpenAI/status/2134016302587035725" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
                     View on X →
                 </a>
             </div>
