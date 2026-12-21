@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>A Retry Is a Different Run — AI Frontlines</title>
+<meta content="When a tool call times out, the naive harness replays it as if failure rewound the world. But the write may have landed with only the response lost. Retry is not rewind — it is a second write to a world that already received the first one, and the harness is the only party that can tell the difference." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 22, 2026" data-zh="2026年12月22日">December 22, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="A Retry Is a Different Run" data-zh="重试是另一次运行">A Retry Is a Different Run</h1>
+<p class="post-header-deck" data-en="Every long-running agent meets the timeout, and what the harness does next is the tell. Most systems replay the failed call as if the failure had rewound the world — but nothing rewound. The write may have landed with only the response lost; the resource may already exist because an earlier branch created it; and the 'same' call now executes against a world that has already changed. A retry is not a rewind. It is a second write to a world that already received the first one — and the harness is the only party positioned to know the difference." data-zh="每个长时运行的智能体都会撞上超时，而 harness 接下来怎么做，最能暴露水平。大多数系统会把失败的调用原样重放，仿佛失败把世界倒回了原样——但什么都没有倒回。写入可能已经落地、只是响应在回程丢了；资源可能因为更早的某个分支而早已存在；「同一个」调用如今执行在一个已被改变过的世界上。重试不是倒带。它是对一个已经收过第一次写入的世界，写下第二次——而唯一有位置分辨这一点的，是 harness。">Every long-running agent meets the timeout, and what the harness does next is the tell. Most systems replay the failed call as if the failure had rewound the world — but nothing rewound.</p>
+</header>
+<article class="post-body">
+<p data-en="Picture the moment. The agent is forty steps into a deployment task: files edited, a container built, and now one API call to provision a resource. The call goes out. The clock runs. The deadline passes, the harness catches a timeout, and the loop does the simplest thing available — catch, back off, replay the identical call. It looks like discipline. It is a coin flip with the production system as the stakes. The call may have succeeded and only the acknowledgment was lost; the resource may already exist; the replay is not repeating an action, it is performing a new one whose precondition — absence — was destroyed by the very attempt it thinks it is repeating. This is not an exotic failure. It is the single most common source of duplicate charges, double-sent messages, and resources provisioned in twos that any team operating real agents will meet within the first month." data-zh="设想这个时刻。智能体已经在一个部署任务里跑了四十步：文件改完、容器建好，接下来是一个配置资源的 API 调用。调用发出，时钟走动，截止时间过去，harness 捕获到超时，然后循环做了最简单的事——接住、退避、原样重放。这看起来像纪律。实际上是一场以生产系统为赌注的掷硬币。那次调用可能已经成功、只是回执在半路丢了；资源可能已经存在；这次重放不是在重复一个动作，而是在执行一个新动作——它的前提条件「不存在」，恰恰被它自以为在重复的那次尝试毁掉了。这不是什么罕见的失败。任何真正运营智能体的团队，第一个月内就会撞上的、重复扣费、消息发两遍、资源成对出现的最常见根源，就是它。">Picture the moment. The agent is forty steps into a deployment task: files edited, a container built, and now one API call to provision a resource. The call goes out. The clock runs. The deadline passes, the harness catches a timeout, and the loop does the simplest thing available — catch, back off, replay the identical call. It looks like discipline. It is a coin flip with the production system as the stakes.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrR1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrR2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE AMBIGUITY WINDOW" data-zh="模糊窗口" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE AMBIGUITY WINDOW</text>
+<!-- client and server -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent)" stroke-width="1.5" width="90" x="40" y="56"></rect>
+<text data-en="agent" data-zh="智能体" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="85" y="80">agent</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--text-tertiary)" stroke-width="1.5" width="90" x="490" y="56"></rect>
+<text data-en="the world" data-zh="世界" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="535" y="80">the world</text>
+<!-- request arrow -->
+<path d="M130 66 L486 66" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="request sent (t0)" data-zh="请求发出（t0）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="308" y="58">request sent (t0)</text>
+<!-- timeout line -->
+<line stroke="var(--accent-3)" stroke-dasharray="5,4" stroke-width="2" x1="380" x2="380" y1="40" y2="290"></line>
+<text data-en="timeout fires (t1)" data-zh="超时触发（t1）" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="380" y="36">timeout fires (t1)</text>
+<!-- server processing after timeout -->
+<rect fill="var(--accent-dim)" height="34" opacity="0.6" rx="7" width="150" x="400" y="100"></rect>
+<text data-en="write lands at t2" data-zh="写入在 t2 落地" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="475" y="121">write lands at t2</text>
+<!-- lost response -->
+<path d="M490 148 L134 148" fill="none" marker-end="url(#arrR2)" stroke="var(--accent-3)" stroke-dasharray="4,4" stroke-width="1.8"></path>
+<text data-en="response — lost in transit" data-zh="响应——在途中丢失" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="308" y="140">response — lost in transit</text>
+<!-- ambiguity band -->
+<rect fill="none" height="110" stroke="var(--accent-3)" stroke-dasharray="4,4" stroke-width="1.2" width="330" x="130" y="170"></rect>
+<text data-en="WHAT THE HARNESS KNOWS: call failed" data-zh="harness 所知：调用失败" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="140" y="190">WHAT THE HARNESS KNOWS: call failed</text>
+<text data-en="WHAT THE WORLD KNOWS: write may exist" data-zh="世界所知：写入可能已存在" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="140" y="208">WHAT THE WORLD KNOWS: write may exist</text>
+<text data-en="landed fully · lost entirely · half-applied — all consistent with a timeout" data-zh="完全落地 · 完全丢失 · 落了一半——与超时全都不矛盾" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="140" y="228">landed fully · lost entirely · half-applied — all consistent with a timeout</text>
+<!-- naive retry -->
+<path d="M85 96 C85 260 200 280 300 280" fill="none" marker-end="url(#arrR2)" stroke="var(--accent-3)" stroke-width="1.8"></path>
+<rect fill="var(--accent-dim)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="200" x="300" y="264"></rect>
+<text data-en="retry → a second write, not a repeat" data-zh="重试 → 第二次写入，不是重复" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="400" y="285">retry → a second write, not a repeat</text>
+</svg>
+<p class="diagram-caption" data-en="The timeout is a statement about the response channel, not about the write. Between t1 and the truth, the harness and the world hold different records of the same event: one says failed, the other may say done. A blind retry resolves the disagreement by writing again — which converts an unknown into a probable duplicate." data-zh="超时说的是响应通道，不是写入本身。在 t1 与真相之间，harness 和世界对同一事件持有不同的记录：一边说失败，另一边可能说完成。盲目重试用「再写一次」来解决分歧——把一个未知，换成了一个大概率的重复。">The timeout is a statement about the response channel, not about the write. Between t1 and the truth, the harness and the world hold different records of the same event: one says failed, the other may say done. A blind retry resolves the disagreement by writing again — which converts an unknown into a probable duplicate.</p>
+</div>
+<h3 data-en="Failures are not symmetrical" data-zh="失败并不对称">Failures are not symmetrical</h3>
+<p data-en="Read failures are cheap. A read that times out has exactly one meaning: no information came back, nothing changed, and replaying it costs latency and nothing else. Most of the calls in a healthy agent run are reads, and this is why the habit forms — the retry reflex is trained on the safe case. Write failures are categorically different. A timeout on a side-effecting call means the outcome is unknown: the write may have landed and lost only its acknowledgment, it may have partially applied before the connection broke, or it may never have arrived. The harness labels all three 'failed', and 'failed' licenses a retry. That conflation — unknown treated as absent — is the design error. It is also invisible in testing, because test environments return responses reliably, so the ambiguity window that dominates production traffic is a case the test suite has literally never exercised." data-zh="读失败很便宜。一次超时的读取只有一个含义：没有信息回来、什么都没变，重放它只花延迟、不花别的。健康的智能体运行里大部分调用都是读，习惯就是这么养成的——重试反射是在安全的场景里训练出来的。写失败则是另一回事，完全不同类别。一次副作用调用超时，意味着结果未知：写入可能已经落地、只是回执丢了；可能连接断掉前落了一半；也可能根本没到。harness 把这三种情况一律标成「失败」，而「失败」授予了重试的许可。这个混淆——把未知当作不存在——才是设计错误。而且它在测试中不可见，因为测试环境的响应总是可靠返回，于是那个在生产流量里占主导的模糊窗口，是测试套件从未真正执行过的分支。">Read failures are cheap. A read that times out has exactly one meaning: no information came back, nothing changed, and replaying it costs latency and nothing else. Write failures are categorically different. A timeout on a side-effecting call means the outcome is unknown — and the harness labels all three possibilities 'failed', which licenses a retry.</p>
+<blockquote data-en="A timeout does not tell you nothing happened. It tells you that you do not know what happened. Those are different problems, and only one of them is solved by trying again." data-zh="超时并没有告诉你「什么都没发生」。它告诉你的是「你不知道发生了什么」。这是两种不同的问题，而其中只有一种，靠再试一次能解决。">A timeout does not tell you nothing happened. It tells you that you do not know what happened. Those are different problems, and only one of them is solved by trying again.</blockquote>
+<h3 data-en="Two harnesses, one timeout" data-zh="两种 harness，同一次超时">Two harnesses, one timeout</h3>
+<p data-en="Put the same timeout in front of two architectures. The first retries blind: exponential backoff, N attempts, then give up and surface a failure to the caller — while leaving behind up to N writes whose status nobody knows, in a world the system now describes incorrectly. When the next run queries the state, it finds resources it cannot account for, and the debugging begins from zero. The second harness splits the problem before it ever occurs: every action is classified at definition time — read or write, pure or side-effecting, idempotent or not — and on a write failure it never replays. It reconciles. It queries for the effect: reads back the resource, checks the idempotency key, asks the downstream system what it actually holds. If the write landed, the timeout was a networking artifact and the loop proceeds as if the call had succeeded — which it had. If the write is absent, the replay is now genuinely the first attempt rather than a probable second. Verification converts a guess into an observation, and observations are the only currency a loop can safely act on." data-zh="把同一次超时放到两种架构面前。第一种盲目重试：指数退避、尝试 N 次，然后放弃并向调用方报错——同时留下最多 N 个状态未知的写入，存在于一个被系统错误描述的世界里。下一次运行查询状态时，发现一堆无法解释的资源，调试从零开始。第二种 harness 在问题发生之前就把它拆开了：每个动作在定义时就被分类——读还是写、纯函数还是有副作用、幂等还是非幂等——而遇到写失败时，它从不重放。它去对账。它查询结果本身：读回资源、核对幂等键、问下游系统实际持有什么。如果写入已经落地，超时只是网络假象，循环继续，就像调用成功了一样——它确实成功了。如果写入不存在，此时的重放才真正是第一次尝试，而不是大概率的第二次。验证把猜测转化为观察，而观察是循环可以安全据以行动的唯一货币。">Put the same timeout in front of two architectures. The first retries blind: exponential backoff, N attempts, then give up — while leaving behind up to N writes whose status nobody knows. The second splits the problem before it ever occurs: every action is classified at definition time, and on a write failure it never replays. It reconciles.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="BLIND RETRY vs RECONCILE-FIRST" data-zh="盲目重试 vs 先对账" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">BLIND RETRY vs RECONCILE-FIRST</text>
+<!-- top lane: blind retry -->
+<text data-en="THE BLIND HARNESS" data-zh="盲目的 harness" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="58">THE BLIND HARNESS</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="70" x="40" y="70"></rect>
+<text data-en="call" data-zh="调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="75" y="89">call</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.5" width="70" x="122" y="70"></rect>
+<text data-en="timeout" data-zh="超时" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="157" y="89">timeout</text>
+<path d="M196 85 L216 85" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="60" x="220" y="70"></rect>
+<text data-en="retry" data-zh="重试" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="250" y="89">retry</text>
+<text data-en="...×N" data-zh="...×N" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="315" y="89">...×N</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="80" x="350" y="70"></rect>
+<text data-en="give up" data-zh="放弃" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="390" y="89">give up</text>
+<text data-en="world left holding N unknown writes" data-zh="世界留着 N 个未知写入" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="120">world left holding N unknown writes</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="40" x2="580" y1="145" y2="145"></line>
+<!-- bottom lane: reconcile first -->
+<text data-en="THE RECONCILING HARNESS" data-zh="会对账的 harness" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="176">THE RECONCILING HARNESS</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.2" width="70" x="40" y="188"></rect>
+<text data-en="call" data-zh="调用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="75" y="207">call</text>
+<path d="M110 203 L130 203" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="70" x="134" y="188"></rect>
+<text data-en="timeout" data-zh="超时" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="169" y="207">timeout</text>
+<path d="M204 203 L224 203" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.2"></path>
+<rect fill="var(--accent-dim)" height="34" rx="8" stroke="var(--accent)" stroke-width="2" width="86" x="228" y="186"></rect>
+<text data-en="VERIFY" data-zh="验证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="271" y="201">VERIFY</text>
+<text data-en="read back · key check" data-zh="读回 · 核键" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="271" y="214">read back · key check</text>
+<!-- branch landed -->
+<path d="M314 196 C340 186 360 172 388 168" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<text data-en="landed → treat as success" data-zh="已落地 → 按成功处理" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="392" y="166">landed → treat as success</text>
+<!-- branch absent -->
+<path d="M314 210 C340 222 360 234 388 238" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<text data-en="absent → retry IS the first attempt" data-zh="不存在 → 重试就是第一次" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="392" y="244">absent → retry IS the first attempt</text>
+<text data-en="one observation replaces N guesses" data-zh="一次观察，替代 N 次猜测" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="240">one observation replaces N guesses</text>
+<!-- bottom caption -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="540" x="40" y="270"></rect>
+<text data-en="Both harnesses eventually 'succeed'. Only one of them knows what it did." data-zh="两种 harness 最终都会「成功」。只有一种知道自己做了什么。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="295">Both harnesses eventually 'succeed'. Only one of them knows what it did.</text>
+</svg>
+<p class="diagram-caption" data-en="The blind harness burns its attempts in the dark and reports failure while the world may hold success. The reconciling harness spends one cheap read to determine the truth, then either proceeds — the write landed — or replays, now with the guarantee that the precondition of absence actually holds. The retry stops being a gamble and becomes a statement." data-zh="盲目的 harness 在黑暗中烧完尝试次数，报告失败，而世界里可能已经留着成功。会对账的 harness 花一次廉价的读取来确定真相，然后要么继续——写入已落地——要么重放，且此刻「不存在」这个前提条件是真实成立的。重试不再是赌博，而成了一句陈述。">The blind harness burns its attempts in the dark and reports failure while the world may hold success. The reconciling harness spends one cheap read to determine the truth, then either proceeds or replays — now with the guarantee that the precondition of absence actually holds.</p>
+</div>
+<h3 data-en="The write-ahead intent" data-zh="写前意图">The write-ahead intent</h3>
+<p data-en="Reconciliation needs something to reconcile against. The pattern that works is a write-ahead intent: before any side-effecting call executes, the harness records what it is about to do — action, target, parameters, an idempotency key unique to this logical operation — in durable storage the loop can survive without. When the call completes, the intent is confirmed. When it times out, the intent stays open, and open intents are queries rather than mysteries: on the next turn, or after a crash and restart, the replay of the ledger tells the new run exactly which actions are ambiguous and what to verify first. This is the same discipline databases have held for fifty years under the name write-ahead logging, imported into agent harnesses with almost no modification. The deep recognition is that an agent which can time out, crash, and be resumed is not a program — it is a distributed system with itself across time, and distributed systems do not get correctness from optimism. They get it from recording intent before acting, and truth after." data-zh="对账需要有东西可对。有效的模式是写前意图：在任何副作用调用执行之前，harness 先在一份循环死了也还活着的持久存储里，记下它将要做的事——动作、目标、参数、一个属于这次逻辑操作的唯一幂等键。调用完成，意图被确认；调用超时，意图保持「开放」，而开放的意图是可以去查询的东西，而不是悬案：下一轮，或者崩溃重启之后，重放这份账本就能告诉新的运行，哪些动作是模糊的、先验证什么。这正是数据库五十年来称作 write-ahead logging 的纪律，几乎原封不动地搬进智能体 harness。深层的认知在于：一个会超时、会崩溃、会被续跑的智能体不是一个程序——它是一个横跨时间与自身构成的分布式系统，而分布式系统的正确性从来不来自乐观。它来自先记录意图、再记录事实。">Reconciliation needs something to reconcile against. The pattern that works is a write-ahead intent: before any side-effecting call executes, the harness records what it is about to do — action, target, parameters, an idempotency key — in durable storage the loop can survive without.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrT1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrT2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="THE INTENT LEDGER" data-zh="意图账本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE INTENT LEDGER</text>
+<!-- intent written -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent-2)" stroke-width="1.5" width="110" x="40" y="60"></rect>
+<text data-en="INTENT" data-zh="意图" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="95" y="80">INTENT</text>
+<text data-en="written first, durably" data-zh="先写入，持久地" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="95" y="95">written first, durably</text>
+<path d="M150 82 L190 82" fill="none" marker-end="url(#arrT1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- execute -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent)" stroke-width="1.5" width="100" x="194" y="60"></rect>
+<text data-en="EXECUTE" data-zh="执行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" x="244" y="80">EXECUTE</text>
+<text data-en="the side effect" data-zh="产生副作用" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="244" y="95">the side effect</text>
+<!-- two outcomes -->
+<path d="M294 74 L334 56" fill="none" marker-end="url(#arrT1)" stroke="var(--accent)" stroke-width="1.4"></path>
+<rect fill="var(--bg-surface)" height="36" rx="8" stroke="var(--accent)" stroke-width="1.5" width="96" x="338" y="38"></rect>
+<text data-en="CONFIRMED" data-zh="已确认" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="386" y="60">CONFIRMED</text>
+<path d="M294 90 L334 110" fill="none" marker-end="url(#arrT2)" stroke="var(--text-tertiary)" stroke-width="1.4"></path>
+<rect fill="var(--bg-surface)" height="36" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="96" x="338" y="94"></rect>
+<text data-en="UNKNOWN" data-zh="未知" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="386" y="110">UNKNOWN</text>
+<text data-en="response lost · outcome in question" data-zh="响应丢失 · 结果存疑" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="386" y="124">response lost · outcome in question</text>
+<!-- verify -->
+<path d="M434 112 C470 118 490 118 520 118" fill="none" marker-end="url(#arrT1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="44" rx="9" stroke="var(--accent)" stroke-width="2" width="84" x="524" y="96"></rect>
+<text data-en="VERIFY" data-zh="验证" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="566" y="115">VERIFY</text>
+<text data-en="against the ledger" data-zh="对照账本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="566" y="130">against the ledger</text>
+<!-- resolution paths -->
+<path d="M566 140 C560 180 480 185 440 185" fill="none" marker-end="url(#arrT2)" stroke="var(--text-tertiary)" stroke-dasharray="4,3" stroke-width="1.2"></path>
+<text data-en="landed → roll forward, mark done" data-zh="已落地 → 前滚，标记完成" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="480" y="196">landed → roll forward, mark done</text>
+<path d="M524 128 C420 168 260 200 140 200" fill="none" marker-end="url(#arrT2)" stroke="var(--text-tertiary)" stroke-dasharray="2,3" stroke-width="1.2"></path>
+<text data-en="absent → safe replay (the true first attempt)" data-zh="不存在 → 安全重放（真正的第一次）" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="240" y="214">absent → safe replay (the true first attempt)</text>
+<!-- ledger strip -->
+<rect fill="var(--bg-surface)" height="54" rx="8" stroke="var(--border)" stroke-width="1" width="560" x="30" y="238"></rect>
+<text data-en="LEDGER" data-zh="账本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="800" letter-spacing="1" text-anchor="start" x="46" y="258">LEDGER</text>
+<text data-en="id: act-17 · op: provision_vm · key: run-8841 · status: OPEN → VERIFIED-LANDED · decided by: readback" data-zh="id: act-17 · 操作: provision_vm · 键: run-8841 · 状态: 开放 → 验证已落地 · 判定依据: 读回" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="start" x="46" y="276">id: act-17 · op: provision_vm · key: run-8841 · status: OPEN → VERIFIED-LANDED · decided by: readback</text>
+<text data-en="after a crash, replay answers: what was in flight, and what must be verified before anything else" data-zh="崩溃之后，重放会回答：哪些在途中、哪些必须在一切之前先验证" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="46" y="290">after a crash, replay answers: what was in flight, and what must be verified before anything else</text>
+</svg>
+<p class="diagram-caption" data-en="Intent is recorded before the effect exists; confirmation after. The UNKNOWN state is not an error state — it is an explicit, queryable condition that the next turn resolves with one verification read. On restart, the ledger replay is the resume protocol: the new run inherits not a guess but a checklist." data-zh="意图先于结果存在而记录，确认在其后落地。UNKNOWN 状态不是错误状态——它是一个显式的、可查询的状态，由下一轮用一次验证读取来消解。重启之后，账本重放就是续跑协议：新的运行继承到的不是猜测，而是一张清单。">Intent is recorded before the effect exists; confirmation after. The UNKNOWN state is not an error state — it is an explicit, queryable condition that the next turn resolves with one verification read.</p>
+</div>
+<h3 data-en="The retry is also where the run forgets itself" data-zh="重试，也是运行遗忘自身之处">The retry is also where the run forgets itself</h3>
+<p data-en="There is a subtler cost to the blind retry: the loop's own memory now contains a fiction. The context after a naive retry says a call failed and was attempted again — but the world may hold two of the thing the context says was attempted once. Every later step reasons over that fiction, and when the final report is written, it describes an execution history that never happened. The retried agent is, in a strict sense, a different run wearing the same context — its facts are stale by at least one timeout, its world has drifted, and its history diverges from the record it keeps of itself. The teams that fix this stop tuning retry counts and backoff curves — questions about patience — and start asking what the harness can know about the world after a failed call — a question about state. The answer is always the same shape: classify the action before it executes, record the intent before it lands, verify before it replays, and let the ledger, not the error message, tell the next run what actually happened. Backoff policy is an afternoon. Knowing what happened is the engineering." data-zh="盲目重试还有一层更隐蔽的代价：循环自己的记忆里，从此装着一段虚构。naive 重试之后的上下文写着：一个调用失败、又试了一次——而世界里可能躺着上下文声称只做过一次的东西的两份。之后的每一步推理都建立在那段虚构之上，最终报告写完时，它描述的是一段从未发生过的执行历史。严格地说，被重试的智能体是穿着同一份上下文的另一次运行——它的事实至少落后一个超时，它的世界已经漂移，它的历史与它对自己的记录分道扬镳。想明白这一点的团队，不再去调重试次数和退避曲线——那是关于耐心的问题——而是开始问：调用失败之后，harness 能对世界知道些什么。这是一个关于状态的问题。答案的形状永远一样：动作先分类、意图先落账、重放先验证，让账本——而不是错误消息——告诉下一次运行，真正发生过什么。退避策略是一个下午的事。知道发生过什么，才是工程。">There is a subtler cost to the blind retry: the loop's own memory now contains a fiction. The context after a naive retry says a call failed and was attempted again — but the world may hold two of the thing the context says was attempted once.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
