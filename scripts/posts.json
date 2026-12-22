@@ -1,5 +1,14 @@
 [
 {
+  "date": "2026-12-23",
+  "slug": "the-rate-limiter-is-the-real-orchestrator",
+  "title_en": "The Rate Limiter Is the Real Orchestrator",
+  "title_zh": "限流器才是真正的编排器",
+  "read_time": 8,
+  "excerpt_en": "Agent teams draw graphs; production runs queues. A 429 isn't an error — it's a scheduling decision someone else made about your system, and throttle-induced 'failures' become fictions the context keeps reasoning over. Classify calls at dispatch, build weighted fair lanes, encode a degradation ladder before the first 429 arrives.",
+  "excerpt_zh": "团队画的是图，生产跑的是队列。429 不是错误——是别人替你的系统做的调度决策，而被限流压出来的「失败」会变成上下文里持续推理的虚构。在派发时分类调用、建加权公平车道、在第一个 429 到来之前写好降级阶梯。"
+},
+{
   "date": "2026-12-22",
   "slug": "a-retry-is-a-different-run",
   "title_en": "A Retry Is a Different Run",

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Rate Limiter Is the Real Orchestrator — AI Frontlines</title>
+<meta content="Every agent architecture diagram shows the graph, but in production the shape that decides what actually runs is the queue in front of the model API. Backpressure, priority classes, and token budgets — not your DAG — determine execution order, latency, and what the agent ends up believing about the world. The graph is intent. The limiter is policy." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 23, 2026" data-zh="2026年12月23日">December 23, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Rate Limiter Is the Real Orchestrator" data-zh="限流器才是真正的编排器">The Rate Limiter Is the Real Orchestrator</h1>
+<p class="post-header-deck" data-en="Every agent architecture diagram shows the graph: nodes, edges, fan-outs, a supervisor routing work to workers. None of that is what runs in production. What runs is the queue in front of the model API — and the queue has opinions. Backpressure, priority classes, and token budgets decide execution order, latency, and ultimately what the agent believes about the world. The graph describes intent. The rate limiter executes policy. Treat it as infrastructure and it will orchestrate your system for you, in ways nobody designed." data-zh="每一张智能体架构图画的都是图：节点、边、扇出、一个 supervisor 把工作路由给各个 worker。但那都不是生产环境里真正运行的东西。真正运行的是模型 API 前面的那个队列——而队列是有主张的。反压、优先级类别、token 预算，决定了执行顺序、延迟，最终决定了智能体对世界相信什么。图描述的是意图。限流器执行的是策略。把它当成无名基础设施，它就会替你编排整个系统——以没人设计过的方式。">Every agent architecture diagram shows the graph: nodes, edges, fan-outs, a supervisor routing work to workers. None of that is what runs in production.</p>
+</header>
+<article class="post-body">
+<p data-en="Watch a team design a multi-agent system and notice where the effort goes. Weeks on topology: should the researcher call the writer directly, or route through a supervisor? Should verification be a node or a loop? The diagram gets redrawn, debated, polished. Then the system ships, and the component that actually determines which of those beautiful edges fires first — which agent thinks this second and which waits nine seconds — is a token bucket nobody drew. A rate limit is not an error condition. It is a scheduling decision made by someone else, on your behalf, with no knowledge of your graph. And because nobody drew it, nobody reasoned about it. The result is a system whose real control flow exists nowhere in its architecture documentation." data-zh="观察一个团队设计多智能体系统，注意精力都花在哪。几周时间花在拓扑上：researcher 应该直接调用 writer，还是经 supervisor 中转？验证应该是节点还是循环？图画了又改、改了又辩、辩完再打磨。然后系统上线，而真正决定这些漂亮的边谁先触发的组件——哪个智能体此刻在思考、哪个要等九秒——是一个没人画过的令牌桶。限流不是错误条件。它是别人替你做的调度决策，对方对你的图一无所知。又因为没人画过它，也就没人对它做过推理。结果是一个真实控制流在任何架构文档里都不存在的系统。">Watch a team design a multi-agent system and notice where the effort goes. Weeks on topology: should the researcher call the writer directly, or route through a supervisor? Then the system ships, and the component that actually determines which edge fires first is a token bucket nobody drew.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrR1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrR2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE GRAPH vs THE QUEUE" data-zh="你画的图 vs 真实的队列" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE GRAPH vs THE QUEUE</text>
+<!-- top lane: the drawn graph -->
+<text data-en="WHAT THE DIAGRAM SAYS" data-zh="架构图的说法" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="58">WHAT THE DIAGRAM SAYS</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="82" x="40" y="70"></rect>
+<text data-en="planner" data-zh="规划者" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="81" y="91">planner</text>
+<path d="M122 87 L152 87" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="82" x="156" y="70"></rect>
+<text data-en="worker A" data-zh="worker A" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="197" y="91">worker A</text>
+<path d="M238 87 L268 87" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="82" x="272" y="70"></rect>
+<text data-en="worker B" data-zh="worker B" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="313" y="91">worker B</text>
+<path d="M354 87 L384 87" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent)" stroke-width="1.5" width="92" x="388" y="70"></rect>
+<text data-en="verifier" data-zh="验证者" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="434" y="91">verifier</text>
+<text data-en="clean topology · explicit dependencies" data-zh="干净的拓扑 · 显式依赖" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="126">clean topology · explicit dependencies</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="40" x2="580" y1="148" y2="148"></line>
+<!-- bottom lane: the queue reality -->
+<text data-en="WHAT ACTUALLY RUNS" data-zh="实际运行的" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="176">WHAT ACTUALLY RUNS</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="70" x="40" y="190"></rect>
+<text data-en="all calls" data-zh="所有调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="75" y="211">all calls</text>
+<path d="M110 207 L140 207" fill="none" marker-end="url(#arrR2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="58" rx="9" stroke="var(--accent-3)" stroke-width="2" width="140" x="144" y="178"></rect>
+<text data-en="THE QUEUE" data-zh="队列" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="214" y="200">THE QUEUE</text>
+<text data-en="429 · tokens/min · tier" data-zh="429 · token/分钟 · 等级" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="214" y="218">429 · tokens/min · tier</text>
+<text data-en="one bucket for the whole graph" data-zh="整张图共用一个桶" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="214" y="230">one bucket for the whole graph</text>
+<!-- output ordering -->
+<path d="M284 196 L314 196" fill="none" marker-end="url(#arrR2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent)" stroke-width="1.5" width="76" x="318" y="181"></rect>
+<text data-en="worker B" data-zh="worker B" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="356" y="200">worker B</text>
+<path d="M284 220 L314 220" fill="none" marker-end="url(#arrR2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--text-tertiary)" stroke-width="1.2" width="76" x="318" y="205"></rect>
+<text data-en="verifier" data-zh="验证者" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="356" y="224">verifier</text>
+<path d="M394 196 L424 196" fill="none" marker-end="url(#arrR2)" stroke="var(--accent-3)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--text-tertiary)" stroke-width="1.2" width="76" x="428" y="181"></rect>
+<text data-en="worker A —" data-zh="worker A——" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="466" y="196">worker A —</text>
+<text data-en="still waiting" data-zh="还在等" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="466" y="210">still waiting</text>
+<!-- caption band -->
+<rect fill="var(--accent-dim)" height="42" opacity="0.5" rx="8" width="540" x="40" y="282"></rect>
+<text data-en="The graph says planner → workers → verifier. The queue says: whoever fits in the bucket goes first." data-zh="图说的是 规划者→worker→验证者。队列说的是：谁塞得进桶，谁先走。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="308">The graph says planner → workers → verifier. The queue says: whoever fits in the bucket goes first.</text>
+</svg>
+<p class="diagram-caption" data-en="Two control flows, one system. The documented one is the dependency graph; the executed one is whatever the shared rate limit happens to admit next. When they disagree, the graph loses — and the disagreement is only visible as mysterious timing: the verifier finishing before the worker it was supposed to check, a branch abandoned because a call waited too long, a plan discarded because its slot never came." data-zh="两套控制流，同一个系统。文档写的是依赖图；实际执行的是共享限流恰好放行的下一个调用。两者不一致时，输的永远是图——而这种不一致只以诡异的时序出现：验证者先于它要检查的 worker 完成、一个分支因为调用等太久而被放弃、一个计划因为始终没轮到配额而被丢弃。">Two control flows, one system. The documented one is the dependency graph; the executed one is whatever the shared rate limit happens to admit next. When they disagree, the graph loses.</p>
+</div>
+<h3 data-en="Backpressure is not noise — it is an input" data-zh="反压不是噪声——它是输入">Backpressure is not noise — it is an input</h3>
+<p data-en="The standard treatment of a 429 is defensive: catch it, sleep, retry. That framing hides what actually happens. When the limiter throttles, downstream agents do not merely slow down — they start making different decisions. A worker whose call waited eleven seconds sees a timeout, marks the subtask failed, and writes that failure into its context. The next model turn reasons over a world in which a perfectly healthy dependency 'failed' — a fiction introduced not by the model, not by the graph, but by queueing delay. The supervisor, watching the fiction, re-plans. New branches spawn to recover work that was never lost. The system is now doing damage control for a failure that existed only in the gap between the queue and the truth. Multiply this across a hundred concurrent runs and the dominant cost of rate limiting is not latency. It is corrupted belief — agents confidently reasoning over a version of events that the infrastructure, not the world, produced." data-zh="对 429 的标准处理是防御式的：接住、睡眠、重试。这个框架掩盖了实际发生的事。限流器一压，下游的智能体不只是变慢——它们开始做出不同的决策。一个调用等了十一秒的 worker 会看到超时，把子任务标记为失败，并把这次失败写进上下文。下一轮模型就在一个「完全健康的依赖失败了」的世界里推理——这个虚构不是模型造的，不是图造的，是排队时延造的。看着这段虚构的 supervisor 开始重新规划，长出新的分支去恢复从未丢失的工作。系统此刻在为一个只存在于队列与真相之间的间隙里的失败做损害控制。把这件事乘上一百个并发运行，限流的主要代价就不是延迟，而是被污染的信念——智能体自信地推理着一个由基础设施、而非世界所产生的版本的事件。">The standard treatment of a 429 is defensive: catch it, sleep, retry. That framing hides what actually happens. When the limiter throttles, downstream agents start making different decisions — a worker marks a healthy subtask failed and writes the fiction into context.</p>
+<blockquote data-en="A rate limit never just says 'wait'. It says 'wait' to one call while every other part of the system keeps reasoning — and the system's beliefs fork from reality in exactly that gap." data-zh="限流从来不只是说「等一等」。它对一个调用说「等」，而系统其余部分继续推理——系统的信念与现实的分岔，就发生在那个间隙里。">A rate limit never just says 'wait'. It says 'wait' to one call while every other part of the system keeps reasoning — and beliefs fork from reality in exactly that gap.</blockquote>
+<h3 data-en="One queue, many urgencies" data-zh="一个队列，多种急迫">One queue, many urgencies</h3>
+<p data-en="The deeper design flaw is structural: most harnesses push every model call through a single shared budget, as if all tokens were equally urgent. They are not. A batch job summarizing ten thousand documents can wait a minute and lose nothing. An interactive step in the middle of a user-facing run cannot wait eleven seconds without the whole chain of reasoning rotting around it. A cheap verification read — did the write land? is the file there? — is small, fast, and gates everything downstream, yet in a naive FIFO it queues behind a bulk generation call and the entire run stalls on a 500-token question behind a 90,000-token answer. This is priority inversion in its purest form, and it is self-inflicted: the harness knew, at call time, which request mattered. It simply never told the queue." data-zh="更深的设计缺陷是结构性的：大多数 harness 把所有模型调用塞进同一个共享预算，仿佛所有 token 一样紧急。它们不一样。一个批量总结一万份文档的任务可以等一分钟而不损失任何东西。一次面向用户的运行中间的交互步骤，等十一秒就会让整条推理链在它周围腐烂。一次廉价的验证性读取——写入落地了吗？文件在吗？——又小又快，还卡着下游所有步骤，但在朴素的先来后到里，它排在一次批量生成调用后面，整个运行就为了一个 500 token 的问题，堵在一个 90000 token 的答案身后。这是最纯粹形式的优先级倒置，而且是自己造成的：harness 在调用那一刻就知道哪个请求更重要，它只是从来没告诉过队列。">The deeper design flaw is structural: most harnesses push every model call through a single shared budget, as if all tokens were equally urgent. A batch job can wait a minute and lose nothing. An interactive step cannot wait eleven seconds without the reasoning chain rotting around it.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="ONE BUCKET vs CLASS LANES" data-zh="一个桶 vs 分级车道" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ONE BUCKET vs CLASS LANES</text>
+<!-- top: single bucket -->
+<text data-en="SHARED BUCKET (FIFO)" data-zh="共享桶（先来后到）" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="58">SHARED BUCKET (FIFO)</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="40" y="70"></rect>
+<text data-en="bulk 90k tokens" data-zh="批量 90k token" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="100" y="91">bulk 90k tokens</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.2" width="100" x="168" y="70"></rect>
+<text data-en="verify 0.5k" data-zh="验证 0.5k" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="218" y="91">verify 0.5k</text>
+<path d="M268 87 L298 87" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="130" x="302" y="70"></rect>
+<text data-en="whole run stalls" data-zh="整个运行卡死" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="367" y="91">whole run stalls</text>
+<text data-en="9k tokens of question, waiting on 90k of answer" data-zh="九千 token 的问题，堵在九万 token 的答案后面" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="120">9k tokens of question, waiting on 90k of answer</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="40" x2="580" y1="142" y2="142"></line>
+<!-- bottom: class lanes -->
+<text data-en="CLASS LANES (WEIGHTED FAIR QUEUING)" data-zh="分级车道（加权公平队列）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="172">CLASS LANES (WEIGHTED FAIR QUEUING)</text>
+<rect fill="var(--accent-dim)" height="40" rx="8" stroke="var(--accent)" stroke-width="2" width="150" x="40" y="184"></rect>
+<text data-en="INTERACTIVE · w=6" data-zh="交互 · 权重 6" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="115" y="201">INTERACTIVE · w=6</text>
+<text data-en="user-facing · mid-run" data-zh="面向用户 · 运行中段" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="115" y="215">user-facing · mid-run</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="150" x="200" y="184"></rect>
+<text data-en="VERIFY · w=3" data-zh="验证 · 权重 3" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="275" y="201">VERIFY · w=3</text>
+<text data-en="small reads that gate" data-zh="卡住下游的小读取" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="275" y="215">small reads that gate</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--text-tertiary)" stroke-width="1.2" width="150" x="360" y="184"></rect>
+<text data-en="BULK · w=1" data-zh="批量 · 权重 1" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="435" y="201">BULK · w=1</text>
+<text data-en="can wait, loses nothing" data-zh="能等，什么也不损失" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="435" y="215">can wait, loses nothing</text>
+<!-- fairness bar -->
+<rect fill="none" height="26" rx="6" stroke="var(--border)" stroke-width="1" width="470" x="40" y="240"></rect>
+<rect fill="var(--accent)" height="18" opacity="0.7" rx="5" width="200" x="44" y="244"></rect>
+<rect fill="var(--accent-2)" height="18" opacity="0.7" rx="5" width="130" x="248" y="244"></rect>
+<rect fill="var(--text-tertiary)" height="18" opacity="0.4" rx="5" width="90" x="382" y="244"></rect>
+<text data-en="token budget per interval — every class progresses, none starves" data-zh="每个周期的 token 预算——每个类别都在走，没有谁被饿死" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-style="italic" text-anchor="middle" x="275" y="288">token budget per interval — every class progresses, none starves</text>
+</svg>
+<p class="diagram-caption" data-en="Fair queuing does not give the interactive lane everything — it gives it a guaranteed share. Bulk work still flows, just slower, and the scheduler — not the accident of arrival order — decides the mix. The key move is classification at call time: the harness already knows whether a request is user-facing, a gating read, or deferrable batch. That knowledge is free. Broadcasting it to the queue is the whole difference between an orchestrated system and a crowded one." data-zh="公平队列不会把一切让给交互车道——它给的是一份有保证的份额。批量工作仍在流动，只是更慢，而配比由调度器——而不是到达顺序的偶然——来决定。关键动作是调用时分类：harness 本来就知道一个请求是面向用户、是卡下游的读取、还是可推迟的批量。这个知识是免费的。把它广播给队列，就是「被编排的系统」与「拥挤的系统」之间的全部差别。">Fair queuing does not give the interactive lane everything — it gives it a guaranteed share. Bulk work still flows, and the scheduler — not the accident of arrival order — decides the mix.</p>
+</div>
+<h3 data-en="Degrade on purpose or stall by accident" data-zh="要么有意识地降级，要么无意识地停摆">Degrade on purpose or stall by accident</h3>
+<p data-en="The second lever is degradation. When the bucket is empty, most systems have exactly one move: stop. But an agent system has an entire ladder of cheaper behaviors available below the frontier tier, and a harness that has never ranked them will discover them as failures instead of options. The verifier can run on the small model — verification is often easier than generation, and the cost asymmetry runs in the system's favor. The summarization step can batch and defer. The exploratory branch can be cut entirely and the run can proceed on the plan's spine, flagging what was skipped. None of this is exotic; it is the same graceful degradation every latency-sensitive system in the last thirty years has practiced. What is new is that agent harnesses must decide it per-call, in the middle of a reasoning process, where a stall is not just slow — it is a context that keeps reasoning around a hole. The harness that encodes its degradation ladder in advance spends scarcity deliberately. The one that doesn't spends the same scarcity as noise: random stalls, random branch failures, random beliefs." data-zh="第二根杠杆是降级。桶空了之后，大多数系统只剩一招：停。但智能体系统在前沿档位之下还有一整条更便宜的行为阶梯，而从未给它们排过序的 harness，会把这些选项当成故障来发现。验证可以跑小模型——验证往往比生成容易，成本不对称站在系统这边。总结这一步可以批量化、推迟执行。探索性分支可以整条砍掉，运行沿主计划继续，同时标记跳过了什么。这些没有一样是新鲜事，过去三十年所有延迟敏感的系统都在练习这种优雅降级。新的是：智能体 harness 必须在推理过程中、逐调用地做这个决定，而停摆不只是慢——它是一个围绕空洞继续推理的上下文。提前把降级阶梯写进代码的 harness，是有意识地花稀缺。没写的 harness，把同样的稀缺花成了噪声：随机停摆、随机分支失败、随机信念。">When the bucket is empty, most systems have exactly one move: stop. But an agent system has an entire ladder of cheaper behaviors below the frontier tier, and a harness that has never ranked them will discover them as failures instead of options.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrT1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrT2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--text-tertiary)"></path>
+</marker>
+</defs>
+<text data-en="THE DEGRADATION LADDER" data-zh="降级阶梯" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE DEGRADATION LADDER</text>
+<!-- pressure gauge -->
+<text data-en="scarcity →" data-zh="稀缺度 →" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="end" x="150" y="70">scarcity →</text>
+<line stroke="var(--border)" stroke-width="1" x1="60" x2="60" y1="50" y2="270"></line>
+<!-- rung 1 -->
+<rect fill="var(--accent-dim)" height="44" rx="9" stroke="var(--accent)" stroke-width="1.8" width="360" x="80" y="52"></rect>
+<text data-en="1 · RUN VERIFICATION ON THE SMALL MODEL" data-zh="1 · 验证改跑小模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="96" y="72">1 · RUN VERIFICATION ON THE SMALL MODEL</text>
+<text data-en="checking is cheaper than creating — asymmetric in your favor" data-zh="检查比创造便宜——不对称站在你这边" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="96" y="88">checking is cheaper than creating — asymmetric in your favor</text>
+<path d="M440 74 L470 74" fill="none" marker-end="url(#arrT1)" stroke="var(--accent)" stroke-width="1.2"></path>
+<!-- rung 2 -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent-2)" stroke-width="1.5" width="360" x="80" y="104"></rect>
+<text data-en="2 · BATCH AND DEFER SUMMARIZATION" data-zh="2 · 总结批量推迟" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="96" y="124">2 · BATCH AND DEFER SUMMARIZATION</text>
+<text data-en="nothing downstream reads it this second" data-zh="这一秒没有下游要读它" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="96" y="140">nothing downstream reads it this second</text>
+<path d="M440 126 L470 126" fill="none" marker-end="url(#arrT1)" stroke="var(--accent-2)" stroke-width="1.2"></path>
+<!-- rung 3 -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--text-tertiary)" stroke-width="1.5" width="360" x="80" y="156"></rect>
+<text data-en="3 · CUT EXPLORATORY BRANCHES, RUN THE SPINE" data-zh="3 · 砍掉探索分支，走主干" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="96" y="176">3 · CUT EXPLORATORY BRANCHES, RUN THE SPINE</text>
+<text data-en="skip flagged, recover later — never silently" data-zh="标记跳过、稍后补齐——绝不无声丢弃" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="96" y="192">skip flagged, recover later — never silently</text>
+<path d="M440 178 L470 178" fill="none" marker-end="url(#arrT2)" stroke="var(--text-tertiary)" stroke-width="1.2"></path>
+<!-- rung 4 -->
+<rect fill="var(--bg-surface)" height="44" rx="9" stroke="var(--accent-3)" stroke-width="1.5" width="360" x="80" y="208"></rect>
+<text data-en="4 · PAUSE THE RUN, PERSIST THE STATE" data-zh="4 · 暂停运行，持久化状态" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="start" x="96" y="228">4 · PAUSE THE RUN, PERSIST THE STATE</text>
+<text data-en="a parked run is honest; a stalled one is not" data-zh="停好的运行是诚实的；卡住的运行不是" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="96" y="244">a parked run is honest; a stalled one is not</text>
+<!-- right side: stall -->
+<rect fill="var(--bg-surface)" height="120" rx="9" stroke="var(--accent-3)" stroke-dasharray="5,4" stroke-width="1.2" width="110" x="474" y="94"></rect>
+<text data-en="WITHOUT" data-zh="没有阶梯" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="529" y="118">WITHOUT</text>
+<text data-en="THE" data-zh="阶梯时" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="529" y="132">THE</text>
+<text data-en="LADDER:" data-zh="阶梯时:" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="529" y="146">LADDER:</text>
+<text data-en="random stalls" data-zh="随机停摆" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="529" y="168">random stalls</text>
+<text data-en="branch 'failures'" data-zh="分支「失败」" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="529" y="184">branch 'failures'</text>
+<text data-en="context rot" data-zh="上下文腐烂" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="529" y="200">context rot</text>
+<!-- bottom -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="540" x="40" y="268"></rect>
+<text data-en="Every rung trades quality for liveness — the failure mode is only when the ladder doesn't exist." data-zh="每一级都在用质量换活性——只有阶梯不存在时，才是真正的失败。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="293">Every rung trades quality for liveness — the failure mode is only when the ladder doesn't exist.</text>
+</svg>
+<p class="diagram-caption" data-en="The ladder is ordered by what the run can lose without lying: verification loses a little accuracy, summarization loses a little freshness, an exploratory branch loses a little coverage, and a parked run loses nothing but time — it resumes with its state intact and its story true. Stalling in place is the only rung that corrupts the record: the context keeps flowing, the fiction compounds, and the run ends describing an execution that never happened." data-zh="阶梯按「运行损失多少而不撒谎」排序：验证损失一点准确度，总结损失一点新鲜度，探索分支损失一点覆盖面，停好的运行只损失时间——状态完整、叙事为真，续跑即可。原地卡住是唯一会腐蚀记录的一级：上下文继续流动，虚构不断复合，运行结束时描述的是一段从未发生过的执行。">The ladder is ordered by what the run can lose without lying: verification loses a little accuracy, an exploratory branch loses a little coverage, and a parked run loses nothing but time. Stalling in place is the only rung that corrupts the record.</p>
+</div>
+<h3 data-en="Orchestration is scheduling under scarcity" data-zh="编排，就是稀缺之下的调度">Orchestration is scheduling under scarcity</h3>
+<p data-en="The uncomfortable conclusion is that 'orchestration' was never about the graph. The graph is the easy part — a dependency relation any engineer can write down. The hard part, the part that decides whether the system behaves as designed, is everything that happens when capacity is scarce: who waits, who degrades, who gets cut, and what the survivors are told. These are scheduling questions, and the answers are currently being improvised by whatever retry logic and sleep calls happen to surround each API client. The teams that get this right stop drawing their rate limiter as a cloud at the edge of the whiteboard and start treating it as the orchestrator's core: classify every call when it is made, weight the lanes by urgency, encode the degradation ladder before the first 429 arrives, and measure queue wait time as a first-class signal — because time spent waiting is the earliest, cheapest predictor of every downstream fiction. The graph is what you drew. The limiter is what runs. Design the second one on purpose, or it will run the first one by accident." data-zh="不那么舒服的结论是：「编排」从来就不关乎那张图。图是容易的部分——依赖关系，任何工程师都写得出来。难的部分、决定系统是否按设计运行的部分，是容量稀缺时发生的一切：谁等、谁降级、谁被砍、幸存者被如何告知。这些都是调度问题，而答案目前由散落在每个 API 客户端周围的随意重试逻辑和 sleep 调用即兴给出。把这件事做对的团队，不再把限流器画成白板边缘的一朵云，而是把它当作编排器的核心：调用发生的瞬间就分类、按紧急度给车道加权、在第一个 429 到来之前写好降级阶梯、把队列等待时间当作一等信号来度量——因为等待时间是每一个下游虚构最早、最便宜的预测指标。图是你画的。限流器是实际在运行的。把第二样有意识地设计好，否则它就会替你、意外地运行第一样。">The uncomfortable conclusion is that 'orchestration' was never about the graph. The hard part — the part that decides whether the system behaves as designed — is everything that happens when capacity is scarce: who waits, who degrades, who gets cut, and what the survivors are told.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>

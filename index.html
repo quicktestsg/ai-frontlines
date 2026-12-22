@@ -70,6 +70,19 @@
             </div>
 
                     <div class="post-item fade-in">
+            <a href="posts/2026-12-23-the-rate-limiter-is-the-real-orchestrator.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 23, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
+                </div>
+                <h2 class="post-title" data-en="The Rate Limiter Is the Real Orchestrator" data-zh="限流器才是真正的编排器">The Rate Limiter Is the Real Orchestrator</h2>
+                <p class="post-excerpt" data-en="Agent teams draw graphs; production runs queues. A 429 isn't an error — it's a scheduling decision someone else made about your system, and throttle-induced 'failures' become fictions the context keeps reasoning over. Classify calls at dispatch, build weighted fair lanes, encode a degradation ladder before the first 429 arrives." data-zh="团队画的是图，生产跑的是队列。429 不是错误——是别人替你的系统做的调度决策，而被限流压出来的「失败」会变成上下文里持续推理的虚构。在派发时分类调用、建加权公平车道、在第一个 429 到来之前写好降级阶梯。">Agent teams draw graphs; production runs queues. A 429 isn't an error — it's a scheduling decision someone else made about your system, and throttle-induced 'failures' become fictions the context.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-22-a-retry-is-a-different-run.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 22, 2026</span>
@@ -108,19 +121,6 @@
             </a>
         </div>
 
-        <div class="post-item fade-in">
-            <a href="posts/2026-12-19-every-agent-starts-lost.html" class="post-item-inner">
-                <div class="post-meta">
-                    <span class="post-date">December 19, 2026</span>
-                    <span class="post-dot"></span>
-                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
-                </div>
-                <h2 class="post-title" data-en="Every Agent Starts Lost" data-zh="每个智能体都从迷路开始">Every Agent Starts Lost</h2>
-                <p class="post-excerpt" data-en="Every cold-start run pays the same orientation toll — twenty tool calls of greps, wrong files, and confidently wrong turns — and the map it builds evaporates with the session. The fix is treating orientation as a persistent, queryable artifact: landmarks, routes, hazards, and dead ends, maintained with per-region trust levels and shared across the swarm. The second run into a repository should never pay the first run's toll." data-zh="每次冷启动都交同一笔定位过路费——二十次工具调用的 grep、错文件和自信的错路——而它建立起来的地图随会话蒸发。解法是把定位当作持久、可查询的工件：地标、路线、危险区和死胡同，按区域维护信任等级，并在蜂群间共享。第二次进入一个仓库，不该再交第一次的过路费。">Every cold-start run pays the same orientation toll — twenty tool calls of greps, wrong files, and confidently wrong turns — and the map it builds evaporates with the session. The fix is treating.</p>
-                <span class="post-arrow">→</span>
-            </a>
-        </div>
-
         </div>
 
         <div class="preview-section">
@@ -134,6 +134,50 @@
             <div class="news-list">
 
                         <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/2086719038798102529/diJGKpOE_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Kimi.ai<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@Kimi_Moonshot · Dec 22</span>
+                </div>
+                <span class="news-badge" style="background:#6366F1">Kimi</span>
+            </div>
+            <div class="tweet-body" data-en="Meet Kimi K3.2 Flash — our first Flash model for everyday work, built for speed and cost efficiency.
+
+1M context. Native image &amp; video inputs.
+
+Rolling out today across Kimi Work, Kimi Code, https://Kimi.ai, and the Kimi app. 
+
+🔗 Tech Blog: https://kimi.ai/blog/kimi-k3-2-flash" data-zh="月之暗面发布 Kimi K3.2 Flash——首个面向日常工作的 Flash 级模型，主打速度与成本效率：1M 上下文，原生图像与视频输入，即日起在 Kimi Work、Kimi Code、开放平台与 Kimi App 滚动上线。">Meet Kimi K3.2 Flash — our first Flash model for everyday work, built for speed and cost efficiency.
+
+1M context. Native image &amp; video inputs.
+
+Rolling out today across Kimi Work, Kimi Code, https://Kimi.ai, and the Kimi app. 
+
+🔗 Tech Blog: https://kimi.ai/blog/kimi-k3-2-flash</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HaG9VUbbEAAAxg3.jpg?name=orig">
+            <img src="https://pbs.twimg.com/media/HaG9VUbbEAAAxg3.jpg?name=orig" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    479
+                </a>
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    1.1K
+                </a>
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    11.5K
+                </a>
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
             <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
@@ -171,6 +215,50 @@ Attackers can analyze a firmware update the moment it goes live. Security teams 
 
         <article class="tweet-card fade-in">
             <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@OpenAI · Dec 22</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="Introducing GPT-6.2 Cyber—our best model for finding exploits, writing patches, and red teaming those fixes before release.
+
+Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as they’re found and reported.
+
+That’s why we’re also expanding the Daybreak Blue alpha for GPT-6 Astra and GPT-6.1 Sol, with plans to bring more cyber-critical models to defenders broadly in the new year.
+
+https://openai.com/index/introducing-gpt-6-2-cyber/" data-zh="OpenAI 发布 GPT-6.2 Cyber——专攻漏洞挖掘、补丁编写、并在上线前对修复做红队验证的最强安全模型。同时扩大 GPT-6 Astra 与 GPT-6.1 Sol 的 Daybreak Blue alpha 计划，新一年将向防御方开放更多安全关键模型。">Introducing GPT-6.2 Cyber—our best model for finding exploits, writing patches, and red teaming those fixes before release.
+
+Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as they’re found and reported.
+
+That’s why we’re also expanding the Daybreak Blue alpha for GPT-6 Astra and GPT-6.1 Sol, with plans to bring more cyber-critical models to defenders broadly in the new year.
+
+https://openai.com/index/introducing-gpt-6-2-cyber/</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HaFwv9UbEAAnfVm.jpg?name=orig">
+            <img src="https://pbs.twimg.com/media/HaFwv9UbEAAnfVm.jpg?name=orig" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    711
+                </a>
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    807
+                </a>
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    10.8K
+                </a>
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/1950950107937185792/QOfEjFoJ_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
                     <span class="tweet-name">Claude<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
@@ -201,72 +289,6 @@ Attackers can analyze a firmware update the moment it goes live. Security teams 
             </div>
         </article>
 
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1798110641414443008/XP8gyBaY_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">Anthropic<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@AnthropicAI · Dec 22</span>
-                </div>
-                <span class="news-badge" style="background:#D4A574">Anthropic</span>
-            </div>
-            <div class="tweet-body" data-en="We’re publishing technical overviews of how we train our models to be aligned, and how we evaluate the effectiveness of our alignment methods.
-
-Read more here: https://www.anthropic.com/research/aligning-claude" data-zh="Anthropic 发布技术综述，公开如何训练模型保持对齐（aligned），以及如何评估对齐方法的有效性，研究文档见 anthropic.com/research/aligning-claude。">We’re publishing technical overviews of how we train our models to be aligned, and how we evaluate the effectiveness of our alignment methods.
-
-Read more here: https://www.anthropic.com/research/aligning-claude</div>
-            <div class="tweet-footer">
-                <a href="https://x.com/AnthropicAI/status/2135070130212159638" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    583
-                </a>
-                <a href="https://x.com/AnthropicAI/status/2135070130212159638" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    211
-                </a>
-                <a href="https://x.com/AnthropicAI/status/2135070130212159638" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    2.6K
-                </a>
-                <a href="https://x.com/AnthropicAI/status/2135070130212159638" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
-        <article class="tweet-card fade-in">
-            <div class="tweet-header">
-                <img src="https://pbs.twimg.com/profile_images/1695024885070737408/-M-HSH5P_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
-                <div class="tweet-author">
-                    <span class="tweet-name">Google DeepMind<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
-                    <span class="tweet-handle">@GoogleDeepMind · Dec 21</span>
-                </div>
-                <span class="news-badge" style="background:#4285F4">Google</span>
-            </div>
-            <div class="tweet-body" data-en="Over 10,000 academic and nonprofit researchers are already using Gemini models in <a href=&quot;https://x.com/Antigravity&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>@Antigravity</a> across theory, computation, clinical studies, and more.
-
-Find out more → https://goo.gle/49nTGf2" data-zh="DeepMind：已有超过 1 万名学术与非营利机构研究者在 Antigravity 中使用 Gemini 模型，覆盖理论研究、计算、临床研究等领域。">Over 10,000 academic and nonprofit researchers are already using Gemini models in <a href="https://x.com/Antigravity" target="_blank" rel="noopener">@Antigravity</a> across theory, computation, clinical studies, and more.
-
-Find out more → https://goo.gle/49nTGf2</div>
-            <div class="tweet-footer">
-                <a href="https://x.com/GoogleDeepMind/status/2135015344989261907" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
-                    2
-                </a>
-                <a href="https://x.com/GoogleDeepMind/status/2135015344989261907" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-                    4
-                </a>
-                <a href="https://x.com/GoogleDeepMind/status/2135015344989261907" target="_blank" rel="noopener" class="tweet-stat">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-                    65
-                </a>
-                <a href="https://x.com/GoogleDeepMind/status/2135015344989261907" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
-                    View on X →
-                </a>
-            </div>
-        </article>
-
             </div>
         </div>
     </section>
@@ -275,6 +297,19 @@ Find out more → https://goo.gle/49nTGf2</div>
     <section class="post-list tab-pane" id="pane-blog">
 
                 <div class="post-item fade-in">
+            <a href="posts/2026-12-23-the-rate-limiter-is-the-real-orchestrator.html" class="post-item-inner">
+                <div class="post-meta">
+                    <span class="post-date">December 23, 2026</span>
+                    <span class="post-dot"></span>
+                    <span class="post-read" data-i18n="blog.read8">8 min read</span>
+                </div>
+                <h2 class="post-title" data-en="The Rate Limiter Is the Real Orchestrator" data-zh="限流器才是真正的编排器">The Rate Limiter Is the Real Orchestrator</h2>
+                <p class="post-excerpt" data-en="Agent teams draw graphs; production runs queues. A 429 isn't an error — it's a scheduling decision someone else made about your system, and throttle-induced 'failures' become fictions the context keeps reasoning over. Classify calls at dispatch, build weighted fair lanes, encode a degradation ladder before the first 429 arrives." data-zh="团队画的是图，生产跑的是队列。429 不是错误——是别人替你的系统做的调度决策，而被限流压出来的「失败」会变成上下文里持续推理的虚构。在派发时分类调用、建加权公平车道、在第一个 429 到来之前写好降级阶梯。">Agent teams draw graphs; production runs queues. A 429 isn't an error — it's a scheduling decision someone else made about your system, and throttle-induced 'failures' become fictions the context.</p>
+                <span class="post-arrow">→</span>
+            </a>
+        </div>
+
+        <div class="post-item fade-in">
             <a href="posts/2026-12-22-a-retry-is-a-different-run.html" class="post-item-inner">
                 <div class="post-meta">
                     <span class="post-date">December 22, 2026</span>
@@ -2142,6 +2177,50 @@ Find out more → https://goo.gle/49nTGf2</div>
 
                     <article class="tweet-card fade-in">
             <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/2086719038798102529/diJGKpOE_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">Kimi.ai<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@Kimi_Moonshot · Dec 22</span>
+                </div>
+                <span class="news-badge" style="background:#6366F1">Kimi</span>
+            </div>
+            <div class="tweet-body" data-en="Meet Kimi K3.2 Flash — our first Flash model for everyday work, built for speed and cost efficiency.
+
+1M context. Native image &amp; video inputs.
+
+Rolling out today across Kimi Work, Kimi Code, https://Kimi.ai, and the Kimi app. 
+
+🔗 Tech Blog: https://kimi.ai/blog/kimi-k3-2-flash" data-zh="月之暗面发布 Kimi K3.2 Flash——首个面向日常工作的 Flash 级模型，主打速度与成本效率：1M 上下文，原生图像与视频输入，即日起在 Kimi Work、Kimi Code、开放平台与 Kimi App 滚动上线。">Meet Kimi K3.2 Flash — our first Flash model for everyday work, built for speed and cost efficiency.
+
+1M context. Native image &amp; video inputs.
+
+Rolling out today across Kimi Work, Kimi Code, https://Kimi.ai, and the Kimi app. 
+
+🔗 Tech Blog: https://kimi.ai/blog/kimi-k3-2-flash</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HaG9VUbbEAAAxg3.jpg?name=orig">
+            <img src="https://pbs.twimg.com/media/HaG9VUbbEAAAxg3.jpg?name=orig" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    479
+                </a>
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    1.1K
+                </a>
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    11.5K
+                </a>
+                <a href="https://x.com/Kimi_Moonshot/status/2135195945151471724" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
                 <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
                 <div class="tweet-author">
                     <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
@@ -2171,6 +2250,50 @@ Attackers can analyze a firmware update the moment it goes live. Security teams 
                     256
                 </a>
                 <a href="https://x.com/OpenAI/status/2135114767421653372" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
+                    View on X →
+                </a>
+            </div>
+        </article>
+
+        <article class="tweet-card fade-in">
+            <div class="tweet-header">
+                <img src="https://pbs.twimg.com/profile_images/1885410181409820672/ztsaR0JW_200x200.jpg" alt="" class="tweet-avatar" loading="lazy" />
+                <div class="tweet-author">
+                    <span class="tweet-name">OpenAI<svg class="verified-badge" width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M20.396 11c-.018-.646-.215-1.275-.57-1.816-.354-.54-.852-.972-1.438-1.246.223-.607.27-1.264.14-1.897-.131-.634-.437-1.218-.882-1.687-.47-.445-1.053-.75-1.687-.882-.633-.13-1.29-.083-1.897.14-.273-.587-.704-1.086-1.245-1.44S11.647 1.62 11 1.604c-.646.017-1.273.213-1.813.568s-.972.854-1.245 1.44c-.608-.223-1.267-.272-1.902-.14-.635.13-1.22.436-1.69.882-.445.47-.749 1.055-.878 1.688-.13.633-.08 1.29.144 1.896-.587.274-1.087.705-1.443 1.245-.356.54-.555 1.17-.574 1.817.02.647.218 1.276.574 1.817.356.54.856.972 1.443 1.245-.224.606-.274 1.263-.144 1.896.13.634.433 1.218.877 1.688.47.443 1.054.747 1.687.878.633.132 1.29.084 1.897-.136.274.586.705 1.084 1.246 1.439.54.354 1.17.551 1.816.569.647-.016 1.276-.213 1.817-.567s.972-.854 1.245-1.44c.604.239 1.266.296 1.903.164.636-.132 1.22-.447 1.68-.907.46-.46.776-1.044.908-1.681s.075-1.299-.165-1.903c.586-.274 1.084-.705 1.439-1.246.354-.54.551-1.17.569-1.816zM9.662 14.85l-3.429-3.428 1.293-1.302 2.072 2.072 4.4-4.794 1.347 1.246z" fill="currentColor"/></svg></span>
+                    <span class="tweet-handle">@OpenAI · Dec 22</span>
+                </div>
+                <span class="news-badge" style="background:#10A37F">OpenAI</span>
+            </div>
+            <div class="tweet-body" data-en="Introducing GPT-6.2 Cyber—our best model for finding exploits, writing patches, and red teaming those fixes before release.
+
+Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as they’re found and reported.
+
+That’s why we’re also expanding the Daybreak Blue alpha for GPT-6 Astra and GPT-6.1 Sol, with plans to bring more cyber-critical models to defenders broadly in the new year.
+
+https://openai.com/index/introducing-gpt-6-2-cyber/" data-zh="OpenAI 发布 GPT-6.2 Cyber——专攻漏洞挖掘、补丁编写、并在上线前对修复做红队验证的最强安全模型。同时扩大 GPT-6 Astra 与 GPT-6.1 Sol 的 Daybreak Blue alpha 计划，新一年将向防御方开放更多安全关键模型。">Introducing GPT-6.2 Cyber—our best model for finding exploits, writing patches, and red teaming those fixes before release.
+
+Working with maintainers, we’ve also heard how important it is for everyone to use frontier models to fix bugs as fast as they’re found and reported.
+
+That’s why we’re also expanding the Daybreak Blue alpha for GPT-6 Astra and GPT-6.1 Sol, with plans to bring more cyber-critical models to defenders broadly in the new year.
+
+https://openai.com/index/introducing-gpt-6-2-cyber/</div>
+        <div class="tweet-media-link" data-full="https://pbs.twimg.com/media/HaFwv9UbEAAnfVm.jpg?name=orig">
+            <img src="https://pbs.twimg.com/media/HaFwv9UbEAAnfVm.jpg?name=orig" alt="" class="tweet-media" loading="lazy" />
+        </div>
+            <div class="tweet-footer">
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 1.999l-8.12 8.12L12 13.87l-2.88-2.75L1 1.999M1 9.999l6.12 6.12L11 19.87l2.88-2.75L23 9.999"/></svg>
+                    711
+                </a>
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                    807
+                </a>
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-stat">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                    10.8K
+                </a>
+                <a href="https://x.com/OpenAI/status/2135114759423078503" target="_blank" rel="noopener" class="tweet-open" data-i18n="news.viewOnX">
                     View on X →
                 </a>
             </div>
