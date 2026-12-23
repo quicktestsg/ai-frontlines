@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Open Weights Don't Ship the Loop — AI Frontlines</title>
+<meta content="Frontier weights are increasingly a downloadable, checksummed file — and two teams running the identical bytes ship wildly different products. What transfers with the download is a distribution of capabilities. What doesn't transfer is the loop: context curriculum, tool contracts, verifiers, the eval suite. Pin the hash if you like — behavior still isn't reproducible, because behavior was never in the file." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 24, 2026" data-zh="2026年12月24日">December 24, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Open Weights Don't Ship the Loop" data-zh="开放权重交付不了循环">Open Weights Don't Ship the Loop</h1>
+<p class="post-header-deck" data-en="Frontier weights are increasingly a downloadable, checksummed file anyone can host — and two teams running the identical bytes will still ship wildly different products. What transfers with the download is a distribution of capabilities. What doesn't transfer is the loop: the context curriculum, the tool contracts, the verifier layer, the eval suite. The demo everyone remembers ran on the loop. Pin the hash if it makes you feel better; behavior was never in the file, and reproducibility is a property of the system around the weights, not the weights." data-zh="前沿权重越来越多地成了可下载、可校验的文件，谁都能托管——但两个运行完全相同字节的团队，交付的仍是截然不同的产品。随下载一起转移的是能力的分布。不转移的是循环：上下文课程、工具契约、验证层、评测套件。所有人记住的那场 demo，跑在循环上，不是权重上。校验和想锁就锁，反正行为从来不在文件里——可复现性属于权重周围的系统，而不属于权重本身。">Frontier weights are increasingly a downloadable, checksummed file anyone can host — and two teams running the identical bytes will still ship wildly different products.</p>
+</header>
+<article class="post-body">
+<p data-en="Download day has become a ritual. The weights appear, the checksum circulates, someone posts the SHA-256 like it's a notarized seal. The serving stack is already waiting — inference engines of every flavor, quantization recipes, the deployment notes copied from the last release. Within a day, benchmark numbers replicate to the decimal. This is the part that works beautifully: a multi-hundred-gigabyte artifact arrives anywhere on earth, byte-identical, and performs exactly as advertised on the standard suites. Then the same team wraps the same weights in its own agent harness, points it at real work — and produces a product that behaves nothing like the flagship app built on those very weights. The gap is not a bug in the download. The download never contained the product." data-zh="下载日已经成了一种仪式。权重出现，校验和流传开来，有人把 SHA-256 贴出来，像盖了公证章。推理栈早已就位——各家的推理引擎、量化配方、从上一代复制来的部署笔记。一天之内，基准数字复现到小数点后。这是运转得最漂亮的部分：一个几百 GB 的制品抵达地球任何角落，逐字节一致，在标准测试套件上的表现与宣称分毫不差。然后同一个团队把同样的权重装进自己的 agent harness，指向真实工作——产出的产品，却与用这同一份权重打造的旗舰应用行为毫无相似之处。这个差距不是下载的缺陷。下载里从来就没有产品。">Download day has become a ritual. The weights appear, the checksum circulates, the serving stack is already waiting. Within a day, benchmark numbers replicate to the decimal. Then the same weights wrapped in a local harness produce a product that behaves nothing like the flagship app built on those very weights.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrO1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrO2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE DOWNLOAD vs THE DEMO" data-zh="下载下来的 vs demo 里跑的" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE DOWNLOAD vs THE DEMO</text>
+<!-- top lane: what the file contains -->
+<text data-en="WHAT ARRIVES ON DISK" data-zh="落盘的是什么" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="58">WHAT ARRIVES ON DISK</text>
+<rect fill="var(--accent-dim)" height="58" rx="9" stroke="var(--accent-3)" stroke-width="2" width="150" x="40" y="70"></rect>
+<text data-en="weights.safetensors" data-zh="weights.safetensors" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="115" y="92">weights.safetensors</text>
+<text data-en="sha256 · config · tokenizer" data-zh="sha256 · config · tokenizer" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="115" y="110">sha256 · config · tokenizer</text>
+<path d="M190 99 L220 99" fill="none" marker-end="url(#arrO1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="96" x="224" y="82"></rect>
+<text data-en="local serving" data-zh="本地推理" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="272" y="103">local serving</text>
+<path d="M320 99 L350 99" fill="none" marker-end="url(#arrO1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="44" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="180" x="354" y="77"></rect>
+<text data-en="benchmarks replicate ✓" data-zh="基准复现 ✓" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="444" y="96">benchmarks replicate ✓</text>
+<text data-en="to the decimal" data-zh="精确到小数点后" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="444" y="112">to the decimal</text>
+<text data-en="the file is exactly what it claims to be" data-zh="文件分毫不差" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="40" y="142">the file is exactly what it claims to be</text>
+<!-- divider -->
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="40" x2="580" y1="162" y2="162"></line>
+<!-- bottom lane: what the flagship product runs -->
+<text data-en="WHAT THE FLAGSHIP APP RUNS" data-zh="旗舰应用跑的是什么" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="start" x="40" y="190">WHAT THE FLAGSHIP APP RUNS</text>
+<rect fill="var(--bg-surface)" height="34" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="86" x="40" y="202"></rect>
+<text data-en="the weights" data-zh="同一份权重" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="83" y="223">the weights</text>
+<path d="M126 219 L156 219" fill="none" marker-end="url(#arrO2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="118" rx="10" stroke="var(--accent)" stroke-width="2" width="380" x="160" y="160"></rect>
+<text data-en="THE LOOP" data-zh="循环" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="800" text-anchor="middle" x="350" y="180">THE LOOP</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent)" stroke-width="1.2" width="170" x="172" y="192"></rect>
+<text data-en="context curriculum" data-zh="上下文课程" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="257" y="209">context curriculum</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent)" stroke-width="1.2" width="170" x="352" y="192"></rect>
+<text data-en="typed tool contracts" data-zh="类型化工具契约" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="437" y="209">typed tool contracts</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent)" stroke-width="1.2" width="170" x="172" y="226"></rect>
+<text data-en="verifier layer" data-zh="验证层" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="257" y="243">verifier layer</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent)" stroke-width="1.2" width="170" x="352" y="226"></rect>
+<text data-en="eval suite · regressions" data-zh="评测套件 · 回归" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="437" y="243">eval suite · regressions</text>
+<text data-en="none of this is in the tarball" data-zh="这些都不在压缩包里" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="350" y="268">none of this is in the tarball</text>
+<!-- bottom band -->
+<path d="M350 278 L350 288" fill="none" marker-end="url(#arrO2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="42" opacity="0.5" rx="8" width="540" x="40" y="292"></rect>
+<text data-en="→ the product people remember ran on the loop, not the file" data-zh="→ 用户记住的产品，跑在循环上，不是文件上" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="318">→ the product people remember ran on the loop, not the file</text>
+</svg>
+<p class="diagram-caption" data-en="Two artifacts share one file. The top lane is what gets downloaded and verified: identical everywhere, and honest about it. The bottom lane is what the flagship product actually runs: a loop assembled from context construction, tool schemas, verifiers, and an eval suite that never leaves the building. The download transfers capability. The loop is what converts capability into behavior — and behavior, not capability, is what users experience, what reviewers benchmark, and what the demo was showing." data-zh="两份制品共用同一个文件。上面一条是下载到并校验的东西：处处一致，而且对此诚实。下面一条是旗舰产品真正运行的东西：由上下文构造、工具 schema、验证层和一套从不离开大楼的评测套件组装成的循环。下载转移的是能力。循环把能力转化为行为——而用户体验到的、评测者测的、demo 所展示的，是行为，不是能力。">Two artifacts share one file. The top lane is what gets downloaded and verified — identical everywhere, honest about it. The bottom lane is what the flagship product actually runs. The download transfers capability; the loop converts capability into behavior.</p>
+</div>
+<h3 data-en="The same weights are two different products" data-zh="同一份权重，两个不同的产品">The same weights are two different products</h3>
+<p data-en="The weights define a distribution over behaviors. The loop is the policy that samples from it. Temperature and sampling parameters are the trivial part of that policy; the load-bearing part is everything the harness decides before a single token is generated: what goes into the context and in what order, how tools are described and validated, what happens when a call fails, what gets verified before anything is shown to a user. Two loops over the same distribution can land at completely different points — one that looks like a careful engineer and one that looks like a confident liar. This is why benchmark parity tells you so little about product parity. A benchmark is a loop designed by the benchmark authors: fixed prompt, fixed context, fixed scoring. It measures the ceiling of the distribution. The product samples the distribution under adversarial, messy, budget-constrained conditions that the benchmark never constructed. A team that replicates the benchmark scores has confirmed it owns the engine. It has learned nothing about the chassis, and the chassis is what crosses the finish line." data-zh="权重定义了一个行为分布。循环是从中采样的策略。温度和采样参数是策略里最不起眼的部分；真正承重的，是 harness 在生成第一个 token 之前决定的一切：什么进上下文、按什么顺序、工具如何被描述与校验、调用失败时会发生什么、展示给用户之前有什么被验证过。同一个分布上的两个循环，可以落在完全不同的位置——一个像严谨的工程师，一个像自信的说谎者。这就是为什么基准持平对产品持平的说明力如此之小。基准是一个由出题人设计的循环：固定提示、固定上下文、固定评分。它测的是分布的上限。产品则是在基准从未构造过的对抗、混乱、预算受限的条件下，对分布进行采样。一个复现了基准分数的团队，确认了自己拥有发动机。它对底盘一无所获，而冲过终点线的是底盘。">The weights define a distribution over behaviors. The loop is the policy that samples from it. Two loops over the same distribution can land at completely different points — one that looks like a careful engineer and one that looks like a confident liar.</p>
+<blockquote data-en="The file answers 'what can this model do?' The loop answers 'what will it do, here, in the next thirty seconds?' — and only the second question ever reaches a user." data-zh="文件回答的是「这个模型能做什么」。循环回答的是「它接下来三十秒会做什么」——而到达用户那里的，只有第二个问题。">The file answers 'what can this model do?' The loop answers 'what will it do, here, in the next thirty seconds?' — and only the second question ever reaches a user.</blockquote>
+<h3 data-en="Pinning the hash pins the wrong thing" data-zh="锁定哈希，锁错了对象">Pinning the hash pins the wrong thing</h3>
+<p data-en="Engineering instinct says: pin the dependency, get the reproducibility. With model weights this half-works. Same hash, same serving stack, same inputs — mostly the same logits, modulo nondeterminism in kernels and batching. But the behavior users experience is not a function of the weights alone. It is a function of the weights multiplied by an environment that nobody checksums: the tool schemas, which drift as APIs version; the retrieval corpus, which rots as sources go stale; the upstream services the loop calls, which change their rate limits, their latency, their error shapes; the retry policy, which someone rewrote last sprint. Six months after pinning, a team runs 'the same model' and gets different behavior on identical tasks — not because the file changed, but because the world the file talks to did. The hash stops at the file. Behavior was never inside it. Reproducibility of an agent system is reproducibility of the loop, and the loop has no hash. If that sounds unfixable, it isn't — it just means the discipline moves from pinning to gating, from verifying inputs once to verifying behavior continuously." data-zh="工程直觉说：锁住依赖，就得到可复现性。对模型权重来说，这只能算半个成立。同一哈希、同一推理栈、同一输入——大体相同的 logits，扣除内核与批处理里的非确定性。但用户体验到的行为并不是权重的单变量函数。它是权重乘以一个没人做校验的环境：工具 schema 随 API 版本漂移；检索语料随来源过期而腐烂；循环调用的上游服务改了限流、延迟和错误形态；重试策略上上个冲刺被人重写了。锁定之后的六个月，团队运行「同一个模型」，在完全相同的任务上得到不同的行为——不是因为文件变了，而是因为文件对话的世界变了。哈希止步于文件。行为从来不在文件里。智能体系统的可复现性，是循环的可复现性，而循环没有哈希。如果这听起来无解，其实不然——只是纪律要从「锁定」移到「门禁」，从一次性校验输入，移到持续校验行为。">Engineering instinct says: pin the dependency, get the reproducibility. With weights this half-works. But behavior is the weights multiplied by an environment nobody checksums — tool schemas, retrieval corpus, upstream services, retry policies. The hash stops at the file.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrP1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrP2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE HASH STOPS AT THE FILE" data-zh="哈希止步于文件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE HASH STOPS AT THE FILE</text>
+<!-- time axis -->
+<line stroke="var(--border)" stroke-width="1" x1="60" x2="60" y1="50" y2="250"></line>
+<text data-en="t₀" data-zh="t₀" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="60" y="266">t₀</text>
+<text data-en="six months" data-zh="六个月后" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="400" y="266">six months</text>
+<line stroke="var(--border)" stroke-dasharray="3,5" stroke-width="1" x1="400" x2="400" y1="50" y2="250"></line>
+<!-- weights lane: pinned -->
+<text data-en="WEIGHTS · PINNED" data-zh="权重 · 已锁定" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="80" y="66">WEIGHTS · PINNED</text>
+<rect fill="var(--accent-dim)" height="30" rx="6" stroke="var(--accent)" stroke-width="2" width="300" x="80" y="76"></rect>
+<text data-en="same hash · sha256 unchanged · frozen" data-zh="同一哈希 · sha256 未变 · 冻结" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="230" y="96">same hash · sha256 unchanged · frozen</text>
+<!-- environment lane: drifting -->
+<text data-en="ENVIRONMENT · UNCHECKSUMMED" data-zh="环境 · 无人校验" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="80" y="132">ENVIRONMENT · UNCHECKSUMMED</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--text-tertiary)" stroke-width="1.2" width="90" x="80" y="142"></rect>
+<text data-en="tools v2" data-zh="工具 v2" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="125" y="159">tools v2</text>
+<path d="M170 155 L200 155" fill="none" marker-end="url(#arrP2)" stroke="var(--accent-3)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.5" width="90" x="204" y="142"></rect>
+<text data-en="tools v3" data-zh="工具 v3" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="249" y="159">tools v3</text>
+<path d="M294 155 L324 155" fill="none" marker-end="url(#arrP2)" stroke="var(--accent-3)" stroke-width="1.2"></path>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="328" y="142"></rect>
+<text data-en="API gone / 429 shape" data-zh="API 消失 / 429 变形" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="388" y="159">API gone / 429 shape</text>
+<text data-en="corpus rots · retries rewritten · latency budget moved" data-zh="语料腐烂 · 重试被重写 · 延迟预算被挪" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="start" x="80" y="190">corpus rots · retries rewritten · latency budget moved</text>
+<!-- behavior lane: drifting anyway -->
+<text data-en="BEHAVIOR" data-zh="行为" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="80" y="212">BEHAVIOR</text>
+<path d="M80 244 C 180 244, 260 200, 400 176" fill="none" stroke="var(--accent-2)" stroke-width="2.5"></path>
+<circle cx="80" cy="244" fill="var(--accent-2)" r="5"></circle>
+<circle cx="400" cy="176" fill="var(--accent-3)" r="5"></circle>
+<text data-en="same weights, same tasks" data-zh="同样权重，同样任务" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" text-anchor="start" x="80" y="232">same weights, same tasks</text>
+<text data-en="different behavior" data-zh="行为已经不同" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="400" y="162">different behavior</text>
+<!-- verdict -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="540" x="40" y="272"></rect>
+<text data-en="The file is frozen. The product on top of it never was." data-zh="文件冻结了。压在它上面的产品从来没有。" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="297">The file is frozen. The product on top of it never was.</text>
+</svg>
+<p class="diagram-caption" data-en="Three lanes, one timeline. The weights lane is frozen — the one thing a hash can protect. The environment lane drifts constantly, and none of it is covered by any checksum: tool versions, corpus freshness, upstream API shapes, the retry policy someone rewrote. The behavior lane — what the system actually does — inherits the drift, because behavior is a product of both lanes. This is why 'we pinned the model' buys almost nothing in an agent system: it freezes the input that was already stable, and leaves unfrozen everything that was actually moving." data-zh="三条车道，一条时间线。权重那条被冻结——这是哈希唯一能保护的东西。环境那条在持续漂移，而没有任何校验和覆盖它：工具版本、语料新鲜度、上游 API 形态、被人重写的重试策略。行为那条——系统实际做的事——继承了这份漂移，因为行为是两条车道的乘积。这就是为什么在智能体系统里「我们锁定了模型」几乎买不到任何东西：它冻结的是本来就稳定的输入，而真正在动的一切，原封未动。">Three lanes, one timeline. The weights lane is frozen — the one thing a hash can protect. The environment lane drifts constantly, and behavior inherits the drift, because behavior is a product of both lanes.</p>
+</div>
+<h3 data-en="When capability is a commodity, the asset moves" data-zh="能力成为大宗商品时，资产会搬家">When capability is a commodity, the asset moves</h3>
+<p data-en="If capable weights are downloadable, the weights stop being the moat — for the lab that released them and for the team that downloaded them alike. What stays scarce is everything the tarball doesn't carry. First, the eval suite: the set of golden tasks, adversarial cases, and behavioral contracts that encodes what 'working' means for a specific product. That suite is what lets a team change its loop — swap a context strategy, restructure tools — without flying blind; it is the only artifact that pins behavior, because it measures behavior instead of trusting it. Second, the loop itself as a versioned, reviewable artifact: schema changes gated like migrations, context policies tested like code, degradation ladders encoded before scarcity arrives. Third, the environment contract: snapshots of the tool surface and corpus the loop depends on, refreshed on a schedule, so 'the world changed' is detected by a gate instead of discovered by users. None of this arrives with the download, and all of it is where the engineering now lives. The teams building on open weights as if the weights were the product will keep shipping engines that don't start. The ones that treat the download as raw capability — and invest accordingly in the loop, the gates, and the suite — get to build the thing the demo was actually showing." data-zh="如果有能力的权重可以下载，权重就不再是护城河——对放出它的实验室和下载它的团队都一样。保持稀缺的是压缩包不携带的一切。第一，评测套件：一组黄金任务、对抗样例和行为契约，编码着「能用」对某个具体产品意味着什么。正是这套件让团队可以改动循环——换一种上下文策略、重构工具——而不至于盲飞；它是唯一能钉住行为的制品，因为它度量行为，而不是信任行为。第二，循环本身作为带版本、可评审的制品：schema 变更像迁移一样过门禁、上下文策略像代码一样被测试、降级阶梯在稀缺到来之前就写好。第三，环境契约：循环所依赖的工具面与语料的快照，按计划刷新，让「世界变了」由门禁发现，而不是由用户发现。这些没有一样随下载抵达，而全部都是工程如今所在的地方。把开放权重当成本体来建的团队，会继续交付发动不起来的发动机。把下载当作原始能力、并相应投入循环、门禁与套件的团队，才有机会做出 demo 真正展示的那个东西。">If capable weights are downloadable, the weights stop being the moat. What stays scarce is everything the tarball doesn't carry: the eval suite that pins behavior, the loop as a versioned artifact, the environment contract that detects drift by gate instead of by users.</p>
+<p data-en="The ritual of download day — the checksum, the replicated benchmarks, the satisfied close of the tab — is worth keeping. It is honest work, and it is genuinely harder than it looks. But it should end with an uncomfortable acknowledgment rather than a feeling of arrival: everything just verified was capability, and capability was never the hard part. The hard part is the loop — and the loop was never in the file.  Hash what you can. Gate what you can't. And when a download day ends with the loop untouched, assume the product hasn't started yet." data-zh="下载日的仪式——校验和、复现的基准、心满意足地合上标签页——值得保留。它是诚实的工作，而且确实比看上去难。但它应该以一个不太舒服的承认来收尾，而不是一种抵达感：刚刚验证的一切都是能力，而能力从来不是难的部分。难的部分是循环——循环从来不在文件里。能锁的去锁。锁不住的设门禁。而当一个下载日结束时循环纹丝未动，就假设产品还没有开始。">The ritual of download day — the checksum, the replicated benchmarks, the satisfied close of the tab — is honest work. But it should end with an uncomfortable acknowledgment: everything just verified was capability, and the hard part was never in the file.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
