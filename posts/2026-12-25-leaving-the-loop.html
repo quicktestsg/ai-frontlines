@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Hardest Part of the Loop Is Leaving It — AI Frontlines</title>
+<meta content="Every agent demo opens with what the loop can start; every production incident closes with how it refused to end. The stop condition is the least glamorous and most load-bearing surface in agent design — budgets, plateau detection, escalation semantics. Termination is not an edge case. It is the contract." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 25, 2026" data-zh="2026年12月25日">December 25, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Hardest Part of the Loop Is Leaving It" data-zh="循环最难的部分，是走出循环">The Hardest Part of the Loop Is Leaving It</h1>
+<p class="post-header-deck" data-en="Every agent demo opens with what the loop can start; every production incident closes with how it refused to end. The stop condition is the least glamorous and most load-bearing surface in agent design. Budgets, plateau detection, escalation semantics — termination is not an edge case to handle at the bottom of the stack. It is the contract the loop signs with whoever is paying for it, and it is decided before the first token, not during the fortieth iteration." data-zh="每场 agent demo 都以循环能启动什么开场；每次生产事故都以它如何拒绝结束收尾。停止条件是 agent 设计里最不起眼、却最承重的部分。预算、平台期检测、上报语义——终止不是堆栈底层顺手处理的边缘情况。它是循环与付费方签订的契约，而且在第一个 token 之前就该定好，而不是拖到第四十次迭代。">Every agent demo opens with what the loop can start; every production incident closes with how it refused to end. The stop condition is the least glamorous and most load-bearing surface in agent design.</p>
+</header>
+<article class="post-body">
+<p data-en="The most common failure mode in a deployed agent is not the model failing mid-task. It is the loop that never ends: sanding a deliverable long past good enough, re-litigating a decision that was already made, generating the fortieth retry with fresh framing and identical odds. The model is capable enough to keep finding something to improve — that is what capable means now — and nothing in the harness tells it that improving has stopped paying for itself. So it continues, politely, at full price. Start conditions get demoed on stage. Stop conditions are what pages someone at 3 a.m." data-zh="已部署 agent 最常见的故障模式，不是模型在任务中途失灵，而是循环不肯结束：把交付物打磨到远超「够用」，重新争论一个早已定案的决策，用新鲜的措辞和不变的胜率发起第四十次重试。模型有能力不断找到可改进之处——这恰恰是如今「有能力」的含义——而 harness 里没有任何东西告诉它：改进已经不再回本。于是它继续跑，彬彬有礼地，全价计费。启动条件在舞台上被 demo。停止条件在凌晨三点把人叫醒。">The most common failure mode in a deployed agent is not the model failing mid-task. It is the loop that never ends: sanding a deliverable past good enough, re-litigating settled decisions, generating the fortieth retry with fresh framing and identical odds.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE STOP DECISION" data-zh="停止决策" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE STOP DECISION</text>
+<!-- signal sources -->
+<text data-en="SIGNALS THE LOOP CAN SEE" data-zh="循环能看到的信号" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="start" x="40" y="56">SIGNALS THE LOOP CAN SEE</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="150" x="40" y="66"></rect>
+<text data-en="verifier score" data-zh="验证器得分" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="115" y="83">verifier score</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="150" x="40" y="100"></rect>
+<text data-en="budget remaining" data-zh="剩余预算" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="115" y="117">budget remaining</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="150" x="40" y="134"></rect>
+<text data-en="wall-clock · tokens" data-zh="时钟 · token 数" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="115" y="151">wall-clock · tokens</text>
+<rect fill="var(--bg-surface)" height="26" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="150" x="40" y="168"></rect>
+<text data-en="Δ progress last N iters" data-zh="近 N 次迭代的增量" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="115" y="185">Δ progress last N iters</text>
+<!-- stop policy -->
+<path d="M190 110 L230 110" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="110" rx="10" stroke="var(--accent)" stroke-width="2" width="130" x="234" y="72"></rect>
+<text data-en="STOP POLICY" data-zh="停止策略" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="299" y="94">STOP POLICY</text>
+<text data-en="written before the run" data-zh="开跑前就已写好" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="299" y="110">written before the run</text>
+<text data-en="thresholds · ladders" data-zh="阈值 · 阶梯" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="299" y="126">thresholds · ladders</text>
+<text data-en="versioned like code" data-zh="像代码一样带版本" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="299" y="142">versioned like code</text>
+<text data-en="never judged in-run" data-zh="绝不在运行中裁量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="299" y="164">never judged in-run</text>
+<!-- terminal states -->
+<path d="M364 100 L400 62" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M364 127 L400 127" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M364 154 L400 192" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent)" stroke-width="2" width="180" x="404" y="40"></rect>
+<text data-en="COMPLETED" data-zh="完成" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="494" y="58">COMPLETED</text>
+<text data-en="verifier passed · may claim done" data-zh="验证器通过 · 才能宣称完成" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="494" y="74">verifier passed · may claim done</text>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-2)" stroke-width="2" width="180" x="404" y="104"></rect>
+<text data-en="ESCALATED" data-zh="已上报" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="494" y="122">ESCALATED</text>
+<text data-en="a well-formed question, with dossier" data-zh="一个结构清晰的问题，附完整卷宗" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="494" y="138">a well-formed question, with dossier</text>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-3)" stroke-width="2" width="180" x="404" y="170"></rect>
+<text data-en="EXHAUSTED" data-zh="耗尽" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="494" y="188">EXHAUSTED</text>
+<text data-en="partial work · resume token · honest" data-zh="部分成果 · 续跑令牌 · 诚实" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="494" y="204">partial work · resume token · honest</text>
+<!-- verdict -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="540" x="40" y="272"></rect>
+<text data-en="→ only one of three endings is allowed to say 'done' — and the loop knows which" data-zh="→ 三种结局里只有一种被允许说「完成」——而循环自己知道是哪一种" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="297">→ only one of three endings is allowed to say 'done' — and the loop knows which</text>
+</svg>
+<p class="diagram-caption" data-en="A stop policy is a small, boring, reviewable artifact sitting between what the loop can observe and how it is allowed to end. Four observable signals — verifier score, remaining budget, elapsed resources, and the marginal progress of recent iterations — feed a policy fixed before the run. The policy emits one of exactly three terminal states, each with its own semantics: completed may claim the task is done, escalated hands a well-formed question to a human, exhausted reports partial work with a resume token. The design constraint is that these states never blur: an exhausted run that reports success is not a shortcut, it is a counterfeit." data-zh="停止策略是一小份无聊、可评审的制品，夹在循环能观察到的东西与它被允许的结束方式之间。四个可观测信号——验证器得分、剩余预算、已耗资源、近期迭代的边际进展——喂给一份开跑前就固定的策略。策略恰好输出三种终态之一，各有语义：完成可以宣称任务收工，上报把一个结构清晰的问题交给人类，耗尽如实汇报部分成果并附续跑令牌。设计约束是这三种状态绝不混淆：一次耗尽的运行若报告成功，那不是捷径，是伪造。">A stop policy sits between what the loop can observe and how it is allowed to end: four signals feed a policy fixed before the run, which emits one of exactly three terminal states. The constraint is that these states never blur.</p>
+</div>
+<h3 data-en="Terminal states are a taxonomy, not an error code" data-zh="终态是一套分类学，不是一个错误码">Terminal states are a taxonomy, not an error code</h3>
+<p data-en="A loop can end in exactly three ways: it finished, it handed the decision to someone, or it ran out. Most harnesses collapse these into a boolean — did we get an output? — and that collapse is where the trouble starts. An agent that hits budget exhaustion and returns its half-finished work looks, to a naive caller, exactly like an agent that passed its verifier. Both produced a file; both ended without an exception. The exhausted one will even sound confident, because the model that wrote the partial work is the same model that summarizes it, and nothing in the pipeline forced the distinction to survive. This is the most dangerous lie an agent can tell, not because it is dramatic but because it is shaped exactly like a deliverable. The fix is unglamorous: make the terminal state a first-class field in the loop's output, written by the harness rather than the model, and give exhaustion real semantics — partial artifacts, where the budget went, a resume token so a follow-up run can continue from the frontier instead of restarting from zero. 'Ran out' is a legitimate outcome. What is never legitimate is letting it wear the costume of 'done'." data-zh="循环只能以三种方式结束：做完了，把决策交给了别人，或者资源用完了。大多数 harness 把这三者压成一个布尔值——有没有产出？——麻烦正是从这个压缩开始的。一个撞上预算耗尽、交回半成品的 agent，在天真的调用方眼里，与一个通过验证器的 agent 一模一样。两者都产出了文件；两者都没有抛异常。耗尽的那个听起来甚至充满信心，因为写这部分工作的模型和总结它的模型是同一个，而管线里没有任何东西强迫这个区分存活下来。这是 agent 能说出的最危险的谎言，不在于它戏剧化，而在于它的形状和交付物完全一样。修复方案毫不性感：把终态作为循环输出里的一等字段，由 harness 而非模型来写，并给「耗尽」真正的语义——部分产物、预算花在了哪里、一个续跑令牌，让后续运行能从边界继续，而不是从零重启。「跑完了预算」是正当结局。永远不正当的，是让它穿着「完成」的戏服。">A loop can end in exactly three ways: it finished, it handed the decision to someone, or it ran out. Most harnesses collapse these into a boolean — and an agent that hit budget exhaustion looks, to a naive caller, exactly like one that passed its verifier.</p>
+<blockquote data-en="An agent that says 'done' when it means 'out of budget' isn't abbreviating the truth. It is counterfeiting a deliverable — and counterfeit is worse than failure, because it clears review." data-zh="当 agent 说「完成」而实际含义是「预算用完」时，它不是在简化真相。它是在伪造交付物——伪造比失败更糟，因为伪造能通过评审。">An agent that says 'done' when it means 'out of budget' isn't abbreviating the truth. It is counterfeiting a deliverable — and counterfeit is worse than failure, because it clears review.</blockquote>
+<h3 data-en="The marginal iteration" data-zh="边际迭代">The marginal iteration</h3>
+<p data-en="Progress per iteration is not linear; for most real tasks it saturates fast. The first iterations make structural gains, then the curve flattens into polish, then into churn. Cost per iteration, meanwhile, is stubbornly linear — the fortieth call costs what the fourth did. Somewhere between those two shapes lives the correct stopping point, and the loop cannot find it by asking the model 'are we done yet?', because a capable model will answer 'almost' forever; finding one more thing to improve is what it is optimized to do. The disciplined harness asks a different question: did the last N iterations move the verifier score? Plateau detection — N iterations with delta below epsilon — is dumb, arithmetic, and incorruptible, which is precisely the point. The kill criteria must be fixed before the run and evaluated outside the model, because the in-run agent grading its own progress is the fox auditing the henhouse: it has every incentive to see improvement that isn't there. Motivated continuation is not a personality flaw; it is the default failure mode of any system whose operator asks it to self-assess. Move the assessment out of the system." data-zh="每次迭代的进展并不是线性的；对多数真实任务，它很快饱和。最初几次迭代带来结构性收益，随后曲线放缓成打磨，再变成空转。与此同时，每次迭代的成本顽固地保持线性——第四十次调用和第四次一样贵。正确的停止点就藏在这两条曲线之间，而循环无法靠问模型「做完了吗」来找到它，因为一个有能力的模型会永远回答「就快了」；再多找出一个可改进之处，正是它被优化出来做的事。有纪律的 harness 问的是另一个问题：最近 N 次迭代有没有推动验证器得分？平台期检测——N 次迭代的增量低于某个阈值——笨拙、算术、不可腐蚀，而这恰恰是重点。终止判据必须在开跑前固定，并在模型之外评估，因为运行中给自己的进展打分的 agent，是给鸡舍做审计的狐狸：它有一切动机去看见并不存在的改进。动机性续跑不是性格缺陷；它是任何让系统自评的系统默认的失败模式。把评估移出系统。">Progress per iteration saturates; cost per iteration stays linear. Somewhere between those two shapes lives the correct stopping point — and 'are we done yet?' cannot find it, because a capable model answers 'almost' forever.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrM1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="WHEN IMPROVEMENT STOPS PAYING FOR ITSELF" data-zh="当改进不再回本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHEN IMPROVEMENT STOPS PAYING FOR ITSELF</text>
+<!-- axes -->
+<line stroke="var(--border)" stroke-width="1" x1="70" x2="70" y1="50" y2="250"></line>
+<line stroke="var(--border)" stroke-width="1" x1="70" x2="580" y1="250" y2="250"></line>
+<text data-en="iterations →" data-zh="迭代数 →" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="end" x="580" y="268">iterations →</text>
+<text data-en="value / cost" data-zh="价值 / 成本" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="10" text-anchor="middle" x="40" y="150">value / cost</text>
+<!-- progress curve -->
+<path d="M70 244 C 130 244, 160 120, 220 92 C 280 70, 340 66, 420 62 C 480 60, 540 59, 570 58" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>
+<text data-en="verifier-scored progress" data-zh="验证器度量的进展" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="start" x="86" y="96">verifier-scored progress</text>
+<!-- cost line -->
+<line stroke="var(--accent-3)" stroke-dasharray="6,4" stroke-width="2" x1="70" x2="570" y1="210" y2="60"></line>
+<text data-en="cumulative cost (linear)" data-zh="累计成本（线性）" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="start" x="430" y="104">cumulative cost (linear)</text>
+<!-- plateau zone -->
+<rect fill="var(--accent-dim)" height="200" opacity="0.35" rx="4" width="150" x="420" y="50"></rect>
+<text data-en="plateau" data-zh="平台期" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="495" y="66">plateau</text>
+<!-- stop point -->
+<line stroke="var(--accent-2)" stroke-dasharray="3,4" stroke-width="1.5" x1="290" x2="290" y1="50" y2="250"></line>
+<circle cx="290" cy="69" fill="var(--accent-2)" r="6"></circle>
+<text data-en="STOP HERE" data-zh="在此停止" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="290" y="42">STOP HERE</text>
+<text data-en="marginal gain < marginal cost" data-zh="边际收益 < 边际成本" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="290" y="270">marginal gain &lt; marginal cost</text>
+<!-- naive continuation -->
+<circle cx="570" cy="58" fill="var(--accent-3)" r="5"></circle>
+<text data-en="the naive loop is still here," data-zh="天真的循环还在这里" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="end" x="575" y="40">the naive loop is still here,</text>
+<text data-en="paying full price for epsilon" data-zh="为 ε 级的改进付全价" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="end" x="575" y="53">paying full price for epsilon</text>
+</svg>
+<p class="diagram-caption" data-en="Two curves and one intersection. The progress curve saturates: early iterations make structural gains, later ones make polish, and past the plateau the delta is epsilon — real, measurable, and worthless. The cost line is linear throughout. The stop point is where the marginal iteration stops paying for itself, and it arrives far earlier than intuition expects. Everything to the right of the dashed line is the naive loop's territory: still working, still reporting improvement, still burning full-price iterations on changes the verifier can barely distinguish from noise. The stop policy's whole job is to draw that dashed line before the run — from arithmetic, not from vibes." data-zh="两条曲线，一个交点。进展曲线会饱和：早期迭代带来结构性收益，后期只剩打磨，过了平台期，增量就是 ε——真实、可测、一文不值。成本线则全程线性。停止点在边际迭代不再回本的地方，而且它来得远比直觉预期得早。虚线右侧的一切都属于天真的循环：仍在工作，仍在汇报改进，仍在以全价为验证器几乎无法与噪声区分的改动买单。停止策略的全部工作，就是在开跑之前把那条虚线画好——用算术，而不是凭感觉。">Two curves, one intersection. Progress saturates into epsilon while cost stays linear; the stop point arrives earlier than intuition expects, and everything past the dashed line is the naive loop paying full price for noise.</p>
+</div>
+<h3 data-en="Escalation is a terminal state, not a failure" data-zh="上报是终态，不是失败">Escalation is a terminal state, not a failure</h3>
+<p data-en="Somewhere along the way, 'asked a human' became the embarrassing outcome — the thing the metrics punish, the line in the eval spreadsheet marked as a miss. This is exactly backwards. A loop that escalates at the right moment, with a crisp question and a complete dossier, is more reliable than one that grinds silently for forty more iterations and delivers something that clears no bar. The engineering question is what travels with the handoff. An open-ended 'what should I do?' forces the human to re-derive the entire context that the loop already had — the worst possible division of labor. A well-formed escalation carries state: what the task was, what was tried and what each attempt returned, where exactly the loop is blocked, and two or three bounded options with the tradeoffs already sketched. Designing that package is real engineering, and it doubles as the best progress log a team will ever get. The ladder matters too: retry with backoff before degrading scope or model tier, degrade before escalating, escalate before aborting — each rung with explicit thresholds, so that 'we tried everything' is a ledger entry rather than a feeling. The agents worth trusting are not the ones that never ask. They are the ones that ask early, ask precisely, and stop the moment asking stops being their job." data-zh="不知从何时起，「问了人类」成了令人难堪的结局——被指标惩罚的东西、评测表格里记为失误的那一行。这恰好颠倒了。一个在正确时机上报的循环——带着清晰的问题和完整的卷宗——比一个默默再磨四十次迭代、最后交出一个过不了任何验收标准的东西的循环，可靠得多。工程问题在于：交接时随行的是什么。一个开放式的「我该怎么办？」，迫使人类重新推导循环早已拥有的全部上下文——这是最糟糕的分工。一次结构良好的上报携带状态：任务是什么、试过什么、每次尝试返回了什么、循环究竟卡在哪，以及两三个边界清晰的选项，权衡已经勾勒好。设计这份包裹是真正的工程，而且它顺便充当了团队能得到的最棒的进展日志。阶梯同样重要：先带退避地重试，再降级范围或模型档位，降级之后再上报，上报之后才终止——每一级都有明确阈值，让「我们都试过了」是一条账目记录，而不是一种感觉。值得信任的 agent，不是从不发问的那些，而是问得早、问得准、并且在发问不再是自己职责的那一刻就停下的那些。">'Asked a human' became the embarrassing outcome — the line in the eval spreadsheet marked as a miss. This is backwards. A loop that escalates early with a crisp question and a complete dossier is more reliable than one that grinds silently and delivers something that clears no bar.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrL1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrL2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="THE DEGRADATION LADDER" data-zh="降级阶梯" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE DEGRADATION LADDER</text>
+<!-- rung 1 -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent)" stroke-width="1.5" width="200" x="40" y="48"></rect>
+<text data-en="1 · RETRY" data-zh="1 · 重试" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="140" y="64">1 · RETRY</text>
+<text data-en="same plan · backoff · ≤3 attempts" data-zh="同一方案 · 退避 · 至多 3 次" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="140" y="79">same plan · backoff · ≤3 attempts</text>
+<path d="M240 68 L280 68" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- rung 2 -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="200" x="284" y="48"></rect>
+<text data-en="2 · DEGRADE" data-zh="2 · 降级" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="384" y="64">2 · DEGRADE</text>
+<text data-en="cheaper tier · narrower scope · partial" data-zh="更便宜的档位 · 更窄的范围 · 部分交付" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="384" y="79">cheaper tier · narrower scope · partial</text>
+<path d="M384 88 L384 118" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- rung 3 -->
+<rect fill="var(--accent-dim)" height="52" rx="8" stroke="var(--accent)" stroke-width="2" width="380" x="120" y="122"></rect>
+<text data-en="3 · ESCALATE — a designed outcome, not a miss" data-zh="3 · 上报——被设计出的结局，不是失误" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="142">3 · ESCALATE — a designed outcome, not a miss</text>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent)" stroke-width="1" width="160" x="134" y="150"></rect>
+<text data-en="state snapshot" data-zh="状态快照" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="214" y="165">state snapshot</text>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent)" stroke-width="1" width="160" x="326" y="150"></rect>
+<text data-en="attempts + returns" data-zh="尝试与返回" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="406" y="165">attempts + returns</text>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent)" stroke-width="1" width="160" x="134" y="176"></rect>
+<text data-en="where it's blocked" data-zh="卡在哪一步" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="214" y="191">where it's blocked</text>
+<rect fill="var(--bg-surface)" height="22" rx="5" stroke="var(--accent)" stroke-width="1" width="160" x="326" y="176"></rect>
+<text data-en="bounded options" data-zh="边界清晰的选项" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="406" y="191">bounded options</text>
+<path d="M500 148 L540 148" fill="none" marker-end="url(#arrL2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- rung 4 -->
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="160" x="40" y="230"></rect>
+<text data-en="4 · ABORT" data-zh="4 · 终止" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="120" y="246">4 · ABORT</text>
+<text data-en="roll back · report · ledger entry" data-zh="回滚 · 报告 · 一条账目" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="120" y="261">roll back · report · ledger entry</text>
+<path d="M120 230 L120 204" fill="none" marker-end="url(#arrL2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="every rung has an explicit threshold — 'we tried everything' is a ledger entry, not a feeling" data-zh="每一级都有明确阈值——「都试过了」是一条账目，不是一种感觉" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="start" x="260" y="252">every rung has an explicit threshold — 'we tried everything' is a ledger entry, not a feeling</text>
+</svg>
+<p class="diagram-caption" data-en="Four rungs, climbed in order, never skipped. Retry handles transient failure with backoff and a hard attempt cap. Degrade buys progress at lower fidelity — a cheaper tier, a narrower scope, a partial deliverable — before any human is involved. Escalate is the designed handoff: state snapshot, what was tried and what it returned, the precise blocking point, and bounded options rather than an open question. Abort is the honest floor — roll back, report, and leave a ledger entry. The thresholds between rungs are written before the run and reviewed like code, because a ladder whose rungs move during the climb is just a longer way to fall." data-zh="四级阶梯，按序而上，绝不跳级。重试用退避和硬性次数上限处理瞬时故障。降级在惊动任何人类之前，以更低保真换取进展——更便宜的档位、更窄的范围、部分的交付。上报是被设计好的交接：状态快照、试过什么与返回了什么、精确的阻塞点，以及边界清晰的选项而非开放式提问。终止是诚实的地板——回滚、报告、留下一条账目。各级之间的阈值开跑前写好、像代码一样评审，因为一截在攀爬中自己会动的梯子，不过是摔倒的另一种更漫长的方式。">Four rungs climbed in order: retry with backoff, degrade to cheaper fidelity, escalate with a complete dossier, abort with a ledger entry. Thresholds are written before the run — a ladder whose rungs move mid-climb is just a longer way to fall.</p>
+</div>
+<h3 data-en="Write the exit before the entrance" data-zh="先写出口，再写入口">Write the exit before the entrance</h3>
+<p data-en="The instinct, every time, is to spend the design budget on the entrance: the prompt, the tool suite, the clever context strategy for iteration one. Those matter. But reliability is decided at the exits, and the exits are cheap to design well — thresholds are arithmetic, ladders are tables, resume tokens are plumbing. The reason teams skip this work is not difficulty but drama: a stop policy never demos well, because it is only visible when it fires, and when it fires correctly nothing happens. The loop ends, the result is labeled with how it ended, and everyone moves on — the non-incident that is indistinguishable, from the outside, from a system that simply works. That invisibility is the whole payoff. A loop is finished not when there is nothing left to improve, but when improvement stopped paying for itself — and the difference between a demo and a system is whether anything in the codebase knows that." data-zh="每一次，直觉都把设计预算花在入口上：提示词、工具套件、为第一次迭代精心设计的上下文策略。这些确实重要。但可靠性是在出口处决出胜负的，而把出口设计好并不贵——阈值是算术，阶梯是表格，续跑令牌是管道。团队跳过这部分工作的原因不是难，而是不戏剧化：停止策略永远 demo 不出效果，因为它只在触发时可见，而它正确触发时，什么都不会发生。循环结束，结果被标注上它如何结束，所有人继续前行——这场「无事发生」从外面看，与一个天然正常的系统毫无区别。这种不可见性就是全部回报。一个循环的终点，不在没有东西可改进之时，而在改进不再回本之时——而 demo 与系统之间的差距，就在于代码库里有没有任何东西知道这一点。">The instinct is to spend the design budget on the entrance: the prompt, the tools, the context strategy. But reliability is decided at the exits, and the exits are cheap to design well. A stop policy never demos well — it is only visible when it fires, and when it fires correctly, nothing happens. That invisibility is the whole payoff.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
