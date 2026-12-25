@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Tragedy of the Context Commons — AI Frontlines</title>
+<meta content="Shared blackboard context feels like collaboration: every agent writes, everyone reads, the loop hums. But context is a commons, and it tragedies on schedule. Every write taxes every read, every token dilutes attention, and nobody guards what nobody owns. The fix is ownership, message passing, and compaction treated as garbage collection — policy, not vibes." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 26, 2026" data-zh="2026年12月26日">December 26, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Tragedy of the Context Commons" data-zh="上下文公地的悲剧">The Tragedy of the Context Commons</h1>
+<p class="post-header-deck" data-en="The shared blackboard is the most seductive architecture in multi-agent design: every agent writes what it learned, everyone reads everything, the loop hums like a team in one room. It is also a textbook commons, and it tragedies on schedule. Every write taxes every future read, every token dilutes attention, and nobody guards what nobody owns. The fix is not a bigger window — it is ownership, message passing, and compaction run as garbage collection, not vibes." data-zh="共享黑板是多 agent 设计中最诱人的架构：每个 agent 把所学写上去，所有人读所有内容，循环像同一间房里的团队一样嗡嗡运转。但它也是教科书级的公地，并且准时上演公地悲剧。每次写入都向未来的每次读取征税，每个 token 都在稀释注意力，而没有人守护无主之物。解法不是更大的窗口——是所有权、消息传递，以及把压缩当作垃圾回收来运行，而不是凭感觉。">The shared blackboard is the most seductive architecture in multi-agent design: everyone writes, everyone reads, the loop hums like a team in one room. It is also a textbook commons, and it tragedies on schedule.</p>
+</header>
+<article class="post-body">
+<p data-en="The scene is always the same. A multi-agent system is demoed with a shared context: a researcher agent dumps its findings, a coder agent appends its diffs, a critic agent writes its review, and the orchestrator reads it all next turn. It looks like collaboration — a common brain, a single source of truth. Then it ships, runs for an afternoon, and something quiet happens: the answers get worse. Nobody changed the model. Nobody changed the prompt. The context simply grew, and in growing, it stopped being a workspace and became a landfill — where the one fact that matters is buried under forty turns of intermediate output that every agent felt entitled to write, because writing was free. That is the whole story. In a shared context, writing is never free. It is only unbilled." data-zh="场景总是同一个。多 agent 系统 demo 时用共享上下文：研究员 agent 倒进它的发现，编码 agent 附上它的 diff，评审 agent 写下它的意见，下一轮编排器全部读走。这看起来像协作——共同的大脑、唯一的真相源。然后它上线，跑了一个下午，某种安静的事情发生了：答案变差了。没人换模型，没人改提示词。上下文只是长大了，而在长大的过程中，它不再是工作区，成了垃圾场——真正要紧的那条事实，被埋在四十轮中间产出之下；每个 agent 都觉得写这些是理所当然，因为写入是免费的。这就是全部故事。在共享上下文里，写入从来不免费。只是账单没寄到写的人手里。">The scene is always the same. A multi-agent system is demoed with a shared context: everyone writes, everyone reads, it looks like a common brain. Then it ships, runs for an afternoon, and the answers quietly get worse. Nobody changed the model. The context simply grew, and stopped being a workspace and became a landfill.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE BLACKBOARD AND ITS BILL" data-zh="黑板与它的账单" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE BLACKBOARD AND ITS BILL</text>
+<!-- writers -->
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="120" x="40" y="56"></rect>
+<text data-en="researcher" data-zh="研究员" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="100" y="75">researcher</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="120" x="40" y="100"></rect>
+<text data-en="coder" data-zh="编码者" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="100" y="119">coder</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="120" x="40" y="144"></rect>
+<text data-en="critic" data-zh="评审者" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="100" y="163">critic</text>
+<rect fill="var(--bg-surface)" height="30" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="120" x="40" y="188"></rect>
+<text data-en="tool output" data-zh="工具输出" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="100" y="207">tool output</text>
+<!-- arrows into blackboard -->
+<path d="M160 71 L210 100" fill="none" marker-end="url(#arrC1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<path d="M160 115 L210 128" fill="none" marker-end="url(#arrC1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<path d="M160 159 L210 156" fill="none" marker-end="url(#arrC1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<path d="M160 203 L210 184" fill="none" marker-end="url(#arrC1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- blackboard -->
+<rect fill="var(--accent-dim)" height="150" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="214" y="72"></rect>
+<text data-en="SHARED CONTEXT" data-zh="共享上下文" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="299" y="94">SHARED CONTEXT</text>
+<text data-en="task brief" data-zh="任务简报" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="299" y="114">task brief</text>
+<text data-en="findings · diffs · reviews" data-zh="发现 · diff · 评审" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="299" y="132">findings · diffs · reviews</text>
+<text data-en="raw tool dumps" data-zh="原始工具输出" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="299" y="148">raw tool dumps</text>
+<text data-en="stale retries · duplicates" data-zh="过期重试 · 重复内容" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="299" y="164">stale retries · duplicates</text>
+<text data-en="nobody owns this list" data-zh="这份清单无主" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="299" y="188">nobody owns this list</text>
+<!-- reader -->
+<path d="M384 128 L430 128" fill="none" marker-end="url(#arrC2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent)" stroke-width="2" width="150" x="434" y="100"></rect>
+<text data-en="NEXT READER" data-zh="下一位读者" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="509" y="122">NEXT READER</text>
+<text data-en="pays for every token," data-zh="为每个 token 买单，" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="509" y="140">pays for every token,</text>
+<text data-en="attention split across all" data-zh="注意力摊薄到全部内容" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="509" y="154">attention split across all</text>
+<!-- attention decay bar -->
+<rect fill="var(--accent-dim)" height="34" opacity="0.5" rx="8" width="544" x="40" y="262"></rect>
+<text data-en="→ the one load-bearing fact is still in there — surrounded by everything nobody needed to say" data-zh="→ 那条承重的事实还在里面——被没人需要说的所有话包围着" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="284">→ the one load-bearing fact is still in there — surrounded by everything nobody needed to say</text>
+</svg>
+<p class="diagram-caption" data-en="Four writers treat the shared context as free storage: findings, diffs, reviews, and raw tool dumps accumulate in the order they happened, not the order they matter. The next reader — often the same orchestrator, next turn — inherits the entire pile. Its attention is a fixed budget split across every token in the window, so each append silently taxes every future read. The load-bearing fact does not get pushed out; it gets surrounded. Retrieval-by-attention degrades exactly like a commons degrades: gradually, then suddenly, and always on schedule." data-zh="四个写入方把共享上下文当作免费存储：发现、diff、评审、原始工具输出，按发生的顺序而非重要的顺序堆积。下一位读者——往往就是下一轮的同一个编排器——继承整堆东西。它的注意力是摊在窗口里每个 token 上的固定预算，于是每次追加都在悄悄向未来的每次读取征税。那条承重的事实不会被挤出去，它会被包围。基于注意力的检索，退化得和公地一模一样：先是渐变，然后骤变，而且永远准时。">Four writers treat the shared context as free storage; the next reader inherits the pile. Attention is a fixed budget split across every token, so each append taxes every future read. The load-bearing fact is not pushed out — it is surrounded.</p>
+</div>
+<h3 data-en="Every write taxes every read" data-zh="每次写入，都在向每次读取征税">Every write taxes every read</h3>
+<p data-en="The billing model hides the mechanism. Tokens are metered linearly, so a 100k window feels like it costs twice a 50k one and behaves the same. It doesn't. Attention is a fixed allocation divided across whatever is present: the model's ability to find, weight, and hold the relevant fact degrades as the denominator grows. Long-context evals are full of models that technically 'pass' at 200k while quietly losing the discipline they had at 20k — retrieval holds, but reasoning over what was retrieved gets softer, position bias gets stronger, and the one contradiction that should have changed the plan stops registering. In a single-agent loop this decay is a known hazard with known mitigations. In a multi-agent blackboard it is multiplied by the number of writers, because each writer optimizes only for its own next turn: dump everything, let the reader sort it out. That is rational for the writer and ruinous for the system — the exact shape of every commons failure ever documented. The herder does not hate the pasture; the agent does not hate the context. Both simply do not pay for what they consume." data-zh="计费模型掩盖了机制。token 按线性计费，于是 100k 的窗口感觉只是 50k 的两倍价钱、行为不变。并非如此。注意力是一份固定配额，摊分给窗口里存在的一切：模型查找、加权、持有相关事实的能力，随分母增长而退化。长上下文评测里满是技术上能在 200k「及格」却悄悄丢了 20k 时那种纪律的模型——检索还在，但对检索结果的推理变软，位置偏差变强，那条本该改变计划的自相矛盾不再被注意到。在单 agent 循环里，这种退化是已知风险、有已知缓解。在多 agent 黑板里，它乘上写入方的数量，因为每个写入方只为自己下一轮优化：全倒进去，让读者自己整理。这对写入方理性，对系统是毁灭——这正是每一份公地悲剧记录的共同形状。牧人不恨牧场，agent 不恨上下文。两者只是都不为自己消耗掉的东西付费。">The billing model hides the mechanism: tokens are metered linearly, but attention is a fixed allocation divided across whatever is present. Retrieval holds at 200k; reasoning over what was retrieved gets softer. In a blackboard this decays multiplied by the number of writers — each optimizes only for its own next turn.</p>
+<blockquote data-en="A shared context doesn't fail by getting full. It fails by getting noisy — still perfectly retrievable, no longer trustworthy as a place where the important things are the visible things." data-zh="共享上下文不是因为装满而失效，而是因为变吵——依然完全可检索，却不再是「重要的东西就是显眼的东西」的可信之地。">A shared context doesn't fail by getting full. It fails by getting noisy — still perfectly retrievable, no longer trustworthy as a place where the important things are the visible things.</blockquote>
+<h3 data-en="Ownership is the missing primitive" data-zh="所有权是缺失的原语">Ownership is the missing primitive</h3>
+<p data-en="The cure for a commons is the same in software as it was in pastures: assign ownership. The working pattern is a single-writer context. Sub-agents do not append to the shared window — they run in their own isolated contexts, do their messy work there, and return a result shaped by a contract: a summary, a structured finding, a diff with rationale. One actor — the orchestrator — is the only writer of the master context, and it writes distilled output, not transcripts. Message passing replaces shared memory, which sounds like a step backward for a field sold on 'shared understanding'. It isn't. The shared blackboard shares noise by default and information by accident; message passing shares exactly what the contract asks for and nothing else. The distilled return is also where the real design work lives: a sub-agent that returns 'done, 3 files changed' has exported its mess into the orchestrator's lap; one that returns findings, decisions made, and open questions has done the compression itself, with the context it was about to throw away. Isolation gives every agent a cheap place to be wrong, and the orchestrator a clean place to be right." data-zh="公地的解药，在软件里和在牧场上一样：分配所有权。可行的模式是单写者上下文。子 agent 不往共享窗口里追加——它们在各自隔离的上下文里运行，在那里做脏活，然后按契约返回结果：一份摘要、一条结构化发现、一个带理由的 diff。只有一个角色——编排器——是主上下文的唯一写入者，而且它写的是蒸馏后的产出，不是原始记录。消息传递取代共享内存，这对一个以「共同理解」为卖点的领域来说像是倒退。不是。共享黑板默认共享的是噪声，共享信息纯属偶然；消息传递精确共享契约所求，别无其他。蒸馏后的返回值也是真正的设计功夫所在：一个返回「完成，改了 3 个文件」的子 agent，等于把自己的烂摊子出口给了编排器；一个返回发现、已做的决策和未决问题的，则用自己即将丢弃的上下文亲自完成了压缩。隔离让每个 agent 有一个便宜的犯错之地，让编排器有一个干净的正确之地。">The cure for a commons is the same in software as in pastures: assign ownership. Sub-agents run in isolated contexts and return contracted results; one actor — the orchestrator — is the only writer of the master context, and it writes distilled output, not transcripts.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrO1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrO2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="SHARED MEMORY vs MESSAGE PASSING" data-zh="共享内存 vs 消息传递" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">SHARED MEMORY vs MESSAGE PASSING</text>
+<!-- left: blackboard -->
+<text data-en="everyone writes →" data-zh="人人可写 →" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="140" y="54">everyone writes →</text>
+<rect fill="var(--bg-surface)" height="90" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="200" x="40" y="64"></rect>
+<text data-en="ONE BIG WINDOW" data-zh="一个大窗口" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="140" y="88">ONE BIG WINDOW</text>
+<text data-en="transcripts, dumps, retries" data-zh="原始记录、导出、重试" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="140" y="106">transcripts, dumps, retries</text>
+<text data-en="noise shared by default" data-zh="默认共享的是噪声" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="140" y="122">noise shared by default</text>
+<text data-en="quality: lowest common writer" data-zh="质量：取最差写入者" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="140" y="142">quality: lowest common writer</text>
+<!-- right: message passing -->
+<rect fill="var(--bg-surface)" height="34" rx="6" stroke="var(--accent)" stroke-width="1.5" width="84" x="360" y="56"></rect>
+<text data-en="sub-agent A" data-zh="子 agent A" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="402" y="77">sub-agent A</text>
+<rect fill="var(--bg-surface)" height="34" rx="6" stroke="var(--accent)" stroke-width="1.5" width="84" x="476" y="56"></rect>
+<text data-en="sub-agent B" data-zh="子 agent B" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="518" y="77">sub-agent B</text>
+<path d="M402 90 L402 112" fill="none" marker-end="url(#arrO2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M518 90 L518 112" fill="none" marker-end="url(#arrO2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<text data-en="contracted return: findings · decisions · open questions" data-zh="契约化返回：发现 · 决策 · 待办问题" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="460" y="106">contracted return: findings · decisions · open questions</text>
+<!-- orchestrator -->
+<rect fill="var(--accent-dim)" height="64" rx="10" stroke="var(--accent)" stroke-width="2" width="240" x="340" y="116"></rect>
+<text data-en="ORCHESTRATOR — sole writer" data-zh="编排器——唯一写入者" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="460" y="138">ORCHESTRATOR — sole writer</text>
+<text data-en="master context: distilled, ordered," data-zh="主上下文：蒸馏过的、有序的、" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="460" y="156">master context: distilled, ordered,</text>
+<text data-en="reviewed by an owner" data-zh="由所有者把关" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="460" y="170">reviewed by an owner</text>
+<!-- verdict -->
+<rect fill="var(--accent-dim)" height="64" opacity="0.5" rx="8" width="540" x="40" y="216"></rect>
+<text data-en="→ both architectures 'share understanding' —" data-zh="→ 两种架构都号称「共享理解」——" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="310" y="238">→ both architectures 'share understanding' —</text>
+<text data-en="one shares it by accident, the other by contract" data-zh="一个靠偶然，一个靠契约" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="310" y="256">one shares it by accident, the other by contract</text>
+<text data-en="isolation is a cheap place to be wrong; the master context is an expensive place to be noisy" data-zh="隔离是便宜的犯错之地；主上下文是昂贵的喧哗之地" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="272">isolation is a cheap place to be wrong; the master context is an expensive place to be noisy</text>
+</svg>
+<p class="diagram-caption" data-en="Two ways to share understanding. The blackboard lets every agent append raw material, so the window's quality converges to the laziest writer — noise is shared by default and signal survives only by accident. The message-passing topology keeps sub-agent contexts isolated and messy by design, but the border crossing is a contract: the return value must already be compressed, because the orchestrator's window is expensive real estate. The orchestrator becomes the sole writer of the master context, which turns 'what deserves to be here' from a nobody's-job into a somebody's-job. That is the entire difference between a commons and a system." data-zh="两种共享理解的方式。黑板让每个 agent 追加原始素材，窗口的质量于是收敛到最懒的写入者——默认共享的是噪声，信号幸存纯属偶然。消息传递拓扑让子 agent 的上下文保持隔离、允许混乱，但过境点是一份契约：返回值必须已经压缩完毕，因为编排器的窗口是昂贵的地皮。编排器成为主上下文的唯一写入者，于是「什么配待在这里」从无主之责变成有主之责。这就是公地与系统的全部区别。">The blackboard's quality converges to the laziest writer; message passing makes the border crossing a contract — return values must already be compressed. The orchestrator as sole writer turns 'what deserves to be here' from a nobody's-job into a somebody's-job.</p>
+</div>
+<h3 data-en="Compaction is garbage collection, not summarization" data-zh="压缩是垃圾回收，不是总结">Compaction is garbage collection, not summarization</h3>
+<p data-en="When contexts grow anyway — and they will — most teams reach for the model to summarize itself: ask the agent what matters, keep that, drop the rest. It feels elegant and it is a mistake, because summarization is lossy in the direction of the model's attention, which is exactly the faculty already degraded by the noise. The prompt asked the agent to triage the landfill using the same attention that failed to find the fact in it. Compaction done as engineering looks like garbage collection instead: entries in the context carry provenance and class — task-constant, decision, evidence, transcript, stale retry — and eviction is a policy over those classes, evaluated deterministically. Task constants never leave. Decisions leave a tombstone (the choice plus one line of why) even when their deliberation goes. Evidence decays to references. Transcripts get TTL. Nothing is 'summarized' by a model that would rather keep its own prose; things are classified by the writer that added them, at write time, when the cost of mislabeling is still visible. The deep point is that forgetting is a policy decision, and policy decisions belong in code that is versioned, reviewed, and diffed — not in a per-run act of discretion by the very process whose output is being pruned." data-zh="上下文终归会增长——到时候多数团队会让模型给自己做总结：问 agent 什么重要，留下那部分，扔掉其余。这感觉很优雅，实则是个错误，因为总结的损失方向与模型注意力一致，而注意力恰恰是被噪声最先拖垮的能力。这个提示等于要求模型用同一双在垃圾场里找不着事实的眼睛，来给垃圾场做分诊。作为工程来做，压缩更像垃圾回收：上下文里的条目携带来源与类别——任务常量、决策、证据、过程记录、过期重试——逐出是对这些类别施加的策略，确定性评估。任务常量永不离开。决策即使删去商议过程，也留一块墓碑（结论加一行理由）。证据退化为引用。过程记录设 TTL。没有任何东西被一个舍不得自己散文的模型「总结」；分类由写入它的那方在写入时完成，那时误标的代价还看得见。深层的要点是：遗忘是一项策略决策，而策略决策属于被版本化、被评审、被 diff 的代码——不属于一个正在被修剪的进程，在每次运行里的临场裁量。">When contexts grow, teams ask the model to summarize itself — lossy in the direction of the already-degraded attention. Compaction done as engineering is garbage collection: entries carry provenance and class, eviction is a deterministic policy, decisions leave tombstones, transcripts get TTL.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrG1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrG2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+</defs>
+<text data-en="COMPACTION AS GARBAGE COLLECTION" data-zh="压缩即垃圾回收" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">COMPACTION AS GARBAGE COLLECTION</text>
+<!-- live context -->
+<rect fill="var(--accent-dim)" height="120" rx="10" stroke="var(--accent)" stroke-width="2" width="150" x="40" y="60"></rect>
+<text data-en="LIVE CONTEXT" data-zh="活跃上下文" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="115" y="84">LIVE CONTEXT</text>
+<text data-en="entries tagged at write time" data-zh="条目在写入时打标" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="115" y="104">entries tagged at write time</text>
+<text data-en="constant · decision · evidence" data-zh="常量 · 决策 · 证据" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="115" y="120">constant · decision · evidence</text>
+<text data-en="transcript · stale" data-zh="过程记录 · 过期项" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="115" y="136">transcript · stale</text>
+<text data-en="class + provenance + TTL" data-zh="类别 + 来源 + TTL" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="162">class + provenance + TTL</text>
+<!-- policy -->
+<path d="M190 110 L236 110" fill="none" marker-end="url(#arrG1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="80" rx="10" stroke="var(--accent)" stroke-width="2" width="140" x="240" y="76"></rect>
+<text data-en="EVICTION POLICY" data-zh="逐出策略" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="100">EVICTION POLICY</text>
+<text data-en="deterministic · in code" data-zh="确定性 · 写在代码里" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="118">deterministic · in code</text>
+<text data-en="versioned · reviewed · diffed" data-zh="有版本 · 有评审 · 有 diff" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="134">versioned · reviewed · diffed</text>
+<text data-en="never in-run discretion" data-zh="绝无运行中裁量" fill="var(--text-tertiary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="310" y="148">never in-run discretion</text>
+<!-- outcomes -->
+<path d="M380 96 L424 70" fill="none" marker-end="url(#arrG1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M380 124 L424 124" fill="none" marker-end="url(#arrG1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<path d="M380 140 L424 172" fill="none" marker-end="url(#arrG2)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent)" stroke-width="1.5" width="176" x="428" y="50"></rect>
+<text data-en="KEPT: constants, live facts" data-zh="保留：常量与活跃事实" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="516" y="66">KEPT: constants, live facts</text>
+<text data-en="and their tombstones" data-zh="连同它们的墓碑" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="516" y="80">and their tombstones</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="176" x="428" y="106"></rect>
+<text data-en="REFERENCED: evidence →" data-zh="转引用：证据 →" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="516" y="122">REFERENCED: evidence →</text>
+<text data-en="pointers, fetch on demand" data-zh="只留指针，按需取回" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="516" y="136">pointers, fetch on demand</text>
+<rect fill="var(--bg-surface)" height="40" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="176" x="428" y="162"></rect>
+<text data-en="COLLECTED: transcripts," data-zh="回收：过程记录、" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="516" y="178">COLLECTED: transcripts,</text>
+<text data-en="stale retries, TTL'd noise" data-zh="过期重试、到期的噪声" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="516" y="192">stale retries, TTL'd noise</text>
+<!-- verdict -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="560" x="30" y="236"></rect>
+<text data-en="→ forgetting is a policy decision — and policy belongs in versioned code, not in the model's per-run mood" data-zh="→ 遗忘是一项策略决策——策略属于带版本的代码，不属于模型的临场心情" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="261">→ forgetting is a policy decision — and policy belongs in versioned code, not in the model's per-run mood</text>
+</svg>
+<p class="diagram-caption" data-en="Compaction run as a garbage collector, not a summarizer. Entries are tagged with class, provenance, and TTL at write time — by the writer, when mislabeling is still cheap to catch. A deterministic policy then routes them: constants and live facts stay, decisions leave tombstones (the conclusion plus one line of rationale), evidence decays into references fetched on demand, and transcripts and stale retries are collected outright. The policy lives in code that is versioned, reviewed, and diffed like any other artifact. What this buys is not a smaller context — it is a context whose contents have an owner, a class, and a stated reason for surviving." data-zh="把压缩当作垃圾回收来运行，而非总结器。条目在写入时由写入方打上类别、来源和 TTL 标签——那时误标还容易被抓住。随后由确定性策略分流：常量与活跃事实留下，决策留下墓碑（结论加一行理由），证据退化为按需取回的引用，过程记录与过期重试直接回收。策略住在代码里，像其他任何制品一样有版本、有评审、有 diff。换来的不是更小的上下文——而是一个每条内容都有主、有类别、有明确存活理由的上下文。">Compaction as garbage collector: entries tagged at write time, routed by a deterministic, versioned policy — constants stay, decisions leave tombstones, evidence becomes references, transcripts get collected. What you buy is a context where everything present has an owner and a stated reason for surviving.</p>
+</div>
+<h3 data-en="The window was never the product" data-zh="窗口从来不是产品">The window was never the product</h3>
+<p data-en="There is a comforting story in which growing context windows solve this by absorption: make the window big enough and nobody needs to economize. It is the same story as adding more lanes to a highway, and it fails the same way — induced demand. Every million tokens of headroom is immediately filled by agents that were previously forced to be terse, tools that now dump raw output instead of digests, and logs that used to be pruned and now are not. Capacity relieves the symptom of scarcity while leaving the disease — unowned writes, unclassified content, eviction by vibes — fully intact, and the noise simply scales with the ceiling. What actually compounds is discipline: a single-writer master context, sub-agents that compress before they return, entries that arrive pre-classified, and a forgetting policy that a human can read. None of that is capacity-dependent. The demo shows agents happily sharing one brain; the production system shows who pays for it. The commons never fails on stage — it fails at 3 a.m., quietly, one unmetered write at a time." data-zh="有一个安慰性的故事：不断变大的上下文窗口靠吞噬解决问题——窗口够大，就没人需要节俭。这和给高速路加车道是同一个故事，也以同样的方式失败——诱增需求。每多出一百万 token 的余量，立刻被原本被迫简洁的 agent、现在直接倾倒原始输出而非摘要的工具、以及过去会修剪现在不修的日志填满。容量缓解了稀缺的症状，却让病根——无主的写入、无类别的的内容、凭感觉的逐出——原封不动，噪声随天花板等比放大。真正复利的是纪律：单写者的主上下文、返回前先压缩的子 agent、抵达时就已分类的条目、以及人类读得懂的遗忘策略。这些都不依赖容量。demo 里 agents 开心共享一个大脑；生产系统里能看到谁在为此买单。公地从不在舞台上失败——它在凌晨三点失败，安静的，一次一笔未经计量的写入。">The comforting story is that growing windows solve this by absorption — the same story as adding highway lanes, failing the same way: induced demand. Capacity relieves scarcity's symptom and leaves the disease intact. What compounds is discipline, and discipline is not capacity-dependent. The commons never fails on stage — it fails at 3 a.m., one unmetered write at a time.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
