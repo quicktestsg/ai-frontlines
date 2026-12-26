@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Shadow Run — AI Frontlines</title>
+<meta content="Every model upgrade is a change to a system nobody fully specified. Static evals say the new model is better; the loop says nothing until traffic hits it. The shadow run replays the corpus of recorded real traces against the candidate, side by side with the old behavior, and lets divergence — not benchmark delta — decide the rollout. Which means the trace store is not logging. It is the eval set, and it is built — or forfeited — long before upgrade day." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 27, 2026" data-zh="2026年12月27日">December 27, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Shadow Run" data-zh="影子运行">The Shadow Run</h1>
+<p class="post-header-deck" data-en="Model upgrades arrive with a benchmark table and a confidence problem. The table says the new model wins; the table was measured on tasks your agent never runs. The behavior you actually ship is an emergent property of model, harness, and tools fused together — and the only honest way to test a change to that composite is to replay the corpus of recorded real traces against the candidate, in the shadow, side by side with yesterday's answers, before a single live request touches it. Divergence, not benchmark delta, is the signal. And a trace store that can support this is not logging — it is the eval set, built or forfeited long before upgrade day." data-zh="模型升级总是带着一张基准表和一个信心问题。表说新模型赢了，可表量的是你的 agent 从不执行的任务。你真正上线的行为，是模型、脚手架与工具熔铸在一起的涌现属性——而检验这一组合的变更，唯一诚实的方式，就是在影子环境里，用录下来的真实轨迹语料对着候选跑一遍，和昨天的答案并排比对，然后才让第一个线上请求碰它。信号是分叉，不是基准分差。能支撑这一切的轨迹存储不是日志——它是评测集，早在升级日之前就已铸成，或已痛失。">Model upgrades arrive with a benchmark table and a confidence problem: the table was measured on tasks your agent never runs. The honest test is replaying recorded real traces against the candidate, side by side with yesterday's answers, before any live request touches it.</p>
+</header>
+<article class="post-body">
+<p data-en="The ritual is familiar. A new model version lands: better numbers, longer effective context, cheaper tokens. The team swaps the model identifier, runs the smoke suite — twenty hand-picked prompts that all still pass — and ships. For a week everything looks fine. Then a subtle pattern emerges: the agent takes a different tool path on a class of requests nobody smoked, the retry rate on one integration quietly doubles, and a workflow that used to resolve in three turns now resolves in five with the same final answer, at 60% more cost. Nothing failed. Nothing is on any dashboard. The upgrade was, by every measurement the team had, a success — because every measurement the team had was pointed at the model, and the regression lived in the loop." data-zh="仪式是熟悉的。新模型版本落地：数字更好、有效上下文更长、token 更便宜。团队换掉模型标识符，跑一遍冒烟测试——二十个手工挑选的提示词全部照旧通过——然后上线。一周之内一切正常。随后一种隐秘的模式浮现：在某一类冒烟测试从没覆盖的请求上，agent 走了另一条工具路径，某个集成的重试率悄悄翻倍，一个过去三轮解决的工作流现在五轮解决，答案没变，成本多出六成。没有任何东西失败，任何仪表盘上都没有。按团队手头的一切度量，这次升级都是成功的——因为团队手头的一切度量都指向模型，而退化住在循环里。">The ritual is familiar: swap the model identifier, run the smoke suite, ship. A week later the retry rate on one integration has quietly doubled and a three-turn workflow resolves in five turns at 60% more cost. Nothing failed, nothing is on any dashboard — every measurement the team had was pointed at the model, and the regression lived in the loop.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrS3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="ONE UPGRADE, TWO LANES" data-zh="一次升级，两条泳道" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ONE UPGRADE, TWO LANES</text>
+<!-- production lane -->
+<text data-en="PRODUCTION (yesterday's truth)" data-zh="生产（昨日的真相）" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="150" y="56">PRODUCTION (yesterday's truth)</text>
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="40" y="66"></rect>
+<text data-en="real request" data-zh="真实请求" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="100" y="88">real request</text>
+<text data-en="(already happened)" data-zh="（已经发生过）" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="100" y="104">(already happened)</text>
+<path d="M160 92 L206 92" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="210" y="66"></rect>
+<text data-en="current model" data-zh="当前模型" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="270" y="88">current model</text>
+<text data-en="+ live harness" data-zh="+ 线上脚手架" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="270" y="104">+ live harness</text>
+<path d="M330 92 L376 92" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="52" rx="8" stroke="var(--accent-3)" stroke-width="2" width="120" x="380" y="66"></rect>
+<text data-en="TRACE STORE" data-zh="轨迹存储" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="440" y="88">TRACE STORE</text>
+<text data-en="inputs · calls · outcomes" data-zh="输入 · 调用 · 结果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="440" y="104">inputs · calls · outcomes</text>
+<!-- shadow lane -->
+<path d="M440 118 L440 150" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<text data-en="replay (no live traffic)" data-zh="重放（无线上流量）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="440" y="142" dy="14">replay (no live traffic)</text>
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent)" stroke-width="2" width="150" x="365" y="160"></rect>
+<text data-en="CANDIDATE MODEL" data-zh="候选模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="440" y="182">CANDIDATE MODEL</text>
+<text data-en="same harness, same tools" data-zh="同一脚手架，同一工具" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="440" y="198">same harness, same tools</text>
+<path d="M365 186 L319 186" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-2)" stroke-width="2" width="109" x="210" y="160"></rect>
+<text data-en="DIFF ENGINE" data-zh="差异引擎" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="264" y="182">DIFF ENGINE</text>
+<text data-en="turn-by-turn compare" data-zh="逐轮比对" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="264" y="198">turn-by-turn compare</text>
+<!-- verdict -->
+<path d="M210 186 L166 186" fill="none" marker-end="url(#arrS3)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="76" opacity="0.6" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="126" x="40" y="148"></rect>
+<text data-en="GATE" data-zh="闸门" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="103" y="172">GATE</text>
+<text data-en="promote · hold · reject" data-zh="晋升 · 暂缓 · 否决" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="103" y="190">promote · hold · reject</text>
+<text data-en="decided before rollout" data-zh="在上线前决定" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="103" y="208">decided before rollout</text>
+<!-- verdict bar -->
+<rect fill="var(--accent-dim)" height="34" opacity="0.5" rx="8" width="544" x="40" y="272"></rect>
+<text data-en="→ the customer is never the test environment — the trace store is" data-zh="→ 客户从来不该是测试环境——轨迹存储才是" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="11" font-style="italic" text-anchor="middle" x="310" y="294">→ the customer is never the test environment — the trace store is</text>
+</svg>
+<p class="diagram-caption" data-en="The shadow run in one picture. The production lane already happened: real requests ran through the current model and harness, and the full trace — inputs, tool calls, branches, outcomes, cost — was recorded. The shadow lane re-executes those same traces against the candidate model with everything else held fixed, touching no live traffic. A diff engine compares the two runs turn by turn, and a gate decides: promote, hold, or reject. The upgrade question stops being 'does the new model benchmark well' and becomes 'does the new model, inside this exact loop, behave at least as well as the old one on the work we actually got' — which is the only question a rollout can be justified by." data-zh="影子运行一张图。生产泳道是已发生的事实：真实请求流经当前模型与脚手架，完整轨迹——输入、工具调用、分支、结果、成本——被记录下来。影子泳道把同批轨迹在其余一切不变的条件下交给候选模型重新执行，不碰任何线上流量。差异引擎逐轮比对两次运行，闸门决定：晋升、暂缓或否决。升级问题从「新模型基准好不好」变成「新模型在这个具体循环里，在我们实际接到的工作上，是否至少和旧的一样好」——而这是唯一能用来论证上线的问题。">The shadow run in one picture: the production lane already happened and its traces are recorded; the shadow lane re-executes those traces against the candidate with everything else fixed, touching no live traffic. A diff engine compares turn by turn, and a gate decides promote, hold, or reject.</p>
+</div>
+<h3 data-en="The loop is the unit of regression" data-zh="循环才是回归的单位">The loop is the unit of regression</h3>
+<p data-en="Benchmarks measure models. Production runs loops. A loop is a model wired into a harness with tools, retry policies, context management, and a budget — and its behavior is not the sum of those parts but an interference pattern between them. A model that is strictly stronger at reasoning can still regress a specific loop: it may explain more before it acts, spending turns the old model saved; it may choose a different first tool and land in a different branch of the workflow where the harness's error handling is weaker; it may follow the system prompt more literally, in the one place the prompt was sloppy and the old model silently compensated. None of this shows up in a static eval, because static evals evaluate the model, and the regression is a property of the composite. This is why model release notes are a poor predictor of agent behavior, and why 'we tested it, it's better' is not a rollout plan. The only representative test distribution for a loop is the distribution of work the loop actually did." data-zh="基准测量模型，生产运行循环。循环是被接进脚手架的模型——带着工具、重试策略、上下文管理与预算——它的行为不是各部件之和，而是它们之间的干涉图样。一个推理严格更强的模型，仍可能在某个具体循环上退化：它可能在行动前解释更多，花掉旧模型省下的轮次；它可能选择不同的首个工具，落入工作流的另一条分支，而脚手架在那条分支上的错误处理更弱；它可能更字面地遵循系统提示，恰恰在提示写得含糊、旧模型一直默默兜底的那个位置。这些都不会出现在静态评测里，因为静态评测评的是模型，而退化是复合体的属性。这就是为什么模型发布说明对 agent 行为的预测力很差，为什么「我们测过了，更好」不是一份上线计划。循环唯一有代表性的测试分布，就是这个循环实际干过的活的分布。">Benchmarks measure models; production runs loops, and a loop's behavior is an interference pattern between model, harness, and tools. A strictly stronger model can still regress a specific loop — spending turns the old one saved, landing in workflow branches where error handling is weaker. Static evals can't see any of this, because the regression is a property of the composite.</p>
+<blockquote data-en="A model upgrade is never a drop-in replacement. It is a change to a distributed system whose specification exists only as the recorded history of its behavior." data-zh="模型升级从来不是即插即换。它是对一个分布式系统的变更，而这份系统的规格说明书，只以它行为的历史记录的形式存在。">A model upgrade is never a drop-in replacement. It is a change to a distributed system whose specification exists only as the recorded history of its behavior.</blockquote>
+<h3 data-en="Divergence, not score" data-zh="要的是分叉，不是分数">Divergence, not score</h3>
+<p data-en="The naive version of replay just asks: did the candidate reach the same final answer? That is better than nothing and still misses most of the story, because in an agent loop the final answer is the cheapest thing to get right and the path is where the money goes. The informative signal is the first point of divergence. Up to turn three, the two runs are token-identical; at turn three, the candidate picks a different tool. From that fork, everything downstream is a different world: different observations enter the context, different retry budgets get spent, a different set of failures becomes possible. Clustering traces by first-divergence point and tool turns the shadow run from a pass/fail check into a map of exactly where the new model behaves differently in this harness — a map that names the workflows to watch after promotion and the ones to exempt from it. Cost and latency diverge the same way: aggregate token totals can match while the per-workflow distribution is unrecognizable, and the per-workflow distribution is what the bill and the timer actually obey." data-zh="重放的朴素版本只问一个问题：候选模型是否到达了同一个最终答案？这比不问强，却仍错过大半故事，因为在 agent 循环里，最终答案是 cheapest 的对，路径才是花钱的地方。有信息量的信号是第一个分叉点。到第三轮为止，两次运行逐 token 一致；第三轮上，候选选了另一个工具。从那个岔口起，下游全是另一个世界：不同的观察进入上下文，不同的重试预算被消耗，另一组失败成为可能。按首分叉点和工具对轨迹做聚类，影子运行就从一次及格/不及格检查变成一张地图，标出新模型在这个脚手架里究竟哪里行为不同——这张地图点名了晋升后要盯的工作流，以及该豁免的工作流。成本与延迟以同样方式分叉：总 token 可以打平，而每个工作流的分布已经面目全非——账单和计时器服从的正是每个工作流的分布。">The naive replay asks only whether the final answer matched — but in an agent loop the final answer is the cheapest thing to get right and the path is where the money goes. The informative signal is the first point of divergence: where the runs fork, which tool changed, what different world opens downstream. Clustering by first divergence turns the shadow run from pass/fail into a map of where the new model behaves differently.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrD2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE FIRST DIVERGENCE IS THE DIAGNOSIS" data-zh="首个分叉点即是诊断" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE FIRST DIVERGENCE IS THE DIAGNOSIS</text>
+<!-- shared turns -->
+<rect fill="var(--bg-surface)" height="34" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="120" x="40" y="56"></rect>
+<text data-en="turn 1 · shared" data-zh="第 1 轮 · 共同" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="100" y="77">turn 1 · shared</text>
+<path d="M160 73 L196 73" fill="none" marker-end="url(#arrD1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="34" rx="6" stroke="var(--accent-3)" stroke-width="1.2" width="120" x="200" y="56"></rect>
+<text data-en="turn 2 · shared" data-zh="第 2 轮 · 共同" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="260" y="77">turn 2 · shared</text>
+<path d="M320 73 L356 73" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- fork -->
+<circle cx="380" cy="73" fill="var(--accent)" r="5" stroke="var(--bg-surface)" stroke-width="2"></circle>
+<text data-en="FORK" data-zh="岔口" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" x="380" y="48">FORK</text>
+<!-- upper branch (old) -->
+<path d="M385 68 Q430 40 470 52" fill="none" marker-end="url(#arrD1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="46" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="140" x="474" y="34"></rect>
+<text data-en="old: tool A → done" data-zh="旧：工具 A → 完成" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="544" y="54">old: tool A → done</text>
+<text data-en="3 turns · $0.04" data-zh="3 轮 · $0.04" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="544" y="70">3 turns · $0.04</text>
+<!-- lower branch (candidate) -->
+<path d="M385 78 Q430 110 470 100" fill="none" marker-end="url(#arrD2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="62" rx="8" stroke="var(--accent)" stroke-width="2" width="140" x="474" y="86"></rect>
+<text data-en="new: tool B →" data-zh="新：工具 B →" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="600" text-anchor="middle" x="544" y="106">new: tool B →</text>
+<text data-en="sub-branch · retry" data-zh="子分支 · 重试" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="544" y="120">sub-branch · retry</text>
+<text data-en="5 turns · $0.07" data-zh="5 轮 · $0.07" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="544" y="136">5 turns · $0.07</text>
+<!-- same outcome bar -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="544" x="40" y="168"></rect>
+<text data-en="same final answer — different run: same score on the naive check, and a 75% cost regression hiding underneath" data-zh="最终答案相同——运行不同：朴素检查里分数一致，底下却藏着 75% 的成本退化" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="192">same final answer — different run: same score on the naive check, and a 75% cost regression hiding underneath</text>
+<!-- clustering note -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="544" x="40" y="226"></rect>
+<text data-en="CLUSTER ALL TRACES BY FIRST DIVERGENCE" data-zh="按首分叉点聚类全部轨迹" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="312" y="248">CLUSTER ALL TRACES BY FIRST DIVERGENCE</text>
+<text data-en="fork at tool-select → watch workflow W · fork at retry → watch integration I · no fork → safe zone" data-zh="岔在工具选择 → 盯工作流 W · 岔在重试 → 盯集成 I · 无岔 → 安全区" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="312" y="268">fork at tool-select → watch workflow W · fork at retry → watch integration I · no fork → safe zone</text>
+</svg>
+<p class="diagram-caption" data-en="One replayed trace, read correctly. Two runs share their first two turns token-for-token, then fork at tool selection: the old model calls tool A and finishes in three turns at $0.04; the candidate calls tool B, enters a sub-branch that triggers a retry, and finishes in five turns at $0.07 — with the same final answer. A final-answer check scores this as identical. The first-divergence reading scores it as a 75% cost regression on this workflow, and — once every replayed trace is clustered the same way — as a systematic pattern: the new model's tool selection differs wherever the task description is underspecified, and those are exactly the workflows to monitor or exempt after promotion. The fork is the diagnosis; the clusters are the rollout map." data-zh="正确地读一条重放轨迹。两次运行前两轮逐 token 相同，随后在工具选择处分叉：旧模型调工具 A，三轮完成，成本 $0.04；候选调工具 B，进入一个触发重试的子分支，五轮完成，成本 $0.07——最终答案相同。按答案比对，这条算完全一致。按首分叉读，它是这个工作流上 75% 的成本退化，而且——当所有重放轨迹同样聚类之后——是一个系统性模式：凡是任务描述欠明确处，新模型的工具选择就不同，而这些正是晋升后需要盯住或豁免的工作流。岔口是诊断，聚类是上线地图。">One replayed trace, read correctly: two runs share two turns, fork at tool selection; the old model finishes in three turns at $0.04, the candidate takes five turns at $0.07 with the same final answer. Final-answer scoring calls this identical; first-divergence clustering calls it a systematic cost regression with a named location.</p>
+</div>
+<h3 data-en="The gate is arithmetic, not opinion" data-zh="闸门是算术，不是意见">The gate is arithmetic, not opinion</h3>
+<p data-en="A shadow run without a decision rule is theater. The gate should be computed, in code, from the diff corpus before anyone with feelings gets involved: task-level success must not regress beyond an agreed epsilon on any workflow class above a traffic threshold; cost per completed task must not regress on the median or the tail; divergence clusters must each map to a named owner who signs off or objects; and anything interacting with irreversible side effects — payments, emails, writes to shared state — must be replayed in a sandbox where those effects are simulated, recorded, and diffed as first-class output, not executed. The result is a promotion packet that reads like a diff review, because that is what it is: here is what changes, here is where, here is who accepts it. Teams that skip the gate and 'monitor after rollout' have chosen A/B testing on customers, with the B population paying full price for the experiment. The shadow run exists so that the only thing that ever meets live traffic is a change somebody can point to on a map." data-zh="没有决策规则的影子运行只是表演。闸门应当在任何有情绪的人介入之前，由代码从差异语料里算出来：任何流量超过阈值的工作流类别，任务级成功率不得回退逾约定的 epsilon；已完成任务的成本，中位数与尾部都不得回退；每个分叉聚类必须映射到一位具名的 owner，由其签署或反对；凡涉及不可逆副作用——支付、邮件、对共享状态的写入——的重放，必须在沙箱里进行，副作用被模拟、记录并作为一等输出被 diff，而不是真的执行。产出是一份读起来像 diff 评审的晋升材料，因为它本来就是：什么变了、在哪里变、谁接受。跳过闸门、改为「上线后观察」的团队，等于选择了拿客户做 A/B 测试，而且 B 组为实验付全价。影子运行存在的意义，就是让任何接触线上流量的变更，都是有人能在地图上指给你看的东西。">A shadow run without a decision rule is theater. The gate should be computed in code from the diff corpus: success must not regress beyond an epsilon on any significant workflow class, cost must hold on median and tail, every divergence cluster must map to a named owner, and irreversible side effects must be replayed in a sandbox and diffed as first-class output. The result is a promotion packet that reads like a diff review, because that is what it is.</p>
+<blockquote data-en="Post-rollout monitoring is an apology scheduled in advance. The shadow run is the version where the apology never gets made." data-zh="上线后监控是提前排期的道歉。影子运行是那个道歉永远不会发生的版本。">Post-rollout monitoring is an apology scheduled in advance. The shadow run is the version where the apology never gets made.</blockquote>
+<h3 data-en="The trace store is built years before it is needed" data-zh="轨迹存储在需要它的几年前就该开始建">The trace store is built years before it is needed</h3>
+<p data-en="Here is the uncomfortable corollary: a shadow run is only possible if the traces were recorded, and recording only pays off if it was already happening. The trace store has to capture full inputs, every tool call with arguments and results, branch decisions, retry behavior, and the outcome label — not for debugging heroics, but as the raw material of the next upgrade's eval set. Most systems log fragments: enough to reconstruct what broke, never enough to replay what worked. The gap is invisible right up to the morning of a major model migration, when someone asks 'can we test this against last quarter's real work?' and the honest answer is 'we have last quarter's logs, not last quarter's loop.' Storage is cheap, replay harnesses are a one-time investment, and every day of unrecorded or half-recorded traffic is a day of eval set permanently forfeited. Treat the trace pipeline as part of the product — schema reviewed, retention policy explicit, replayability tested — because on upgrade day it is the only specification of the system that exists. The teams that ship upgrades calmly are not the ones with the best models. They are the ones whose system remembers what it did." data-zh="这里有一个不安的推论：影子运行只有在轨迹被记录时才可能，而记录只有在早已进行时才有回报。轨迹存储必须捕获完整输入、每一次工具调用及其参数与结果、分支决策、重试行为和结果标签——不是为了排查事故的英雄主义，而是下一次升级的评测集的原料。大多数系统只记碎片：够重建哪里坏了，永远不够重放什么正常运转。这个缺口平时隐形，直到一次大模型迁移的早晨，有人问「能不能拿上季度的真实工作测一遍？」而诚实的回答是「我们有上季度的日志，没有上季度的循环」。存储便宜，重放脚手架是一次性投资，而每一天未记录或半记录的流量，都是永久痛失的一天评测集。把轨迹管线当作产品的一部分——schema 有评审、保留策略明确、可重放性有测试——因为在升级那天，它是这个系统唯一存在的规格说明。从容上线升级的团队，不是模型最好的团队，是系统记得自己干过什么的团队。">The uncomfortable corollary: a shadow run is only possible if the traces were recorded — full inputs, every tool call, branch decisions, outcome labels — not for debugging but as the next upgrade's eval set. Most systems log fragments: enough to reconstruct what broke, never enough to replay what worked. Every day of half-recorded traffic is a day of eval set permanently forfeited.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 300" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrT1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrT2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="WHAT THE TRACE STORE MUST CAPTURE" data-zh="轨迹存储必须捕获什么" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHAT THE TRACE STORE MUST CAPTURE</text>
+<!-- timeline of captured fields -->
+<rect fill="var(--bg-surface)" height="60" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="40" y="48"></rect>
+<text data-en="full input" data-zh="完整输入" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="100" y="70">full input</text>
+<text data-en="prompts · context state" data-zh="提示词 · 上下文状态" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="100" y="86">prompts · context state</text>
+<path d="M160 78 L196 78" fill="none" marker-end="url(#arrT1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="60" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="200" y="48"></rect>
+<text data-en="every tool call" data-zh="每次工具调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="260" y="70">every tool call</text>
+<text data-en="args · results · timing" data-zh="参数 · 结果 · 耗时" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="260" y="86">args · results · timing</text>
+<path d="M320 78 L356 78" fill="none" marker-end="url(#arrT1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="60" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="360" y="48"></rect>
+<text data-en="branches · retries" data-zh="分支 · 重试" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="420" y="70">branches · retries</text>
+<text data-en="decision points · budgets" data-zh="决策点 · 预算" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="420" y="86">decision points · budgets</text>
+<path d="M480 78 L516 78" fill="none" marker-end="url(#arrT2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="60" rx="8" stroke="var(--accent)" stroke-width="2" width="64" x="520" y="48"></rect>
+<text data-en="outcome" data-zh="结果" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="552" y="70">outcome</text>
+<text data-en="labeled" data-zh="带标签" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="552" y="86">labeled</text>
+<!-- payoff row -->
+<path d="M310 108 L310 132" fill="none" marker-end="url(#arrT2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="46" opacity="0.6" rx="10" stroke="var(--accent)" stroke-width="1.5" width="300" x="160" y="136"></rect>
+<text data-en="REPLAYABLE = the eval set is the work itself" data-zh="可重放 = 评测集就是工作本身" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="310" y="158">REPLAYABLE = the eval set is the work itself</text>
+<text data-en="recorded continuously, before anyone needs it" data-zh="在任何需要它的人出现之前持续记录" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="310" y="174">recorded continuously, before anyone needs it</text>
+<!-- consequence row -->
+<rect fill="var(--bg-surface)" height="58" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="544" x="40" y="204"></rect>
+<text data-en="unrecorded day → eval set forfeited forever" data-zh="未记录的一天 → 评测集永久痛失" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="700" text-anchor="middle" x="312" y="226">unrecorded day → eval set forfeited forever</text>
+<text data-en="fragments tell you what broke · full traces tell you what the system is" data-zh="碎片告诉你什么坏了 · 完整轨迹告诉你系统是什么" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="312" y="246">fragments tell you what broke · full traces tell you what the system is</text>
+</svg>
+<p class="diagram-caption" data-en="The capture contract, from left to right: full inputs including the exact context state, every tool call with arguments, results, and timing, the branch and retry decisions with their budgets, and a labeled outcome. A trace that satisfies this contract is replayable, which means the eval set is literally the work itself — arriving continuously, at production scale, with no curation bias. The bottom line is the part organizations learn too late: a day of traffic that was not recorded this way is not delayed evidence, it is deleted evidence. Debug fragments can reconstruct what broke; only complete traces can reconstruct what the system is — and upgrade day is the one day that distinction decides whether the rollout is an engineering decision or a coin flip." data-zh="捕获契约，从左到右：包括精确上下文状态的完整输入、每次工具调用的参数、结果与耗时、分支与重试决策及其预算、以及带标签的结果。满足这份契约的轨迹是可重放的，也就是说，评测集就是工作本身——持续到来、生产规模、没有策展偏差。底下一行是组织总是学得太晚的部分：某天的流量若未按此记录，那不是被推迟的证据，是被删除的证据。排障碎片能重建什么坏了；只有完整轨迹能重建系统是什么——而升级那天，正是这个区别决定了发布是一项工程决策，还是一次抛硬币。">The capture contract: full inputs with context state, every tool call with arguments, results and timing, branch and retry decisions with budgets, and a labeled outcome. Satisfy it and the eval set is literally the work itself. An unrecorded day is not delayed evidence — it is deleted evidence.</p>
+</div>
+<h3 data-en="Calm upgrades are a memory problem" data-zh="从容的升级是个记忆问题">Calm upgrades are a memory problem</h3>
+<p data-en="It is tempting to file the shadow run under 'mature engineering practice', next to canary deploys and feature flags, and move on. But it deserves a stronger claim: it is the practice that turns model churn — currently the most destabilizing force in the field, with new frontier weights arriving every few weeks — from an existential tax into a routine event. Teams without replay live in fear of upgrades, delay them, and accrue a widening gap to the frontier; teams with replay treat each release as a diff review and move when the map says the path is clear. The difference between those two postures is not model quality, evaluation budgets, or headcount. It is whether the system remembers its own behavior well enough to be tested against its own history. Every other discipline in this series — loop design, context discipline, rate-limit orchestration — is about making the agent run well. This one is about making the agent upgrade well, and it is quietly the most compounding of all: each shipped shadow run improves the diff engine, the gates, and the trace schema, so the next upgrade is cheaper than the last. The loop that cannot learn from its own history is doomed to re-break it. The loop that can, buys the one asset that outlasts any single model: the ability to swap the model." data-zh="把影子运行归档为「成熟的工程实践」、排在金丝雀发布与特性开关旁边，然后翻篇，这很诱人。但它值得一个更强的定位：正是这项实践，把模型迭代——目前这个领域最具颠覆性的力量，每隔几周就有新的前沿权重抵达——从一种存在性税收变成一件例行公事。没有重放的团队惧怕升级、拖延升级，与前沿的差距越拉越大；有重放的团队把每次发布当作一次 diff 评审，地图说路通了就走。两种姿态之间的差别，不在模型质量、评测预算或人数，而在于系统对自己行为的记忆，是否好到能拿自身历史当测试。这个系列里的其他纪律——循环设计、上下文纪律、限流编排——讲的是让 agent 跑得好。这一篇讲的是让 agent 升级得好，而且悄悄是复利最猛的一篇：每一次完成的影子运行都在改进差异引擎、闸门和轨迹 schema，于是下一次升级比上一次更便宜。学不会自身历史的循环，注定反复重蹈它。学得会的循环，买到的是比任何单一模型都长寿的资产：换模型的能力。">It is tempting to file the shadow run under 'mature engineering practice'. The stronger claim: it is the practice that turns model churn from an existential tax into a routine event. Teams without replay fear and delay upgrades; teams with replay treat each release as a diff review. And it compounds — each shadow run improves the diff engine, the gates, and the trace schema, so the next upgrade is cheaper than the last. The asset that outlasts any single model is the ability to swap the model.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
