@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exactly Once Is a Harness Invention — AI Frontlines</title>
+<meta content="Agent loops retry everything — rate limits, timeouts, self-healing turns, the model's own second attempt. At-least-once is the physics of the stack, which means duplicate side effects are not model bugs but harness bugs. Exactly-once is not something a model grants; it is assembled from at-least-once delivery plus a write ledger that deduplicates mutating tool calls on structurally derived keys. Build the ledger and the loop earns the right to retry at all." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 28, 2026" data-zh="2026年12月28日">December 28, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Exactly Once Is a Harness Invention" data-zh="「恰好一次」是脚手架的发明">Exactly Once Is a Harness Invention</h1>
+<p class="post-header-deck" data-en="Agent loops retry everything. Rate limits back off and re-issue; timeouts fire and the caller tries again; the model itself, seeing an error, helpfully attempts the action once more. At-least-once is not a failure mode of this stack — it is the physics of it, and it means duplicate side effects are never model bugs, they are harness bugs. Exactly-once is not a property any model can grant. It is assembled, at the tool boundary, from at-least-once delivery plus a write ledger that deduplicates every mutating call on a structurally derived key. Build that ledger and the loop earns something more valuable than correctness: the right to retry at all." data-zh="Agent 循环里一切都在重试。限流退避后重新发请求；超时之后调用方再试一次；模型自己看见报错，也好心地再执行一遍动作。至少一次不是这套技术栈的故障模式——它是这套栈的物理定律，而这意味着重复的副作用从来不是模型的 bug，是脚手架的 bug。恰好一次也不是任何模型能赐予的属性。它在工具边界处被组装出来：至少一次的投递，加上一个按结构化派生键去重的写入台账。建好这本台账，循环买到的不只是正确性，而是比正确性更值钱的东西——重试的权利。">Agent loops retry everything, and at-least-once is the physics of that stack — duplicate side effects are harness bugs, not model bugs. Exactly-once is assembled at the tool boundary from delivery plus a write ledger that deduplicates mutating calls on structurally derived keys.</p>
+</header>
+<article class="post-body">
+<p data-en="The incident reports all read the same. An agent was migrating invoices when a rate limit hit mid-workflow; the backoff logic re-issued the request, and the payment provider charged the customer twice. Or: a tool call succeeded server-side, but the response was lost to a timeout, the harness surfaced a generic error, and the model — doing exactly what a good model should — diagnosed the failure and ran the action again. Or simplest of all: a long-horizon run crashed at turn forty, was restarted from a checkpoint that did not record which side effects had landed, and cheerfully repeated the last six writes. Every one of these teams filed the bug under 'the model did something dumb.' Every one of them was wrong. The model behaved reasonably at every step. The system around it made a reasonable behavior dangerous, by allowing retries to reach irreversible effects without any memory of what those effects had already done." data-zh="事故报告全都长一个样。一个 agent 正在迁移发票，中途撞上限流；退避逻辑重新发出请求，支付服务商把客户扣了两次款。或者：一次工具调用在服务端成功了，响应却因超时丢失，脚手架抛出一个泛型错误，而模型——做了好模型该做的事——诊断了故障，又把动作跑了一遍。最简单的版本：一次长程运行在第 40 轮崩溃，从一个没有记录副作用落地情况的检查点重启，兴高采烈地重做了最近六次写入。这些团队无一例外把 bug 归档为「模型干了蠢事」。无一例外，都错了。模型在每一步都行为合理。是它周围的系统把合理行为变成了危险行为——允许重试直达不可逆的副作用，却不给任何关于这些副作用已经干过什么的记忆。">The incident reports all read the same: a retry reached an irreversible effect and nobody remembered it had already landed. The model behaved reasonably at every step. The system around it made a reasonable behavior dangerous.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrE1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrE2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrE3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="ANATOMY OF A RETRY STORM" data-zh="一次重试风暴的解剖" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ANATOMY OF A RETRY STORM</text>
+<!-- turn N -->
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="40" y="52"></rect>
+<text data-en="turn N" data-zh="第 N 轮" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="115" y="72">turn N</text>
+<text data-en="model decides: send_payment" data-zh="模型决定：调用 send_payment" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="88">model decides: send_payment</text>
+<path d="M190 78 L236 78" fill="none" marker-end="url(#arrE1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- request -->
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="240" y="52"></rect>
+<text data-en="REQUEST" data-zh="请求" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="300" y="72">REQUEST</text>
+<text data-en="goes out · charge $120" data-zh="发出 · 扣款 $120" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="300" y="88">goes out · charge $120</text>
+<path d="M360 78 L406 78" fill="none" marker-end="url(#arrE1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- effect -->
+<rect fill="var(--accent-dim)" height="52" opacity="0.7" rx="8" stroke="var(--accent-2)" stroke-width="2" width="120" x="410" y="52"></rect>
+<text data-en="EFFECT LANDS" data-zh="副作用落地" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="470" y="72">EFFECT LANDS</text>
+<text data-en="customer charged — real" data-zh="客户已扣款——真实世界" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="470" y="88">customer charged — real</text>
+<!-- broken response -->
+<path d="M470 104 L470 130" fill="none" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="4 3"></path>
+<text data-en="response lost — timeout" data-zh="响应丢失——超时" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="470" y="126">response lost — timeout</text>
+<line stroke="var(--accent-2)" stroke-width="1.5" x1="450" x2="490" y1="130" y2="130"></line>
+<line stroke="var(--accent-2)" stroke-width="1.5" x1="455" x2="485" y1="134" y2="134"></line>
+<!-- error surfaces -->
+<path d="M410 140 L364 140" fill="none" marker-end="url(#arrE3)" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="4 3"></path>
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="120" x="240" y="114"></rect>
+<text data-en="ERROR" data-zh="报错" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="300" y="134">ERROR</text>
+<text data-en="as far as the loop knows" data-zh="在循环看来只有失败" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="300" y="150">as far as the loop knows</text>
+<!-- model reacts -->
+<path d="M240 140 L194 140" fill="none" marker-end="url(#arrE3)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="52" rx="8" stroke="var(--accent)" stroke-width="2" width="150" x="40" y="114"></rect>
+<text data-en="turn N+1" data-zh="第 N+1 轮" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9.5" font-weight="700" text-anchor="middle" x="115" y="134">turn N+1</text>
+<text data-en="model 'self-heals': tries again" data-zh="模型「自愈」：再试一次" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="150">model 'self-heals': tries again</text>
+<!-- second arrow to effect -->
+<path d="M190 166 Q330 196 470 160" fill="none" marker-end="url(#arrE2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="52" opacity="0.7" rx="8" stroke="var(--accent)" stroke-width="2" width="120" x="410" y="176"></rect>
+<text data-en="EFFECT LANDS ×2" data-zh="副作用落地 ×2" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="470" y="196">EFFECT LANDS ×2</text>
+<text data-en="second charge — nobody approved it" data-zh="第二次扣款——没有人批准过它" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="470" y="212">second charge — nobody approved it</text>
+<!-- bottom bar -->
+<rect fill="var(--accent-dim)" height="40" opacity="0.5" rx="8" width="544" x="40" y="256"></rect>
+<text data-en="→ the model saw only failure; the world saw two successes — that gap is the harness's to close" data-zh="→ 模型只看见失败，世界却见证了两次成功——这道缝隙只有脚手架能合上" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="280">→ the model saw only failure; the world saw two successes — that gap is the harness's to close</text>
+<!-- verdict note -->
+<rect fill="var(--bg-surface)" height="44" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="544" x="40" y="308"></rect>
+<text data-en="every layer here did its job: backoff, timeout, self-healing — the bug is that retries reached money with no memory" data-zh="每一层都尽了自己的职责：退避、超时、自愈——bug 在于重试带着零记忆直达了钱" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="312" y="334">every layer here did its job: backoff, timeout, self-healing — the bug is that retries reached money with no memory</text>
+</svg>
+<p class="diagram-caption" data-en="The anatomy of a duplicate side effect. The model decides a payment; the request goes out and the effect lands — the customer is charged. But the response is lost to a timeout, so the loop's only knowledge is an error. The model, behaving exactly as designed, self-heals and retries: the second charge lands on top of the first. Note that no component misbehaved. The rate limiter backed off correctly, the timeout fired correctly, the model's recovery instinct is precisely what makes agents useful. The defect is structural: every retry path in the stack terminates at irreversible effects, and nothing between the model and the world remembers what those effects already did. The gap between what the loop knows and what the world experienced is not the model's to close — it never can be — it is the harness's." data-zh="一次重复副作用的解剖。模型决定一笔支付；请求发出，副作用落地——客户被扣款。但响应因超时丢失，循环的全部认知只剩一个报错。模型完全按设计自愈并重试：第二笔扣款叠在第一笔之上。注意，没有任何组件行为不当。限流器正确退避，超时正确触发，模型的恢复本能恰恰是 agent 有用的原因。缺陷是结构性的：技术栈里每一条重试路径都直达不可逆的副作用，而模型与世界之间，没有任何东西记得这些副作用已经干过什么。循环所知与世界所历之间的这道缝隙，模型永远合不上——这本该由脚手架来合。">The anatomy of a duplicate side effect: the request lands, the response is lost, the model self-heals and retries, and the second charge lands on the first. No component misbehaved — the defect is structural: retries reach irreversible effects with no memory of what those effects already did.</p>
+</div>
+<h3 data-en="The model cannot be idempotent" data-zh="模型做不到幂等">The model cannot be idempotent</h3>
+<p data-en="The reflex fix is a prompt: 'never repeat a write action you have already completed.' Treat this as documentation, not mechanics. It rests on the assumption that the model's view of its own history is complete and accurate, and in any real loop neither holds. Context windows are finite, so compaction periodically rewrites history into summaries — and a summarized action is an action the model can no longer distinguish from an imagined one. Traces get truncated at exactly the wrong moment, mid-workflow, because the interesting moments are the long ones. Parallel sub-agents act in worlds the orchestrator cannot see. And even with a perfect memory, the model is a stochastic system being asked for a guarantee; a 99.9% reliable 'won't repeat' is a one-in-a-thousand duplicate charge, arriving weekly at scale. Idempotency is a systems property, and systems properties live in the deterministic layers. The prompt can express intent. Only the harness can enforce behavior — which means the enforcement point is the tool boundary, the one place every path to the outside world is forced to pass through." data-zh="条件反射式的修复是加一句提示词：「绝不重复执行已完成的写操作。」把它当作文档可以，当作机制不行。它假设模型对自身历史的认知是完整且准确的，而任何真实的循环里两者都不成立。上下文窗口有限，压缩会周期性地把历史改写成摘要——而被摘 要过的动作，模型再也无法与想象中的动作区分。轨迹恰好在最不该截断的时刻被截断——工作流中途——因为最值得记录的时刻往往是最长的时刻。并行的子 agent 活在编排者看不见的世界里。而即便记忆完美，模型也是一个随机系统，却被要求给出保证；99.9% 可靠的「不会重复」，就是千分之一的重复扣款，在规模化之后每周准时到账。幂等是系统属性，系统属性住在确定性层。提示词可以表达意图，只有脚手架能强制行为——这意味着强制点在工具边界，那个通往外部世界的所有路径都被迫经过的地方。">The reflex fix is a prompt: 'never repeat a write action.' Treat it as documentation, not mechanics. Compaction rewrites history into summaries, traces get truncated mid-workflow, sub-agents act in worlds the orchestrator cannot see — and even with perfect memory, a stochastic system cannot grant a guarantee. Enforcement belongs at the tool boundary.</p>
+<blockquote data-en="Asking the model not to repeat itself is asking a narrator not to retell a story. The write ledger is asking the bank not to cash the same check twice. Only one of these has ever worked." data-zh="请模型不要重复自己，是请叙事者别把故事再讲一遍。写入台账是请银行别把同一张支票兑现两次。这两件事里，只有一件曾经奏效。">Asking the model not to repeat itself is asking a narrator not to retell a story. The write ledger is asking the bank not to cash the same check twice. Only one of these has ever worked.</blockquote>
+<h3 data-en="Idempotency keys are tool contracts" data-zh="幂等键是工具契约">Idempotency keys are tool contracts</h3>
+<p data-en="Payment processors solved this problem years ago, and their solution transfers cleanly: every mutating request carries an idempotency key, and the server returns the recorded result for a key it has seen instead of executing again. The agent version has one crucial difference — the key must never come from the model. A model-generated key is a guess wrapped in confidence: the same intent phrased twice produces different keys, and different intents produce colliding ones. Keys must be derived structurally, from things the harness controls: the run identifier, the step or node in the workflow graph, and a content hash of the call's arguments. With that derivation, 'send the same email at the same step of the same run, twice' maps to the same key by construction — whether the second call comes from a backoff, a restart, or the model's own second attempt is irrelevant, which is exactly the point. The ledger itself is a boring, durable table: key, effect identifier, result, timestamp, cost, and whatever undo information the effect supports. It is checked before execution and written after, as a single transaction with the effect where the target system allows it, or with a two-phase record where it does not. None of this is clever. That is its virtue — it is the one piece of agent infrastructure that should have no novelty in it at all." data-zh="支付服务商多年前就解决了这个问题，而他们的解法可以原样搬来：每个会改写状态的请求都携带一个幂等键，服务端见过这个键就直接返回已记录的结果，而不是再执行一遍。Agent 版本有一个关键差异——键绝不能来自模型。模型生成的键是被自信包裹的猜测：同一个意图换两种措辞，键就不同；不同的意图，键反而可能相撞。键必须从结构上派生，用脚手架掌控的东西：运行标识、工作流图中的步骤或节点、调用参数的内容哈希。有了这套派生，「同一次运行的同一步骤，两次发出同一封邮件」在构造上就映射到同一个键——第二次调用来自退避、重启还是模型自己的再度尝试，都无关紧要，而这正是全部要点。台账本身是一张朴素耐久的表：键、副作用标识、结果、时间戳、成本，以及该副作用所支持的任何撤销信息。执行前查，执行后写，目标系统允许时与副作用同事务落盘，不允许就两阶段记录。这里没有任何聪明之处——这正是它的美德——它是 agent 基础设施里唯一一个理应毫无新意的部件。">Payment processors solved this years ago: every mutating request carries an idempotency key, and the server returns the recorded result instead of executing again. The agent version has one crucial difference — the key must never come from the model. Keys derive structurally from run id, workflow step, and a hash of arguments, so 'same intent at same step, twice' maps to one key by construction, regardless of why the retry happened.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrL1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrL2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrL3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE WRITE LEDGER GUARDS THE DOOR" data-zh="写入台账守在门口" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE WRITE LEDGER GUARDS THE DOOR</text>
+<!-- caller -->
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="130" x="40" y="60"></rect>
+<text data-en="ANY CALLER" data-zh="任何调用方" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="105" y="82">ANY CALLER</text>
+<text data-en="backoff · restart · the model" data-zh="退避 · 重启 · 模型本身" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="105" y="98">backoff · restart · the model</text>
+<path d="M170 88 L216 88" fill="none" marker-end="url(#arrL1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<!-- mutating call -->
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="120" x="220" y="60"></rect>
+<text data-en="mutating tool call" data-zh="改写型工具调用" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" text-anchor="middle" x="280" y="82">mutating tool call</text>
+<text data-en="arguments in full" data-zh="完整参数" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="280" y="98">arguments in full</text>
+<path d="M340 88 L386 88" fill="none" marker-end="url(#arrL2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- key derivation -->
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent)" stroke-width="2" width="140" x="390" y="60"></rect>
+<text data-en="DERIVE KEY" data-zh="派生键" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="460" y="82">DERIVE KEY</text>
+<text data-en="hash(run · step · args)" data-zh="hash(运行·步骤·参数)" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="460" y="98">hash(run · step · args)</text>
+<!-- down to ledger check -->
+<path d="M460 116 L460 150" fill="none" marker-end="url(#arrL2)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="46" opacity="0.6" rx="10" stroke="var(--accent)" stroke-width="1.5" width="200" x="360" y="154"></rect>
+<text data-en="KEY IN THE LEDGER?" data-zh="键已在台账中？" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="460" y="182">KEY IN THE LEDGER?</text>
+<!-- yes branch -->
+<path d="M360 177 L306 177" fill="none" marker-end="url(#arrL3)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<text data-en="yes" data-zh="是" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" x="333" y="170">yes</text>
+<rect fill="var(--bg-surface)" height="66" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="150" x="150" y="144"></rect>
+<text data-en="RETURN RECORDED RESULT" data-zh="返回已记录结果" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="middle" x="225" y="168">RETURN RECORDED RESULT</text>
+<text data-en="no execution · no duplicate" data-zh="不执行 · 不重复" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="225" y="184">no execution · no duplicate</text>
+<text data-en="identical answer for the caller" data-zh="调用方拿到相同答案" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="225" y="198">identical answer for the caller</text>
+<!-- no branch -->
+<path d="M460 200 L460 232" fill="none" marker-end="url(#arrL3)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<text data-en="no" data-zh="否" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="middle" x="476" y="222">no</text>
+<rect fill="var(--bg-surface)" height="56" rx="8" stroke="var(--accent-3)" stroke-width="1.5" width="150" x="385" y="236"></rect>
+<text data-en="EXECUTE ONCE" data-zh="执行一次" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="460" y="258">EXECUTE ONCE</text>
+<text data-en="then record: key → effect" data-zh="随后记录：键 → 副作用" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="460" y="274">then record: key → effect</text>
+<!-- ledger store -->
+<path d="M385 264 L330 264" fill="none" marker-end="url(#arrL3)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<rect fill="var(--accent-dim)" height="56" opacity="0.6" rx="8" stroke="var(--accent-2)" stroke-width="1.5" width="140" x="185" y="236"></rect>
+<text data-en="WRITE LEDGER" data-zh="写入台账" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="255" y="258">WRITE LEDGER</text>
+<text data-en="durable · append-only · auditable" data-zh="耐久 · 只追加 · 可审计" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="255" y="274">durable · append-only · auditable</text>
+<!-- bottom bar -->
+<rect fill="var(--bg-surface)" height="44" rx="10" stroke="var(--accent)" stroke-width="1.5" width="544" x="40" y="300"></rect>
+<text data-en="the model never invents keys — the harness derives them, so the same intent at the same step always maps to the same key" data-zh="模型永远不发明键——由脚手架派生，同一意图同一步骤永远映射到同一个键" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9.5" text-anchor="middle" x="312" y="326">the model never invents keys — the harness derives them, so the same intent at the same step always maps to the same key</text>
+</svg>
+<p class="diagram-caption" data-en="The write ledger, end to end. Every mutating tool call — no matter who issued it or why it was issued again — passes through the same door. The harness derives a key from the run identifier, the workflow step, and a hash of the arguments; nobody asks the model, and the model is not trusted to remember anything. If the key is already in the ledger, the recorded result is returned and nothing executes — the retry gets an honest answer instead of a duplicate effect. If the key is new, the call executes once and the key, result, and effect identifier are recorded durably. The caller cannot tell the difference between a fresh execution and a ledger hit, which is what makes the whole mechanism invisible to the loop above it: retries, restarts, and self-healing turns all just work, and the world outside sees each intent land exactly once." data-zh="写入台账，从头到尾。每一次改写型工具调用——无论谁发出、无论为何再发——都经过同一扇门。脚手架从运行标识、工作流步骤和参数哈希派生出键；没有人去问模型，模型也不被指望记得任何事。如果键已在台账中，返回已记录的结果，什么也不执行——重试得到一个诚实的答案，而不是一个重复的副作用。如果键是新的，调用执行一次，键、结果与副作用标识被耐久地记录。调用方无法区分一次全新执行与一次台账命中，而这正是整套机制对上层循环隐形的原因：重试、重启、自愈轮次全都照常运转，而门外的世界看到每个意图恰好落地一次。">The write ledger end to end: every mutating call passes through the same door; the harness derives the key, returns recorded results on a hit, executes once and records on a miss. The caller cannot tell a fresh execution from a ledger hit — which is what makes the mechanism invisible to the loop above it.</p>
+</div>
+<h3 data-en="Exactly-once is assembled, not granted" data-zh="恰好一次是组装出来的，不是授予的">Exactly-once is assembled, not granted</h3>
+<p data-en="There is a habit of asking whether an agent framework 'supports exactly-once semantics,' as if it were a checkbox in the framework's feature table. Nothing supports exactly-once natively, because exactly-once does not exist as a primitive anywhere in the stack — not in the network, not in the model, not in the tools. What exists everywhere is at-least-once delivery, and what can be built on top of it is the exactly-once illusion: deliver as many times as the environment demands, deduplicate at the single point where effects become real, and hand every duplicate the recorded outcome of the original. Two cheap parts, one composition. The retry layer is free to be as aggressive as it likes — exponential backoff, speculative re-issue, the model trying three approaches to the same goal — because none of that aggression can reach the world twice. This inversion matters: most teams treat retries as dangerous and dampen them, padding every workflow with conservatism, long timeouts, and human checkpoints. The teams with a ledger do the opposite. They let the loop thrash, because thrashing is now free where it counts. Idempotency is not a safety feature bolted onto an agent. It is the precondition for letting the agent be bold in the first place." data-zh="有一个习惯性提问：某个 agent 框架「是否支持恰好一次语义」，仿佛它是框架特性表里的一格。没有任何东西原生支持恰好一次，因为恰好一次作为原语在整个技术栈里不存在——网络里没有，模型里没有，工具里也没有。无处不在的是至少一次投递，而能在其上建造的，是恰好一次的幻觉：环境要求投递多少次就投递多少次，在副作用变为现实的那个唯一点上做去重，然后给每一份重复投递递上原件的结果。两个廉价部件，一次组合。重试层于是可以随意激进——指数退避、投机性重发、模型对同一目标连试三种方案——因为再猛的攻势也无法触达世界两次。这个反转很要紧：多数团队把重试当危险品来压制，用保守、长超时和人工检查点给每个工作流垫海绵。有台账的团队反着来。他们任由循环扑腾，因为在要紧之处扑腾已经免费。幂等不是钉在 agent 上的安全附件，它是一切的前提——让 agent 有资格大胆的前提。">Nothing supports exactly-once natively — it does not exist as a primitive anywhere in the stack. What exists is at-least-once delivery, and what can be built on it is the exactly-once illusion: deliver as often as the environment demands, deduplicate where effects become real, and hand every duplicate the recorded outcome. Most teams dampen retries to stay safe; teams with a ledger let the loop thrash, because thrashing is now free where it counts.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 310" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrX1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrX2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrX3" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="EXACTLY-ONCE, ASSEMBLED FROM TWO CHEAP PARTS" data-zh="恰好一次，由两个廉价部件组装而成" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">EXACTLY-ONCE, ASSEMBLED FROM TWO CHEAP PARTS</text>
+<!-- layer 1: delivery -->
+<rect fill="var(--bg-surface)" height="62" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="544" x="40" y="48"></rect>
+<text data-en="DELIVERY LAYER · AT-LEAST-ONCE (the physics)" data-zh="投递层 · 至少一次（物理定律）" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="56" y="70">DELIVERY LAYER · AT-LEAST-ONCE (the physics)</text>
+<text data-en="backoff re-issues · restarts replay · the model re-attempts · parallel agents collide" data-zh="退避重发 · 重启重放 · 模型重试 · 并行 agent 相撞" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="56" y="88">backoff re-issues · restarts replay · the model re-attempts · parallel agents collide</text>
+<!-- three arrows down -->
+<path d="M180 110 L180 138" fill="none" marker-end="url(#arrX1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<path d="M310 110 L310 138" fill="none" marker-end="url(#arrX1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<path d="M440 110 L440 138" fill="none" marker-end="url(#arrX1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="same key" data-zh="同一个键" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="180" y="130">same key</text>
+<text data-en="same key" data-zh="同一个键" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="310" y="130">same key</text>
+<text data-en="same key" data-zh="同一个键" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8" font-weight="700" text-anchor="middle" x="440" y="130">same key</text>
+<!-- layer 2: ledger -->
+<rect fill="var(--accent-dim)" height="62" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="2" width="544" x="40" y="142"></rect>
+<text data-en="LEDGER LAYER · DEDUP AT THE EFFECT BOUNDARY" data-zh="台账层 · 在副作用边界去重" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="56" y="164">LEDGER LAYER · DEDUP AT THE EFFECT BOUNDARY</text>
+<text data-en="first arrival executes and records · later arrivals get the recorded result" data-zh="首个到达者执行并记录 · 后来者领取已记录的结果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="56" y="182">first arrival executes and records · later arrivals get the recorded result</text>
+<!-- single arrow down -->
+<path d="M310 204 L310 232" fill="none" marker-end="url(#arrX3)" stroke="var(--accent-2)" stroke-width="2"></path>
+<text data-en="one effect" data-zh="一次副作用" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" text-anchor="middle" x="310" y="224">one effect</text>
+<!-- layer 3: result -->
+<rect fill="var(--bg-surface)" height="62" rx="10" stroke="var(--accent-2)" stroke-width="1.5" width="544" x="40" y="236"></rect>
+<text data-en="THE EXACTLY-ONCE ILLUSION" data-zh="恰好一次的幻觉" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="56" y="258">THE EXACTLY-ONCE ILLUSION</text>
+<text data-en="N observations of success · 1 real side effect · a loop free to retry as hard as it needs" data-zh="N 次成功观测 · 1 次真实副作用 · 一个可以放心重试到底的循环" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="56" y="276">N observations of success · 1 real side effect · a loop free to retry as hard as it needs</text>
+</svg>
+<p class="diagram-caption" data-en="Exactly-once as a composition. The delivery layer delivers at least once — this is not a flaw to fix but the physics of networks, process restarts, and stochastic models, and every attempt at 'fixing' it has produced a more fragile system. All of those deliveries, whatever their origin, converge on the ledger with the same derived key. The first arrival executes the effect and records it; every later arrival receives the recorded result and performs nothing. Downstream, the world observes one side effect while the loop above observes N successes. The composition is what buys the aggressive posture: backoff can re-issue immediately, a crashed run can replay from its checkpoint without ceremony, and a self-healing model can retry an action without a human asking whether it already happened. Boldness at the top is purchased by boring bookkeeping at the bottom." data-zh="作为组合的恰好一次。投递层至少一次地投递——这不是待修复的缺陷，而是网络、进程重启与随机模型的物理定律，历史上每一次试图「修复」它的尝试都产出了更脆弱的系统。所有这些投递，无论源自何处，都以同一个派生键汇聚于台账。首个到达者执行副作用并记录；此后每个到达者领取已记录的结果，什么也不执行。在下游，世界观测到一次副作用，而上层的循环观测到 N 次成功。正是这个组合买下了那种激进的姿态：退避可以立刻重发，崩溃的运行可以毫不讲究地从检查点重放，自愈的模型可以重试一个动作而不必有个人来问「它是不是已经发生了」。顶层的胆量，是靠底层无聊的记账买来的。">Exactly-once as a composition: every delivery converges on the ledger with the same derived key; the first arrival executes and records, later arrivals receive the recorded result; the world sees one side effect while the loop sees N successes. Boldness at the top is purchased by boring bookkeeping at the bottom.</p>
+</div>
+<h3 data-en="The ledger pays rent three times" data-zh="这本台账付三次房租">The ledger pays rent three times</h3>
+<p data-en="A write ledger is cheap, but it is not free, so it should be justified by more than duplicate prevention — and it is. First, it is the audit trail. Every irreversible action the system ever took, with the exact arguments, the derived key, the effect identifier, and the cost, in one append-only place: this is what compliance actually wants and what incident response actually needs, and it exists as a side effect of engineering rather than as a documentation effort that decays. Second, it is the undo inventory. An effect record that captures what was changed and how to reverse it — the id of the row inserted, the message id of the email sent, the payment id that can be refunded — turns 'roll back what the agent did' from an archaeology project into a table join. Third, it is raw material for evaluation. The ledger is a curated, labeled corpus of every mutating decision the system made in production; replayed against a candidate model, it becomes the map of where the new model's write behavior diverges from the old one. The same argument this series made for trace stores applies twice over for the subset of traces that changed the world: those are the ones where behavioral drift has consequences, and the ledger is where they were already recorded, keyed, and made queryable. Infrastructure that serves correctness, accountability, reversibility, and evaluation at once is not overhead. It is the cheapest table in the system." data-zh="写入台账便宜，但并不免费，所以它的正当性应当不止于防重——而事实上远不止。第一，它是审计轨迹。系统采取过的每一次不可逆动作，连同精确参数、派生键、副作用标识与成本，都在一张只追加的表里：这是合规真正想要、也是事故响应真正需要的东西，而且它是工程行为的副产品，不是一份会腐烂的文档努力。第二，它是撤销清单。一条副作用记录若捕获了改了什么、如何逆转——插入行的 id、发出邮件的 message id、可退款的 payment id——就把「回滚 agent 干过的事」从一项考古工程变成一次表连接。第三，它是评测原料。台账是一份经过整理、带标签的语料，收录了系统在生产中做过的每一个改写型决策；拿候选模型重放，它就成了一张地图，标出新模型的写入行为在哪里与旧的分叉。这个系列为轨迹存储做过的论证，对改变过世界的那部分轨迹要做两遍：正是那些行为漂移会带来后果的轨迹，而台账早已把它们记录、键化、做成可查询。一份同时服务于正确性、可问责、可撤销与可评测的基础设施，不是开销，它是整个系统里最便宜的一张表。">A write ledger pays rent three times: it is the audit trail (every irreversible action with full arguments, keyed and append-only), the undo inventory (effect records that make rollback a table join instead of archaeology), and raw evaluation material (a labeled corpus of every mutating decision, replayable against candidate models). The same argument made for trace stores applies twice over for the traces that changed the world.</p>
+<blockquote data-en="Every retrospective of an agent incident ends the same way: 'we now log all mutating actions.' The teams that write that sentence after the incident and the teams that never need to write it built the same table. One of them built it a year earlier." data-zh="每一份 agent 事故复盘都以同一句话收尾：「我们现在记录所有改写型操作了。」事后写下这句话的团队，与永远不需要写这句话的团队，建的是同一张表。区别只是有一方早建了一年。">Every retrospective of an agent incident ends the same way: 'we now log all mutating actions.' The teams that write that sentence after the incident and the teams that never need to built the same table — one of them built it a year earlier.</blockquote>
+<h3 data-en="Retry freedom is infrastructure" data-zh="重试的自由是基础设施">Retry freedom is infrastructure</h3>
+<p data-en="Step back and the pattern of this series repeats at a higher altitude. Context discipline lets the loop run long. Rate-limit orchestration lets it run through hostility. The shadow run lets it upgrade without fear. Each of these is a harness invention that converts an environmental hazard into a routine event, and idempotency is the last of them because it converts the harshest hazard of all — the irreversibility of the real world — into something the loop can simply assume away. An agent that can safely retry is an agent that can afford to fail, probe, and self-correct at a pace no human operator would dare. An agent that cannot is an agent forever padded in caution, checking with a person before every write, which is to say: not much of an agent. The frontier of this field is not only measured in benchmarks. It is measured in how much rope a harness can safely give a model, and the write ledger is the clearest single answer: it is the rope. Model quality decides how well the loop reasons; the harness decides how hard the loop is allowed to try. And in the long run, the loops that get to try hard are the ones that learn fast — which makes this boring table, quietly, one of the highest-leverage components in the entire stack." data-zh="退后一步看，这个系列的规律在更高处重演。上下文纪律让循环跑得久，限流编排让循环在敌意中跑得动，影子运行让循环升级时不再恐惧。它们都是脚手架的发明，把一种环境威胁变成例行公事，而幂等是其中最后一种，因为它驯服的是所有威胁里最严酷的一种——真实世界的不可逆。一个能安全重试的 agent，是一个输得起、敢试探、敢自我纠正的 agent，其节奏没有任何人类操作员敢跟。一个不能安全重试的 agent，是一个永远裹在谨慎里、每次写入前都要找人类确认的 agent——也就是说，算不上什么 agent。这个领域的前沿不只以基准衡量，还以脚手架能安全交给模型多长的绳子来衡量，而写入台账是最清晰的单项答案：它就是那根绳子。模型质量决定循环推理得多好，脚手架决定循环被允许多努力。长期看，被允许努力的循环才是学得快的循环——这让这张无聊的表，悄悄成了整个技术栈里杠杆最高的部件之一。">The pattern repeats: context discipline lets the loop run long, rate-limit orchestration lets it run through hostility, the shadow run lets it upgrade without fear — and idempotency converts the harshest hazard of all, the irreversibility of the real world, into something the loop can assume away. The frontier is measured in how much rope a harness can safely give a model, and the write ledger is that rope.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
