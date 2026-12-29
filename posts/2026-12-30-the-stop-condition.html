@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Stop Condition — AI Frontlines</title>
+<meta content="Every agent loop has three exits — done, failed, and stuck — and most harnesses only wire the first two. The model has no native stopping instinct: each turn looks locally productive, so a loop that is going nowhere keeps going anyway, burning budget with correct, confident, useless turns. Stopping is not a failure state; it is a capability the harness has to build. Price the marginal turn against marginal value of information, detect stalls as state deltas rather than vibes, and install an escalation ladder before the exit." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 30, 2026" data-zh="2026年12月30日">December 30, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Stop Condition" data-zh="停止条件">The Stop Condition</h1>
+<p class="post-header-deck" data-en="Every agent loop has three exits — done, failed, and stuck — and almost every harness wires only the first two. The model has no native stopping instinct: it emits a completion when it believes it is finished, and belief is not verification. A loop that is going nowhere keeps going anyway, because each turn looks locally productive: a fresh search, a rewritten query, a slightly different approach. Nothing errors, nothing loops in the stack-trace sense, and the budget burns at full rate. Stopping is not a failure mode to avoid — it is a capability the harness has to build: price the marginal turn against the marginal value of information, detect stalls as state deltas rather than vibes, install an escalation ladder in front of the exit, and write a checkpoint so that a stopped run is a paused run, not a lost one." data-zh="每个 agent 循环都有三个出口——完成、失败、卡住——而几乎每个脚手架都只接了前两根线。模型没有天生的停止本能：它会在自认为完成时输出一段总结，但相信不等于验证。一个哪儿也去不了的循环照样继续运转，因为每一轮看起来都局部有效：一次新的搜索、一个改写的查询、一套略有不同的思路。没有报错，没有栈意义上的死循环，预算却以全速燃烧。停止不是要避免的故障模式，而是脚手架必须亲手构建的能力：让边际轮次对着边际信息价值定价，把停滞检测为状态增量而不是感觉，在出口前装上一段升级阶梯，并写下检查点，让被停下的运行是暂停，而不是遗失。">Agent loops have three exits — done, failed, stuck — and harnesses wire only the first two. A loop that is going nowhere keeps going anyway, burning budget with correct, confident, useless turns. Stopping is a capability, not a failure state.</p>
+</header>
+<article class="post-body">
+<p data-en="The runaway run always reads the same in the trace. An agent is asked to reconcile a data source that has not synced in three weeks. Turn one: it queries the API, notices a mismatch, writes a hypothesis. Turn two: it re-queries with a different filter, same mismatch. Turn four: it re-queries with the same filter, re-reads the same schema, restates the hypothesis more carefully. Turn eleven: it invents a diagnostic it has already run, and runs it. Turn forty: the transcript is two hundred thousand tokens, every single turn is grammatical, relevant, and locally reasonable, and the run is still exactly as far from an answer as it was at turn one. Nobody notices, because nothing is on fire: no exceptions, no rate-limit storms, no error column ticking. The invoice arrives a week later, and someone spends an afternoon reading forty turns of excellent prose about a problem the agent cannot solve, before concluding — as the run itself should have concluded at minute three — that the source was simply down. The model was fine. The tools were fine. The prompt was fine. What was missing was the only component nobody writes on the architecture diagram: the stop condition." data-zh="失控运行在轨迹里读起来永远是一个样子。一个 agent 被要求核对一个三周没有同步的数据源。第一轮：它查询 API，注意到不匹配，写下假设。第二轮：换一个过滤条件重查，同样的不匹配。第四轮：用原过滤条件再查一遍，重读同一个 schema，把假设更严谨地复述一遍。第十一轮：它发明了一个已经跑过的诊断，然后又跑了一遍。第四十轮：转录二十万 token，每一轮都语法通顺、内容相关、局部合理，而这次运行离答案的距离和第一轮一模一样。没有人注意到，因为没有东西着火：没有异常，没有限流风暴，没有错误列在跳动。发票一周后寄到，有人花一下午读完四十轮关于一个 agent 解决不了的问题的精彩散文，最后得出结论——正如运行本该在第三分钟就得出的结论——源头根本就是宕的。模型没问题，工具没问题，提示词没问题。缺的是唯一一个没人画进架构图的组件：停止条件。">The runaway run always reads the same in the trace: forty turns of grammatical, relevant, locally reasonable work — and the run is exactly as far from an answer as it was at turn one. Nothing is on fire, nothing errors, and the invoice arrives a week later.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE THREE EXITS OF AN AGENT LOOP" data-zh="agent 循环的三个出口" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE THREE EXITS OF AN AGENT LOOP</text>
+<!-- loop core -->
+<rect fill="var(--bg-surface)" height="60" rx="10" stroke="var(--accent)" stroke-width="2" width="180" x="220" y="52"></rect>
+<text data-en="MODEL + TOOLS" data-zh="模型 + 工具" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="78">MODEL + TOOLS</text>
+<text data-en="the loop body — each turn locally sensible" data-zh="循环主体——每一轮局部合理" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="96">the loop body — each turn locally sensible</text>
+<!-- self loop arrow -->
+<path d="M400 82 C460 82 460 62 400 62" fill="none" marker-end="url(#arrS1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<text data-en="next turn" data-zh="下一轮" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="8.5" font-style="italic" text-anchor="middle" x="452" y="56">next turn</text>
+<!-- exit 1: DONE -->
+<path d="M220 70 L120 96" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--accent-dim)" height="46" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="1.5" width="120" x="30" y="96"></rect>
+<text data-en="EXIT 1 · DONE" data-zh="出口 1 · 完成" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="90" y="116">EXIT 1 · DONE</text>
+<text data-en="wired: goal predicate passes" data-zh="已接线：目标谓词通过" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="90" y="132">wired: goal predicate passes</text>
+<!-- exit 2: FAILED -->
+<path d="M220 94 L120 176" fill="none" marker-end="url(#arrS2)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="46" rx="10" stroke="var(--accent)" stroke-width="1.5" width="120" x="30" y="176"></rect>
+<text data-en="EXIT 2 · FAILED" data-zh="出口 2 · 失败" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="90" y="196">EXIT 2 · FAILED</text>
+<text data-en="wired: error budget exhausted" data-zh="已接线：错误预算耗尽" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="90" y="212">wired: error budget exhausted</text>
+<!-- exit 3: STUCK -->
+<path d="M400 100 L520 150" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4"></path>
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4" width="160" x="430" y="150"></rect>
+<text data-en="EXIT 3 · STUCK" data-zh="出口 3 · 卡住" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="510" y="172">EXIT 3 · STUCK</text>
+<text data-en="unwired: no exception, no error" data-zh="未接线：没有异常，没有错误" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="510" y="190">unwired: no exception, no error</text>
+<!-- annotation under STUCK -->
+<text data-en="the third exit is the one that pays the bill" data-zh="付账单的正是第三个出口" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="510" y="222">the third exit is the one that pays the bill</text>
+<!-- verdict box -->
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="544" x="40" y="270"></rect>
+<text data-en="done and failed raise signals; stuck raises nothing — the loop runs on at full price until something outside it intervenes" data-zh="完成和失败都会发出信号；卡住什么都不发——循环以全价继续运转，直到外部有什么东西介入" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="292">done and failed raise signals; stuck raises nothing — the loop runs on at full price until something outside it intervenes</text>
+<text data-en="→ the stop condition is the component that makes exit 3 exist" data-zh="→ 停止条件就是让出口 3 得以存在的组件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="312">→ the stop condition is the component that makes exit 3 exist</text>
+</svg>
+<p class="diagram-caption" data-en="An agent loop has three exits, and the first two come for free: success raises a signal (a verifiable goal predicate passes) and failure raises one too (an exception, an exhausted error budget, a timeout). The third exit has no signal at all. A stuck loop does not hang, crash, or wait — it keeps producing turns that are individually defensible and collectively worthless. Standard observability cannot see it, because there is nothing to see: every request succeeds, every tool returns, every completion is well-formed. The stop condition is the component whose entire job is to manufacture the missing signal — to notice that the state of the world has stopped changing while the loop keeps paying for turns." data-zh="agent 循环有三个出口，前两个是白送的：成功会发出信号（可验证的目标谓词通过），失败也会（一次异常、耗尽的错误预算、一次超时）。第三个出口什么信号都没有。卡住的循环不会挂起、不会崩溃、不会等待——它持续产出单看无懈可击、合起来一文不值的轮次。标准可观测性看不见它，因为没有东西可看：每个请求都成功，每个工具都返回，每段输出都格式良好。停止条件这个组件的全部职责，就是制造那个缺失的信号——注意到世界的状态已经停止改变，而循环还在为轮次付钱。">An agent loop has three exits, and the first two come for free — they raise signals. The third raises nothing: a stuck loop keeps producing turns that are individually defensible and collectively worthless. The stop condition's entire job is to manufacture the missing signal.</p>
+</div>
+<h3 data-en="The model has no stopping instinct" data-zh="模型没有停止的本能">The model has no stopping instinct</h3>
+<p data-en="It is tempting to blame the model for the runaway run, and the temptation is wrong in an instructive way. A language model trained on tool use does emit completions — it will produce a summary and a confident claim of done when it believes the goal is met. But belief is not verification, and the loop's author knows this, which is why every serious harness ignores the model's opinion of its own progress and checks a predicate instead. The moment the goal is expressed as a machine-checkable condition — files match, tests pass, the diff is empty, the reconciliation is zero — termination for exit one becomes trivial. What never gets the same treatment is termination for exit three, and the reason is structural: there is no natural signal for 'this loop is no longer making progress,' because the model has no access to the concept of progress at all. It sees a context; it produces a next turn. Whether that turn moved the world state is a fact about the environment, not about the text, and the only component positioned to observe the environment across turns is the harness. This is the pattern this whole series keeps rediscovering from new angles: the model generates behavior, the harness owns outcomes. Memory discipline, retry discipline, cache discipline — all of them are places where the harness takes a responsibility the model cannot hold. Stopping is the last and least discussed one, and it has the same shape: the model cannot know it is stuck, so the harness must." data-zh="把失控运行归咎于模型很有诱惑力，而这个诱惑错得很有启发。一个在工具使用上训练出来的语言模型确实会输出总结——当它相信目标达成时，它会产出一份总结和一段自信的「已完成」。但相信不是验证，而循环的作者知道这一点，这正是每个严肃的脚手架都无视模型对自己进度的看法、转而检查谓词的原因。一旦目标被表达为机器可检查的条件——文件一致、测试通过、diff 为空、对账为零——出口一的终止就变得微不足道。从未得到同等对待的是出口三的终止，原因是结构性的：「这个循环不再有进展」没有天然的信号，因为模型根本接触不到「进展」这个概念。它看见的是上下文，产出的是下一轮。那一轮有没有推动世界状态，是关于环境的事实，不是关于文本的事实，而唯一一个跨轮次观察环境的组件是脚手架。这正是这个系列不断从新角度重新发现的东西：模型生成行为，脚手架拥有结果。记忆纪律、重试纪律、缓存纪律——它们都是脚手架接过模型扛不住的职责的地方。停止是最后一个、也是最少被讨论的一个，而且形状相同：模型无法知道自己卡住了，所以脚手架必须知道。">It is tempting to blame the model, and the temptation is wrong in an instructive way. The model cannot know it is stuck — whether a turn moved the world state is a fact about the environment, and the only component positioned to observe the environment across turns is the harness.</p>
+<blockquote data-en="The model generates behavior. The harness owns outcomes — including the outcome of not continuing. A loop that cannot stop is not persistent; it is unfinished." data-zh="模型生成行为，脚手架拥有结果——包括「不再继续」这个结果。一个停不下来的循环不是有毅力，是没做完。">The model generates behavior. The harness owns outcomes — including the outcome of not continuing. A loop that cannot stop is not persistent; it is unfinished.</blockquote>
+<h3 data-en="One more turn, priced honestly" data-zh="再跑一轮，如实计价">One more turn, priced honestly</h3>
+<p data-en="The runaway loop survives on a piece of intuition everyone has and no one audits: 'one more turn might crack it.' Treated as an investment, one more turn has a price and an expected return, and both are knowable. The price is the cheapest thing in the whole system to measure — tokens in, tokens out, latency, and the human attention spent reading the trace later. The return is the marginal value of information: how much closer the next turn gets the run to a state where the goal predicate passes. And here is the shape of the trap: marginal value of information decays hard in a stuck run, while marginal cost stays flat or grows — the context that each turn must re-read is getting longer, so each 'one more turn' is both less likely to help and more expensive than the one before. Two curves, one crossing point. Before the crossing, continuing is the correct default — the loop is doing its job. After the crossing, every turn is value-destroying, and the loop keeps producing them anyway because nobody drew the second curve. The run that burned a week of budget on a dead data source was not unlucky; it was operating past its crossing point from roughly turn four, with a marginal-value curve pinned near zero and a marginal-cost curve climbing with the transcript. The discipline is not to compute these curves exactly — that is a research project, not an engineering practice. The discipline is to make the crossing visible: to give the loop an explicit budget ceiling expressed in the same units the business thinks in, so that the question 'can we afford one more turn' is answered by policy at design time rather than by exhaustion at 3 a.m." data-zh="失控循环靠一条人人都有、无人审计的直觉活着：「再跑一轮也许就成了」。把再跑一轮当作一笔投资，它有价格、有期望回报，而且两者都是可知的。价格是整个系统里最好测的东西——输入 token、输出 token、延迟，以及之后有人读轨迹花费的注意力。回报是边际信息价值：下一轮能让运行离「目标谓词通过」近多少。而陷阱的形状在这里：在卡住的运行里，边际信息价值急剧衰减，边际成本却持平甚至上升——每轮都要重读的上下文越来越长，于是每一次「再跑一轮」都比上一次更不可能有帮助、也更贵。两条曲线，一个交点。交点之前，继续是正确的默认——循环在干它的活。交点之后，每一轮都在毁灭价值，而循环照样产出它们，因为没有人画第二条曲线。那个在一周预算上烧给死掉数据源的运行不是运气差；它从大约第四轮起就运行在自己的交点之后，边际价值曲线贴着零，边际成本曲线随转录爬升。纪律不在于精确计算这些曲线——那是研究课题，不是工程实践。纪律在于让交点可见：给循环一个明确的预算上限，用业务思考所用的同一种单位表达，让「再来一轮付得起吗」在设计时由政策回答，而不是在凌晨三点由枯竭回答。">The runaway loop survives on unaudited intuition: 'one more turn might crack it.' But marginal value decays hard in a stuck run while marginal cost climbs with the transcript. Two curves, one crossing point — and past it, every turn is value-destroying.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrV1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="MARGINAL VALUE vs MARGINAL COST, PER TURN" data-zh="每轮的边际价值 vs 边际成本" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">MARGINAL VALUE vs MARGINAL COST, PER TURN</text>
+<!-- axes -->
+<line stroke="var(--text-secondary)" stroke-width="1.5" x1="70" x2="70" y1="50" y2="240"></line>
+<line stroke="var(--text-secondary)" stroke-width="1.5" x1="70" x2="580" y1="240" y2="240"></line>
+<text data-en="turns →" data-zh="轮次 →" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="560" y="258">turns →</text>
+<text data-en="$ / value" data-zh="$ / 价值" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="70" y="42">$ / value</text>
+<!-- marginal value: decays -->
+<path d="M70 80 C160 90 240 150 330 195 C400 225 460 232 560 234" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>
+<text data-en="marginal value of information — decays as the run stalls" data-zh="边际信息价值——随运行停滞而衰减" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="90" y="72">marginal value of information — decays as the run stalls</text>
+<!-- marginal cost: rises -->
+<path d="M70 110 C170 120 260 150 350 185 C430 210 500 222 560 228" fill="none" stroke="var(--accent-2)" stroke-width="2.5" stroke-dasharray="7 4"></path>
+<text data-en="marginal cost — climbs with the context it must re-read" data-zh="边际成本——随必须重读的上下文攀升" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="380" y="150">marginal cost — climbs with the context it must re-read</text>
+<!-- crossing point -->
+<circle cx="330" cy="195" fill="var(--accent)" r="7" stroke="var(--accent-2)" stroke-width="2"></circle>
+<line stroke="var(--accent-3)" stroke-width="1.5" stroke-dasharray="4 3" x1="330" x2="330" y1="195" y2="240"></line>
+<text data-en="the crossing: keep going ←" data-zh="交点：继续 ←" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="end" x="318" y="188">the crossing: keep going ←</text>
+<text data-en="→ every turn past here destroys value" data-zh="→ 此后每一轮都在毁灭价值" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="800" text-anchor="start" x="342" y="212">→ every turn past here destroys value</text>
+<!-- shaded loss zone -->
+<rect fill="var(--accent-2)" height="10" opacity="0.12" rx="4" width="230" x="330" y="224"></rect>
+<text data-en="the runaway run lives here: correct turns, negative returns" data-zh="失控运行住在这里：正确的轮次，负的回报" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="445" y="270">the runaway run lives here: correct turns, negative returns</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="42" rx="10" stroke="var(--accent)" stroke-width="1.5" width="544" x="40" y="282"></rect>
+<text data-en="the budget ceiling is the crossing point guessed honestly at design time — policy stands in where telemetry cannot yet see" data-zh="预算上限就是设计时对交点的诚实猜测——在遥测还看不见的地方，由政策顶上" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="308">the budget ceiling is the crossing point guessed honestly at design time — policy stands in where telemetry cannot yet see</text>
+</svg>
+<p class="diagram-caption" data-en="The economics of 'one more turn' in a stalling run. The marginal value of information decays as the loop exhausts the hypotheses its tools can reach, while marginal cost stays flat at best and climbs as the growing context is re-processed each turn. They cross; past the crossing, the loop is value-destroying while remaining locally flawless. Nobody computes these curves precisely in production — the engineering move is to make the crossing explicit as a budget ceiling, chosen before the run in the units the business reasons in, so that continuing is a policy decision with a number attached rather than a default with an invoice attached." data-zh="一次正在停滞的运行里「再跑一轮」的经济学。边际信息价值随循环穷尽其工具所能触及的假设而衰减，而边际成本最好情况持平、通常随每轮重新处理不断增长的上下文而攀升。两线相交；交点之后，循环在毁灭价值，同时每一轮依然局部完美。生产环境里没有人精确计算这些曲线——工程动作是把交点显式化为预算上限，在运行之前、用业务思考所用的单位选定，于是「继续」变成一个带数字的政策决定，而不是一个带发票的默认行为。">The economics of 'one more turn' in a stalling run: marginal value decays, marginal cost climbs, they cross. Past the crossing the loop is value-destroying while remaining locally flawless. The engineering move is to make the crossing explicit as a budget ceiling, chosen before the run.</p>
+</div>
+<h3 data-en="A stop condition is a policy, not a detector" data-zh="停止条件是政策，不是探测器">A stop condition is a policy, not a detector</h3>
+<p data-en="The naive implementation of exit three is a stall detector: hash the observable state after each turn — files touched, tool calls made, external queries answered — and declare the loop stuck when the hash stops changing for N turns. That is genuinely part of the answer, and it is cheap: a delta of nothing across three consecutive turns is a stronger signal than any amount of reading the transcript, because it measures the environment rather than the prose. But a detector only fires; a policy decides what firing means. The mature stop condition has four clauses. First, the predicate: a goal state written before the run starts, machine-checkable, whose passing is the only legitimate way to exit as done — the model's summary of accomplishment is evidence, never verdict. Second, the ceiling: a budget in turns, tokens, wall-clock, and dollars, whichever the business tracks, checked every turn, treated as the crossing point of the two curves rather than as an emergency brake. Third, the escalation ladder: when the stall detector fires, the response is not to stop but to change the rung — narrow the scope, drop to a cheaper model for the diagnostic turns, ask a clarifying question of the human, in that order, with the cheaper rungs tried first. Most stalls are not dead ends; they are ambiguity the loop cannot resolve with the resources it has, and one rung of escalation resolves the majority of them for a fraction of the cost of flailing. Fourth, the checkpoint: every stop writes the full state — transcript, scratch, hypotheses, budget spent — so that a stopped run is resumable by a human or by a future run with better tools. The difference between a loop that stopped and a loop that wasted is exactly this: the first one left a note." data-zh="出口三的天真实现是一个停滞探测器：每轮之后对可观察状态做哈希——碰过的文件、调过的工具、答过的外部查询——当哈希连续 N 轮不变时宣布循环卡住。这确实是答案的一部分，而且便宜：连续三轮「什么都没变」的增量，比任何通读转录都更有力，因为它测量的是环境而不是散文。但探测器只会开火；政策才决定开火意味着什么。成熟的停止条件有四个条款。第一，谓词：在运行开始之前写下目标状态，机器可检查，它的通过是作为「完成」退出的唯一合法方式——模型对自己成就的总结是证据，永远不是裁决。第二，上限：一份以轮次、token、墙上时钟和美元计的预算，看业务跟踪哪一种就选哪一种，每轮检查，把它当作两条曲线的交点而不是急刹车。第三，升级阶梯：停滞探测器开火时，响应不是停止而是换梯级——缩小范围、降级到更便宜的模型跑诊断轮、向人类提出一个澄清问题，按此顺序，便宜的梯级先试。多数停滞不是死路，而是循环用现有资源解不开的歧义，一级升级就能以打转成本的一小部分解决其中的大多数。第四，检查点：每次停止都写出完整状态——转录、草稿、假设、已花预算——让被停下的运行可以被人类或被未来某个工具更好的运行恢复。一个停止的循环和一个浪费的循环，区别恰恰在此：前者留了张字条。">The naive implementation is a stall detector — hash the observable state each turn, declare stuck when it stops changing. That is part of the answer, but a detector only fires; a policy decides what firing means. The mature stop condition has four clauses: predicate, ceiling, escalation ladder, checkpoint.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrE1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE ESCALATION LADDER IN FRONT OF THE EXIT" data-zh="出口前的升级阶梯" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE ESCALATION LADDER IN FRONT OF THE EXIT</text>
+<!-- rung 1 -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="480" x="70" y="48"></rect>
+<text data-en="RUNG 1 · NARROW THE SCOPE" data-zh="梯级 1 · 缩小范围" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="88" y="70">RUNG 1 · NARROW THE SCOPE</text>
+<text data-en="split the goal, solve the decidable half, park the rest — pennies" data-zh="拆分目标，解决可判定的那一半，其余挂起——花不了几个钱" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="88" y="88">split the goal, solve the decidable half, park the rest — pennies</text>
+<path d="M310 100 L310 118" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- rung 2 -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="480" x="70" y="122"></rect>
+<text data-en="RUNG 2 · DROP A TIER FOR DIAGNOSTICS" data-zh="梯级 2 · 诊断降级到便宜模型" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="88" y="144">RUNG 2 · DROP A TIER FOR DIAGNOSTICS</text>
+<text data-en="restate the problem to a cheaper model — most stalls are ambiguity, not dead ends" data-zh="把问题复述给更便宜的模型——多数停滞是歧义，不是死路" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="88" y="162">restate the problem to a cheaper model — most stalls are ambiguity, not dead ends</text>
+<path d="M310 174 L310 192" fill="none" marker-end="url(#arrE1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- rung 3 -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="480" x="70" y="196"></rect>
+<text data-en="RUNG 3 · ASK THE HUMAN ONE QUESTION" data-zh="梯级 3 · 问人类一个问题" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="start" x="88" y="218">RUNG 3 · ASK THE HUMAN ONE QUESTION</text>
+<text data-en="not 'what should I do' — 'the source is unreachable: is it down, or is the key wrong?'" data-zh="不是「我该怎么办」——而是「源头不可达：是宕了，还是密钥错了？」" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="88" y="236">not 'what should I do' — 'the source is unreachable: is it down, or is the key wrong?'</text>
+<path d="M310 248 L310 266" fill="none" marker-end="url(#arrE1)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<!-- exit with checkpoint -->
+<rect fill="var(--accent-dim)" height="56" opacity="0.7" rx="10" stroke="var(--accent-2)" stroke-width="2" width="480" x="70" y="270"></rect>
+<text data-en="EXIT 3 · STOP — WITH A CHECKPOINT" data-zh="出口 3 · 停止——带上检查点" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="start" x="88" y="292">EXIT 3 · STOP — WITH A CHECKPOINT</text>
+<text data-en="full state written out: a stopped run is a paused run, not a lost one" data-zh="完整状态写出：被停下的运行是暂停，不是遗失" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="start" x="88" y="310">full state written out: a stopped run is a paused run, not a lost one</text>
+</svg>
+<p class="diagram-caption" data-en="What happens between the stall detector firing and the loop exiting. The response to a stall is not to stop but to change the rung: narrow the scope and solve the decidable half, restate the problem to a cheaper model, ask the human one sharp question — in ascending order of cost, with the cheap rungs tried first. Most stalls are ambiguity the loop cannot resolve with its current resources, and one rung of escalation clears the majority of them for a fraction of the price of flailing. When every rung fails, the loop stops — and the stop writes a checkpoint of the full run state, so what lands in the human's lap is a resumable artifact with a diagnosis attached, not a smoking crater. The distinction between a stopped run and a wasted one is exactly the note it leaves behind." data-zh="停滞探测器开火与循环退出之间发生的事。对停滞的响应不是停止，而是换梯级：缩小范围、解决可判定的那一半；把问题复述给更便宜的模型；向人类提出一个锋利的问题——按成本升序，便宜的梯级先试。多数停滞是循环用现有资源解不开的歧义，一级升级就能以打转价格的零头解决其中的大多数。当每一级都失败时，循环停止——而停止会写出完整运行状态的检查点，于是落在人类膝上的是一个带诊断、可恢复的工件，不是一个冒烟的弹坑。停止的运行与浪费的运行之间的区别，恰恰是它留下的那张字条。">The response to a stall is not to stop but to change the rung: narrow the scope, drop a tier for diagnostics, ask the human one sharp question — ascending order of cost, cheap rungs first. When every rung fails, the loop stops and writes a checkpoint: a resumable artifact with a diagnosis attached, not a smoking crater.</p>
+</div>
+<blockquote data-en="Most stalls are not dead ends; they are ambiguity the loop cannot afford to resolve. Escalation is the honest answer — flailing is the expensive one." data-zh="多数停滞不是死路，而是循环解不起的歧义。升级是诚实的答案，打转才是昂贵的答案。">Most stalls are not dead ends; they are ambiguity the loop cannot afford to resolve. Escalation is the honest answer — flailing is the expensive one.</blockquote>
+<h3 data-en="Stopping is a capability" data-zh="停止是一种能力">Stopping is a capability</h3>
+<p data-en="Step back and the series closes its circle one more time. Context discipline decided what the loop remembers; retry discipline decided how hard it may try; cache discipline decided what each attempt costs; the write ledger decided what it may safely do in the world. Stop discipline decides the last and strangest property of all: when the loop stops trying. It is strange because it inverts the instinct of every builder — the whole profession is organized around making things continue, and here is a component whose entire value is ending things at the right moment. But that is precisely what makes it a harness responsibility rather than a model behavior. An agent that stops well is not less ambitious than one that never stops; it is more trustworthy, because every budget number attached to it is real. The operators who can state 'this loop terminates within N dollars or escalates with a checkpoint' are the only ones who can safely give loops bigger budgets, longer horizons, and sharper tools — the stop condition is what converts an agent from a liability with an interesting demo into a system a business can underwrite. And the model never needed to change. The loop, the ledger, the ladder, the checkpoint — as with everything else in this series, the capability was never in the weights. It was in the willingness to write the component nobody demos: the one part of the harness that exists to say, on evidence rather than on exhaustion, that enough is enough." data-zh="退后一步，这个系列再一次画完它的圆。上下文纪律决定循环记得什么；重试纪律决定它可以多努力；缓存纪律决定每次尝试值多少钱；写入台账决定它可以在这世界上安全地做什么。停止纪律决定所有属性中最后一个、也最奇怪的一个：循环何时不再尝试。它奇怪，因为它颠倒了每个构建者的本能——整个行业都围绕让东西持续运转而组织，而这里有一个组件，其全部价值在于在正确的时刻结束东西。但这恰恰是它属于脚手架而非模型行为的原因。一个善于停止的 agent 不比一个从不停下的 agent 更没野心；它更可信，因为附着在它身上的每一个预算数字都是真的。能够说出「这个循环要么在 N 美元内终止、要么带着检查点升级」的运营者，是唯一敢放心给循环更大预算、更长视野、更锋利工具的人——停止条件正是把 agent 从「一个带着有趣演示的负债」变成「一个业务可以承保的系统」的东西。而模型从头到尾不需要改变。循环、台账、阶梯、检查点——与这个系列里的一切一样，能力从来不在权重里。它在于愿不愿意写下那个没人演示的组件：脚手架里唯一一个存在的目的就是凭证据、而不是凭枯竭，说出「够了」的部分。">The series closes its circle: context discipline decided what the loop remembers, retry discipline how hard it tries, cache discipline what it costs. Stop discipline decides the strangest property of all — when the loop stops trying. And the capability was never in the weights; it was in the willingness to write the component nobody demos.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
