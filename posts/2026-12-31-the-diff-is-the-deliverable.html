@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Diff Is the Deliverable — AI Frontlines</title>
+<meta content="Agents rewrite what they should patch. A model handed an artifact and asked for one change will happily regenerate the whole thing, because generation is what it does and the invalidation cost is invisible to it. The harness has to make the diff the unit of work: cap diff size, route writes through patch tools, treat the artifact as a cache of applied and reviewed diffs. What an agent produces is not a file — it is a proposal against the reviewed state of the world." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="December 31, 2026" data-zh="2026年12月31日">December 31, 2026</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Diff Is the Deliverable" data-zh="diff 才是交付物">The Diff Is the Deliverable</h1>
+<p class="post-header-deck" data-en="Ask an agent to change one validation rule in a two-thousand-line config and watch it rewrite the file. The regenerated artifact may even be correct, but it arrives with a two-thousand-line diff, and every line of that diff is a question a human now has to answer. The original file was reviewed state — weeks of accumulated trust, line by line. The rewrite spends all of it in one turn to buy a change worth five lines. Models prefer regeneration because generation is the native act and the cost of invalidating trust is invisible from inside the context window. The fix is a harness discipline: route every write through patch semantics, cap the diff per turn, verify the patched artifact rather than the prose around it, and treat the file itself as nothing more than a cache of applied and reviewed diffs. What an agent delivers is not the artifact. It is the delta against the last reviewed state of the world." data-zh="让 agent 在两千行的配置文件里改一条校验规则，然后看着它把整个文件重写一遍。重新生成的工件也许是对的，但它带来的是一个两千行的 diff，而 diff 里的每一行都是一个人类现在必须回答的问题。原文件是被审过的状态——一行一行攒出来的数周信任。重写用一轮把它全部花掉，只为买入一个值五行代码的改动。模型偏爱重新生成，因为生来就会的是生成，而作废信任的成本在上下文窗口里根本看不见。解法是一种脚手架纪律：让每一次写入走 patch 语义，给每轮的 diff 设上限，验证打过补丁的工件而不是它周围的散文，并且把文件本身只当作「已应用、已审阅的 diff」的缓存。agent 交付的不是工件，而是相对于世界最后一个被审状态的增量。">Agents rewrite what they should patch, spending accumulated review trust to buy five-line changes. The harness has to make the diff — not the artifact — the unit of work.</p>
+</header>
+<article class="post-body">
+<p data-en="The scene repeats in every codebase that lets agents write. A service config has grown to two thousand lines over two years, reviewed line by line, each line carrying a story of an incident or a policy or a negotiation between teams. The task is surgical: tighten one validation rule, one branch of one clause. The agent reads the file, understands the clause — genuinely, correctly — and then writes the whole file back. The new version is cleaner than the old one. It reformats a block that had grown gnarly, reorders two sections into a more logical sequence, renames three keys to more consistent names. Every individual change is an improvement by some reasonable standard. The pull request is two thousand lines. It sits unreviewed for six days, because nobody can review two thousand lines, and the one-line change the team actually needed is now welded to nineteen hundred and ninety-nine changes nobody asked for. When someone finally wades through it, they find two subtle behavioral regressions hidden in the reordering — not because the model was wrong about what it wrote, but because it did not, and could not, know which silent dependencies the old messiness was encoding. The team reverts the whole thing and makes the one-line change by hand. The agent's work was correct, locally, at every point. It was the shape of the output that was wrong, and the shape was the one thing the harness never specified." data-zh="在所有允许 agent 写代码的代码库里，这一幕都在重演。一份服务配置两年间长到两千行，一行一行被审过，每一行都带着一个故事——一次事故、一条策略、一场团队之间的谈判。任务是外科手术式的：收紧一条校验规则，一个子句里的一条分支。agent 读了文件，理解了那个子句——真诚地、正确地——然后把整个文件写了回去。新版本比旧的干净。它重新格式化了一块长歪的区域，把两段重排成更合逻辑的顺序，给三个键改成更一致的名字。单独看，每处改动都算得上改善。于是 pull request 有两千行，放六天没人审，因为没人能审两千行，而团队真正需要的那一行改动，被焊死在一千九百九十九个没人要的改动上。等终于有人蹚过去，在重排里发现两处隐蔽的行为回退——不是因为模型写错了它写的东西，而是因为它不知道、也不可能知道旧的混乱里编码着哪些沉默的依赖。团队整体回滚，手工改了那一行。agent 的工作在每一个局部都是正确的。错的是输出的形状，而形状恰恰是脚手架唯一没有规定的东西。">A surgical one-line change arrives as a two-thousand-line rewrite — cleaner formatting, reordered sections, renamed keys, all locally reasonable. It sits unreviewed for six days, and the regressions it eventually reveals come not from what the model got wrong, but from the silent dependencies its tidiness erased.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrD1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-3)"></path>
+</marker>
+<marker id="arrD2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="TWO WAYS TO DELIVER ONE CHANGE" data-zh="交付同一个改动的两条路" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">TWO WAYS TO DELIVER ONE CHANGE</text>
+<!-- shared start state -->
+<rect fill="var(--bg-surface)" height="60" rx="10" stroke="var(--accent)" stroke-width="2" width="200" x="210" y="52"></rect>
+<text data-en="REVIEWED ARTIFACT" data-zh="被审过的工件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="76">REVIEWED ARTIFACT</text>
+<text data-en="2000 lines · accumulated trust" data-zh="两千行 · 积累的信任" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="94">2000 lines · accumulated trust</text>
+<!-- rewrite path (left) -->
+<path d="M210 82 L120 130" fill="none" marker-end="url(#arrD2)" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4"></path>
+<rect fill="var(--bg-surface)" height="86" rx="10" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4" width="170" x="30" y="132"></rect>
+<text data-en="REGENERATE" data-zh="重新生成" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="115" y="152">REGENERATE</text>
+<text data-en="diff: 2000 lines" data-zh="diff：两千行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="168">diff: 2000 lines</text>
+<text data-en="review trust: reset to zero" data-zh="审阅信任：清零重来" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="182">review trust: reset to zero</text>
+<text data-en="regressions hide in the noise" data-zh="回退藏进噪声里" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="115" y="202">regressions hide in the noise</text>
+<!-- patch path (right) -->
+<path d="M410 82 L500 130" fill="none" marker-end="url(#arrD1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--accent-dim)" height="86" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="420" y="132"></rect>
+<text data-en="PATCH" data-zh="打补丁" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="505" y="152">PATCH</text>
+<text data-en="diff: 5 lines" data-zh="diff：五行" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="505" y="168">diff: 5 lines</text>
+<text data-en="review trust: preserved" data-zh="审阅信任：原样保留" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="505" y="182">review trust: preserved</text>
+<text data-en="the question is answerable" data-zh="问题答得过来" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="505" y="202">the question is answerable</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="544" x="40" y="252"></rect>
+<text data-en="both outputs can be semantically correct — only one of them is reviewable, and reviewability is the bottleneck" data-zh="两种输出在语义上都可以是对的——但只有一种审得动，而审得动才是瓶颈" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="274">both outputs can be semantically correct — only one of them is reviewable, and reviewability is the bottleneck</text>
+<text data-en="→ the deliverable is the delta, not the file" data-zh="→ 交付物是增量，不是文件" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="294">→ the deliverable is the delta, not the file</text>
+</svg>
+<p class="diagram-caption" data-en="The same change, delivered two ways. The regeneration path produces a diff the size of the artifact: every line becomes a question, the review trust accumulated in the file is spent all at once, and real regressions hide inside cosmetic churn. The patch path produces a diff the size of the intent: five lines, five questions, each one answerable in seconds. Nothing about the model's competence distinguishes the two outcomes — the same model with the same understanding produces either, depending entirely on which output shape the harness asked for and rewarded. The choice between them is not made in the weights; it is made in the tool layer." data-zh="同一个改动，两种交付方式。重新生成这条路产出的 diff 与工件一样大：每一行都变成一个问题，文件里积累的审阅信任一次性花光，真正的回退藏进表面性的翻搅里。打补丁这条路产出的 diff 与意图一样大：五行，五个问题，每一个几秒就能答完。区分这两种结果的不是模型的能力——同一个模型带着同样的理解，两种都能产出，完全取决于脚手架要求和奖励的是哪种输出形状。这个选择不在权重里做，在工具层做。">The same change delivered two ways: a diff the size of the artifact versus a diff the size of the intent. Nothing about the model's competence distinguishes the outcomes — the output shape is chosen at the tool layer, not in the weights.</p>
+</div>
+<h3 data-en="Regeneration spends trust it did not earn" data-zh="重新生成花掉的不是它挣来的信任">Regeneration spends trust it did not earn</h3>
+<p data-en="The deep problem is that an artifact in a mature system is not just text — it is reviewed state. Every line that survives a review cycle carries a credit: someone with context looked at it, understood what it did, and accepted the risk of it being there. That credit compounds. A file that has been through three review cycles is not three times as good as an unreviewed file; it is a different kind of object entirely, one whose behavior under stress has been observed, whose weird corners exist for reasons, whose silence is load-bearing. A rewrite — even a semantically identical one — writes all of that credit off. The regenerated file might pass every test, but it starts again from zero trust, and the reviewers who would have to re-earn that trust are humans with calendars. This is why the two-thousand-line rewrite failed socially before it failed technically: it asked the team to re-understand a system they already understood, as the price of a one-line change. The model did not make this tradeoff recklessly; it did not make it at all. The cost of invalidating review trust is not visible from inside the context window. The context contains the text of the file; it contains nothing about the two years of institutional memory embedded in the fact that this particular text is the one that survived. Only the harness — the component that knows about pull requests, review cycles, and the humans attached to them — can see that the rewrite is borrowing against an account the model cannot perceive. And the series keeps landing on this same seam from a new angle: the model generates behavior, the harness owns consequences. The diff discipline is the write-side twin of the read-side disciplines — context compaction guards what the loop remembers, and diff caps guard what the loop is allowed to make the world forget." data-zh="深层的问题在于：成熟系统里的工件不只是文本——它是被审过的状态。每一行熬过一轮评审的代码都带着一笔信用：某个带着上下文的人看过它、理解它做什么、并接受了它存在的风险。这笔信用会复利。熬过三轮评审的文件不是比没审过的文件好三倍；它根本是另一种对象——它在压力下的行为被观察过，它的怪角落存在都有原因，它的沉默在承重。重写——哪怕语义上完全等价——把这笔信用全部核销。重新生成的文件可能通过所有测试，但它的信任从零开始，而需要重新挣回信任的审阅者是带着日历的人类。这就是为什么那个两千行的重写先在社会层面失败，然后才在技术层面失败：它把让团队重新理解一个已经理解的系统，当作改一行代码的价格。模型做出这个权衡时并不鲁莽；它压根没做。作废审阅信任的成本，在上下文窗口里是看不见的。上下文里有文件的文本；但对「正是这段文本存活了下来」所嵌入的两年机构记忆，它一无所知。只有脚手架——知道 pull request、评审周期以及连在上面的人类的那个组件——能看见重写是在向一个模型感知不到的账户透支。这个系列不断从新角度撞上同一条缝：模型生成行为，脚手架拥有后果。diff 纪律是读侧纪律的写侧孪生——上下文压缩守护循环记得什么，diff 上限守护循环可以让世界遗忘什么。">An artifact is reviewed state: every surviving line carries compounding credit from humans with context. A rewrite — even a semantically identical one — writes that credit off, and the model cannot perceive the account it is drawing against. Only the harness can.</p>
+<blockquote data-en="The context window holds the text of the artifact. It holds nothing about the two years of institutional memory embedded in the fact that this particular text is the one that survived. Regeneration spends a currency the model cannot see." data-zh="上下文窗口里装着工件的文本。但对「正是这段文本存活了下来」所嵌入的两年机构记忆，它一无所知。重新生成花的是一种模型看不见的货币。">The context window holds the text of the artifact. It holds nothing about the institutional memory embedded in the fact that this text survived. Regeneration spends a currency the model cannot see.</blockquote>
+<h3 data-en="Why models rewrite" data-zh="模型为什么重写">Why models rewrite</h3>
+<p data-en="Blaming the model here is exactly as wrong as blaming it for runaway loops, and instructively so. Generation is the native act of a language model; producing a complete, coherent artifact is the operation it has been trained to be reliable at. Asked for one change in a two-thousand-line file, the locally most reliable strategy is to reproduce the file with the change applied — reproduction is a task the model is genuinely excellent at, and patching against line numbers is a task it is mediocre at, because line numbers are positional facts about a buffer the model holds only approximately. So the rewrite is not laziness; under the objective the model actually optimizes, it is the rational choice. The mistake is upstream, in the tool layer. A harness that exposes a write-the-whole-file tool has quietly told the model that the file is the unit of work, and the model will obligingly make the unit of work the unit of output. A harness that exposes an apply-a-patch tool — here is the anchor, here is the surrounding context, emit only the replacement — has changed the unit of work to the delta, and the same model, with the same competence, produces five-line diffs. This is one of the highest-leverage, lowest-effort moves in harness engineering: the shape of the write tool is the shape of the output. It also explains why prompt-level pleading ('only change what is necessary') fails so reliably: it is advice delivered in text against a decision the tool geometry has already made. Behavior follows the affordance; the affordance is code; the text is commentary." data-zh="在这里怪模型，与怪它循环失控一样错，而且同样有启发性。生成是语言模型的原生动作；产出一个完整、连贯的工件，是它被训练得可靠的操作。被要求在两千行文件里改一处，局部最可靠的策略就是把文件连同改动一起复现出来——复现是模型真正擅长的事，而对着行号打补丁是它平庸的事，因为行号是关于一个缓冲区的位置性事实，而模型对那个缓冲区只是近似持有。所以重写不是偷懒；在模型实际优化的目标下，它是理性选择。错误在上游，在工具层。一个暴露「写整个文件」工具的脚手架，已经悄悄告诉模型文件就是工作单元，而模型会顺从地让工作单元成为输出单元。一个暴露「应用补丁」工具的脚手架——这是锚点，这是周围上下文，只输出替换——把工作单元改成了增量，于是同一个模型、同样的能力，产出五行 diff。这是脚手架工程里杠杆最高、成本最低的动作之一：写工具的形状就是输出的形状。它也解释了为什么提示词层面的恳求（「只改必要的部分」）失效得那么稳定：那是用文本去劝一个已经被工具几何做掉的决定。行为跟着可供性走；可供性是代码；文本只是解说。">Rewriting is not laziness — reproduction is what models are reliable at, and positional patching is what they are mediocre at. The mistake is upstream: a write-the-whole-file tool quietly declares the file the unit of work. The shape of the write tool is the shape of the output.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 330" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrT1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="REVIEW TRUST ACROSS AGENT TURNS" data-zh="agent 轮次之间的审阅信任" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">REVIEW TRUST ACROSS AGENT TURNS</text>
+<!-- axes -->
+<line stroke="var(--text-secondary)" stroke-width="1.5" x1="70" x2="70" y1="50" y2="240"></line>
+<line stroke="var(--text-secondary)" stroke-width="1.5" x1="70" x2="580" y1="240" y2="240"></line>
+<text data-en="agent turns →" data-zh="agent 轮次 →" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="545" y="258">agent turns →</text>
+<text data-en="trust" data-zh="信任" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="70" y="42">trust</text>
+<!-- patch line: compounding -->
+<path d="M70 150 C160 130 250 110 340 96 C430 82 500 76 570 72" fill="none" stroke="var(--accent)" stroke-width="2.5"></path>
+<text data-en="patched turns — credit compounds, each review is cheap" data-zh="打补丁的轮次——信用复利，每轮评审都便宜" fill="var(--accent)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="86" y="120">patched turns — credit compounds, each review is cheap</text>
+<!-- rewrite sawtooth: resets -->
+<path d="M70 150 L130 140 L160 205 L200 195 L230 212 L280 200 L310 230 L360 224 L390 236" fill="none" stroke="var(--accent-2)" stroke-width="2.5" stroke-dasharray="7 4"></path>
+<path d="M390 236 L420 172 L470 165 L500 224 L560 218" fill="none" stroke="var(--accent-2)" stroke-width="2.5" stroke-dasharray="7 4"></path>
+<text data-en="rewritten turns — each rewrite writes the credit off" data-zh="重写的轮次——每次重写都核销信用" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-weight="700" text-anchor="start" x="200" y="60">rewritten turns — each rewrite writes the credit off</text>
+<!-- annotation -->
+<circle cx="160" cy="205" fill="var(--accent-2)" r="6" stroke="var(--accent-2)" stroke-width="2"></circle>
+<text data-en="a rewrite is a bankruptcy event for trust" data-zh="对信任而言，一次重写就是一次破产" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="9" font-style="italic" text-anchor="middle" x="445" y="272">a rewrite is a bankruptcy event for trust</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="42" rx="10" stroke="var(--accent)" stroke-width="1.5" width="544" x="40" y="282"></rect>
+<text data-en="same model, same competence — the tool geometry decides which curve you are on" data-zh="同样的模型、同样的能力——你在哪条曲线上，由工具几何决定" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="308">same model, same competence — the tool geometry decides which curve you are on</text>
+</svg>
+<p class="diagram-caption" data-en="Review trust over the life of an artifact, under two write disciplines. When every turn lands as a small patch, each review is a few answerable questions, and the accepted lines accumulate: trust compounds, the artifact becomes more valuable over time, and the agent's marginal changes get cheaper to accept. When turns land as rewrites, the sawtooth tells the story — trust climbs a little during review of the rewrite, then collapses to near zero at the next regeneration, because the artifact the reviewers vetted no longer exists. The two curves describe identical model competence and identical task difficulty. What differs is the unit of work the harness chose to buy." data-zh="在两种写入纪律下，审阅信任在工件生命周期里的走势。当每一轮都以小补丁落地，每次评审都是几个答得过来的问题，被接受的行不断累积：信任复利，工件随时间增值，agent 的边际改动越来越便宜。当轮次以重写落地，锯齿线说明一切——信任在重写评审期间爬升一点，在下一次重新生成时塌到接近零，因为审阅者审过的那个工件已经不存在了。两条曲线描述的是完全相同的模型能力与完全相同的任务难度。不同的只是脚手架选择买下的工作单元。">Review trust over an artifact's life: patches compound it, rewrites bankrupt it. The two curves describe identical model competence — what differs is the unit of work the harness chose to buy.</p>
+</div>
+<h3 data-en="Make the delta the contract" data-zh="把增量做成契约">Make the delta the contract</h3>
+<p data-en="The mature form of this discipline has four clauses, and all of them live in the harness. First, patch-shaped tools: the only write affordance is apply-a-diff, with an anchor and surrounding context supplied by the harness, so the model emits a delta against text it was just shown, never a full artifact from imagination. Second, a diff ceiling per turn: a budget in changed lines, enforced mechanically at the tool boundary — exceed it and the tool refuses, forcing the model to split the work into reviewable increments rather than one heroic regeneration. The ceiling, like the budget ceiling of a stop condition, is the crossing point of two curves guessed honestly at design time: the value of the change versus the review capacity of the humans downstream. Third, verification of the patched artifact: tests, type checks, and lint run against the result of applying the diff, not against the model's description of the result — the prose around a patch is evidence, never verdict. Fourth, and least obvious: the ledger inversion. Treat the sequence of applied and reviewed diffs as the source of truth, and the file as a cache — a materialized view that can be rebuilt by replaying the ledger at any time. This sounds like an academic reframe, but it changes the failure modes. A corrupted file is a rebuild, not a crisis. A disputed change is a ledger lookup, not an archaeology dig through git blame. A rollback is reverting one entry, and the artifact follows. And the agent's place in the system becomes precise: it proposes entries to the ledger; the harness, the tests, and the reviewers decide which entries become history. The deliverable was never the file. The file is what the diffs look like when they are done arguing." data-zh="这门纪律的成熟形态有四个条款，全部住在脚手架里。第一，补丁形状的工具：唯一的写入可供性是「应用一个 diff」，锚点和周围上下文由脚手架提供，于是模型输出的是对着刚展示给它的文本的增量，永远不是凭想象产出的完整工件。第二，每轮的 diff 上限：以改动行数计的预算，在工具边界机械化地强制执行——超了工具就拒绝，迫使模型把工作拆成可评审的增量，而不是一次英雄式的重新生成。这个上限，如同停止条件里的预算上限，是设计时对两条曲线交点的诚实猜测：改动的价值，对下游人类的评审容量。第三，对打过补丁的工件做验证：测试、类型检查、lint 跑在应用 diff 的结果上，而不是跑在模型对该结果的描述上——补丁周围的散文是证据，永远不是裁决。第四，也最不显眼：台账反转。把「已应用、已审阅的 diff 序列」当作事实源，把文件当作缓存——一个随时可以通过重放台账重建的物化视图。这听起来像学院式的换框，但它改变了故障模式。文件损坏是一次重建，不是一场危机。争议改动是一次台账查询，不是在 git blame 里做考古。回滚是撤销一个条目，工件自然跟随。而 agent 在系统中的位置也因此变得精确：它向台账提议条目；脚手架、测试和审阅者决定哪些条目成为历史。交付物从来不是文件。文件只是 diff 们吵完架之后的样子。">Four clauses, all in the harness: patch-shaped tools, a mechanical diff ceiling per turn, verification of the patched artifact, and the ledger inversion — diffs as source of truth, the file as a cache replayed from them.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrL1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE DIFF AS A LEDGER ENTRY" data-zh="作为台账条目的 diff" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE DIFF AS A LEDGER ENTRY</text>
+<!-- proposal -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="200" x="40" y="48"></rect>
+<text data-en="PROPOSED DIFF" data-zh="提议的 diff" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="140" y="70">PROPOSED DIFF</text>
+<text data-en="anchor + context in, delta out" data-zh="进的是锚点与上下文，出的是增量" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="140" y="88">anchor + context in, delta out</text>
+<path d="M240 74 L278 74" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- ceiling gate -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent-2)" stroke-width="2" width="150" x="282" y="48"></rect>
+<text data-en="CEILING GATE" data-zh="上限闸门" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="357" y="70">CEILING GATE</text>
+<text data-en="≤ N changed lines, or refuse" data-zh="改动行数 ≤ N，否则拒绝" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="357" y="88">≤ N changed lines, or refuse</text>
+<path d="M432 74 L470 74" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- verify -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="150" x="474" y="48"></rect>
+<text data-en="PATCHED RUN" data-zh="补丁后运行" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="549" y="70">PATCHED RUN</text>
+<text data-en="tests on the result, not the prose" data-zh="测试跑在结果上，不是散文上" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="549" y="88">tests on the result, not the prose</text>
+<!-- down to ledger -->
+<path d="M549 100 L549 140" fill="none" marker-end="url(#arrL1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- ledger -->
+<rect fill="var(--accent-dim)" height="58" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="2" width="500" x="60" y="144"></rect>
+<text data-en="THE LEDGER — applied and reviewed diffs, in order" data-zh="台账——按顺序排列的已应用、已审阅的 diff" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="310" y="168">THE LEDGER — applied and reviewed diffs, in order</text>
+<text data-en="rollback = revert one entry · dispute = lookup · corruption = replay" data-zh="回滚 = 撤销一个条目 · 争议 = 查询 · 损坏 = 重放" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="186">rollback = revert one entry · dispute = lookup · corruption = replay</text>
+<!-- artifact as cache -->
+<path d="M310 202 L310 240" fill="none" marker-end="url(#arrL1)" stroke="var(--accent-3)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="300" x="160" y="244"></rect>
+<text data-en="THE ARTIFACT — a cache of the ledger" data-zh="工件——台账的缓存" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="266">THE ARTIFACT — a cache of the ledger</text>
+<text data-en="materialized by replay; never the source of truth" data-zh="由重放物化而来；从来不是事实源" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="284">materialized by replay; never the source of truth</text>
+</svg>
+<p class="diagram-caption" data-en="The write path under diff discipline. The model proposes a delta against supplied context; a mechanical gate refuses deltas that exceed the per-turn ceiling, forcing reviewable increments; verification runs against the patched artifact, not the model's description of it; accepted entries land in an ordered ledger of reviewed diffs. The artifact the system serves is a materialized cache of that ledger — rebuildable by replay, and therefore cheap to lose. This inversion quietly re-seats every operational problem: rollback, dispute, and corruption all become ledger operations with O(1) answers, and the agent's role becomes exact — a proposer of entries, with no authority over history." data-zh="diff 纪律下的写入路径。模型对着提供的上下文提议一个增量；一道机械化闸门拒绝超过每轮上限的增量，强制产出可评审的小步；验证跑在打过补丁的工件上，而不是模型的描述上；被接受的条目进入按序排列的已审 diff 台账。系统对外服务的工件是那份台账的物化缓存——可由重放重建，因此丢了也不心疼。这个反转悄悄重置了所有运维问题：回滚、争议、损坏都变成台账操作，答案都是 O(1)。而 agent 的角色也变得精确——条目的提议者，对历史没有权限。">The write path under diff discipline: propose a delta, pass the ceiling gate, verify the patched run, land in an ordered ledger. The artifact is a materialized cache of that ledger — and rollback, dispute, and corruption all become O(1) ledger operations.</p>
+</div>
+<blockquote data-en="The model proposes; the ledger decides. An agent with authority over the text but no authority over history is the only agent a reviewed system can safely let write." data-zh="模型提议，台账裁决。一个对文本有权、对历史无权的 agent，是被审过的系统唯一能放心让它写东西的 agent。">The model proposes; the ledger decides. An agent with authority over the text but no authority over history is the only agent a reviewed system can safely let write.</blockquote>
+<h3 data-en="Shape is a responsibility" data-zh="形状是一种责任">Shape is a responsibility</h3>
+<p data-en="Step back and the pattern completes itself one more time. Every discipline in this series has been about the difference between what a model produces and what a system can absorb: compaction disciplines what a loop may remember, stop conditions discipline when it may continue, write ledgers discipline what it may safely do, and diff discipline — the last one, still the least discussed — governs the shape in which its work arrives. The insight is always the same and always slightly shocking to the builder's instinct: the model's output was never the product. The product is the reviewed state of the world after the output is absorbed, and absorption has a capacity, and the capacity belongs to humans. An agent whose changes land as five-line diffs is not less powerful than one that rewrites files; it is more deployable, in exactly the way a service with a small blast radius is more deployable than one with a large one — not because it does less, but because every increment of what it does can be accepted at the speed at which humans actually say yes. The teams that internalize this stop arguing with their models about tidiness and start rebuilding their tool layer, because they have noticed where the decision actually lives. And when the diff ceiling refuses a grand rewrite and the model, forced to walk the change in one reviewable step at a time, produces five sequential patches that together accomplish everything the rewrite would have — the file gets cleaner, the rule gets tightened, the regressions get caught at patch three instead of at day six — nobody involved has to be told what just happened. The harness made the trustworthy path the easy path. As it must; as it always has; as it will tomorrow, when the next model lands with the same native genius for generation and the same perfect blindness to what generation costs everyone downstream." data-zh="退后一步，这个模式再一次自我补全。这个系列里的每门纪律，讲的都是模型产出与系统可吸收之间的差距：压缩纪律管循环可以记得什么，停止条件管它何时可以继续，写入台账管它可以安全地做什么，而 diff 纪律——最后一门，也是最少被讨论的一门——管的是它的工作以什么形状抵达。洞见总是同一个，而且总让构建者的本能略感震惊：模型的输出从来不是产品。产品是输出被吸收之后、世界所处的被审状态，而吸收有容量，容量属于人类。一个以五行 diff 落地的 agent 不比重写文件的 agent 更弱；它更可部署，恰如小爆炸半径的服务比大爆炸半径的更可部署——不是因为它做得少，而是因为它做的每一小步，都能以人类真正点头接受的速度被接住。消化了这一点的团队不再和模型争论整洁问题，而是开始重修工具层，因为他们注意到了决定实际住在哪里。而当 diff 上限拒绝了一次宏大的重写，模型被迫一步一步以可评审的小步走完这次改动，产出五个加起来完成了重写本可完成的一切的补丁——文件更干净了，规则收紧了，回退在补丁三就被抓住而不是第六天——没有人需要被解释刚才发生了什么。脚手架把可信的路修成了好走的路。它必须如此；它从来如此；明天亦然，当下一个模型带着同样的生成天赋、同样对生成让下游所有人付出什么视而不见的天赋降临。">The product is not the model's output — it is the reviewed state of the world after the output is absorbed, and absorption capacity belongs to humans. An agent whose changes land as five-line diffs is not less powerful; it is deployable at the speed at which humans actually say yes.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
