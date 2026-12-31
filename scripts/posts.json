@@ -1,5 +1,14 @@
 [
 {
+  "date": "2027-01-01",
+  "slug": "the-checkpoint-is-a-promise",
+  "title_en": "The Checkpoint Is a Promise",
+  "title_zh": "检查点是一个承诺",
+  "read_time": 9,
+  "excerpt_en": "A fourteen-hour agent run dies at 2AM and restarts from turn one — not an incident, a design decision made months earlier. The checkpoint is the fix, and it is not a dump of the context window: context is a lossy projection of loop state. Save the plan, the tool-result ledger, the environment pointers, the stop-condition budget, and every non-deterministic input — then restore by replay, not re-derivation.",
+  "excerpt_zh": "跑了十四小时的 agent 任务凌晨两点崩溃，重启从第一轮开始——这不是事故，是几个月前就定下的设计决策。解法是检查点，而它不是上下文窗口的转储：上下文只是循环状态的有损投影。保存计划、工具结果台账、环境指针、停止条件预算和全部非确定性输入——恢复靠重放，不是重新推导。"
+},
+{
   "date": "2026-12-31",
   "slug": "the-diff-is-the-deliverable",
   "title_en": "The Diff Is the Deliverable",

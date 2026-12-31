@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Checkpoint Is a Promise — AI Frontlines</title>
+<meta content="An agent run that dies at 2AM and restarts from scratch is not an incident; it is a design decision made months earlier. Most harnesses treat a run as a request when it is actually a job — long enough to cross failure boundaries, expensive enough that losing its state means paying twice. The checkpoint is the fix, and it is not a dump of the context window. Context is a lossy projection of loop state. The durable thing is an explicit record: the plan, the ledger of tool results, the environment pointers, the stop-condition budget, and every non-deterministic input needed to replay a turn exactly. Restore is replay, not re-derivation — the model re-reads what it did, the harness re-establishes what is still true, and the loop crosses midnight without forgetting why it started." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="January 1, 2027" data-zh="2027年1月1日">January 1, 2027</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="9 min read" data-zh="约 9 分钟">9 min read</span>
+</div>
+<h1 class="post-header-title" data-en="The Checkpoint Is a Promise" data-zh="检查点是一个承诺">The Checkpoint Is a Promise</h1>
+<p class="post-header-deck" data-en="A fourteen-hour agent run dies at 2AM on an API blip, and the restart begins from turn one: the tokens are spent again, the discovered file paths re-discovered, the half-finished reasoning re-reasoned. Nothing about the model was wrong. The harness simply treated a job as a request — as if a loop that runs for hours across rate limits, deploys, and midnight could somehow live inside the lifetime of one process. The fix is not heroics or retries; it is the checkpoint, and the checkpoint is not a dump of the context window. The context is a lossy projection of loop state. The durable thing is an explicit record — the plan, the ledger of tool results, the environment pointers, the remaining stop-condition budget, and every non-deterministic input needed to replay a turn exactly. A run that can be replayed can be resumed, audited, forked, and migrated. A run that cannot be replayed can only be prayed for." data-zh="一个跑了十四个小时的 agent 任务在凌晨两点死于一次 API 抖动，而重启从第一轮开始：token 重新花一遍，发现的文件路径重新发现一遍，做到一半的推理重新推一遍。模型没有任何问题。是脚手架把一个作业当成了请求——仿佛一个跑上数小时、跨过限流、跨过发版、跨过午夜的循环，能活在一个进程的寿命里。解法不是英雄主义也不是无限重试，而是检查点，而检查点不是上下文窗口的转储。上下文只是循环状态的一个有损投影。真正耐久的是一个显式记录——计划、工具结果的台账、环境指针、停止条件里剩下的预算，以及精确重放一轮所需的全部非确定性输入。一个可重放的运行，才可恢复、可审计、可分叉、可迁移。一个不可重放的运行，只能靠祈祷。">An agent run that dies at 2AM and restarts from turn one is not an incident — it is a design decision made months earlier. The checkpoint is the fix, and it is not a dump of the context window.</p>
+</header>
+<article class="post-body">
+<p data-en="The postmortem is always short, because there is nothing to say. An agent was fourteen hours into a repository migration — six hundred files in, the tricky dependency cluster cracked, the remaining work estimated at two more hours. Then a provider blip: a 529, a retry, a truncated stream, a desynced tool call, and the process died. The restart script did what restart scripts do. It created a new loop, re-read the task prompt, and began again from turn one. The fourteen hours of tokens were spent twice. Worse than the cost was the amputation: the first run had learned things — which directory layouts were decoys, which test suites lied about coverage, which failure in the cluster was the load-bearing one — and all of it lived nowhere except a context window that no longer exists. The second run will re-derive every one of those discoveries, at the same price, with the same probability of finding a different and wrong answer this time. The system did not fail. The system simply never promised that the run would survive the death of its process — and nobody noticed, because in demos the process never dies." data-zh="事后总结总是很短，因为没什么可写的。一个 agent 在仓库迁移里跑到第十四个小时——六百个文件已改完，棘手的依赖簇已被攻克，剩余工作估计还有两小时。然后来了一次服务端抖动：一个 529，一次重试，一段被截断的流，一个失步的工具调用，进程死了。重启脚本做了重启脚本该做的事：新建一个循环，重新读一遍任务提示，从第一轮重新开始。十四个小时的 token 被花了两遍。比成本更糟的是截肢：第一轮运行学到过东西——哪些目录布局是幌子、哪几个测试套件在覆盖率上撒谎、依赖簇里哪个故障才是承重的那一个——而这些全都只存在于一个已经不存在的上下文窗口里。第二轮运行将把这些发现逐一重新推导一遍，同样的价格，同样的概率这次推出一个不同且错误的答案。系统没有故障。系统只是从未承诺这次运行能在进程死亡后幸存——也没人注意到，因为在 demo 里进程从不死亡。">Fourteen hours of tokens spent twice, and worse — the first run's hard-won knowledge of the repository lived only in a context window that no longer exists.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="ONE CRASH, TWO RECOVERIES" data-zh="同一次崩溃，两种恢复" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">ONE CRASH, TWO RECOVERIES</text>
+<!-- shared run bar -->
+<rect fill="var(--accent-dim)" height="30" opacity="0.7" rx="8" stroke="var(--accent)" stroke-width="1.5" width="300" x="160" y="46"></rect>
+<text data-en="RUN · 14 HOURS OF WORK" data-zh="运行 · 十四小时的工作" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="65">RUN · 14 HOURS OF WORK</text>
+<!-- crash marker -->
+<line stroke="var(--accent-2)" stroke-width="2" x1="460" x2="460" y1="42" y2="80"></line>
+<circle cx="460" cy="46" fill="var(--accent-2)" r="5"></circle>
+<text data-en="2AM · process dies" data-zh="凌晨两点 · 进程死亡" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" x="460" y="38">2AM · process dies</text>
+<!-- cold restart path (left) -->
+<path d="M200 76 L115 118" fill="none" marker-end="url(#arrC2)" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4"></path>
+<rect fill="var(--bg-surface)" height="92" rx="10" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4" width="180" x="28" y="120"></rect>
+<text data-en="COLD RESTART" data-zh="冷重启" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="118" y="140">COLD RESTART</text>
+<text data-en="tokens: spent again" data-zh="token：再花一遍" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="118" y="156">tokens: spent again</text>
+<text data-en="discoveries: re-derived, maybe differently" data-zh="发现：重新推导，结论可能不同" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="118" y="170">discoveries: re-derived, maybe differently</text>
+<text data-en="finishes 14h later — if the world holds still" data-zh="十四小时后才完成——如果世界保持不动" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="118" y="192">finishes 14h later — if the world holds still</text>
+<!-- checkpoint path (right) -->
+<path d="M420 76 L505 118" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="92" rx="10" stroke="var(--accent)" stroke-width="2" width="180" x="412" y="120"></rect>
+<text data-en="CHECKPOINT RESTORE" data-zh="检查点恢复" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="502" y="140">CHECKPOINT RESTORE</text>
+<text data-en="last barrier: turn 212" data-zh="最近屏障：第 212 轮" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="502" y="156">last barrier: turn 212</text>
+<text data-en="state: replayed exactly, not re-derived" data-zh="状态：精确重放，不是重新推导" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="502" y="170">state: replayed exactly, not re-derived</text>
+<text data-en="resumes in minutes, with everything it knew" data-zh="几分钟内续跑，学到的东西都在" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="502" y="192">resumes in minutes, with everything it knew</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="544" x="40" y="252"></rect>
+<text data-en="the crash was identical in both timelines — the difference was promised months earlier, in the harness" data-zh="两个时间线里的崩溃一模一样——差别在几个月前，由脚手架提前承诺" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="274">the crash was identical in both timelines — the difference was promised months earlier, in the harness</text>
+<text data-en="→ durability is not a runtime feature; it is an architecture" data-zh="→ 耐久性不是运行时特性，是架构" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="294">→ durability is not a runtime feature; it is an architecture</text>
+</svg>
+<p class="diagram-caption" data-en="The same crash, two harnesses. On the left, the run is treated as a request: when the process dies, everything the run knew dies with it, and recovery means re-deriving fourteen hours of work with a fresh context — the same cost, the same risks, and no guarantee the second derivation matches the first. On the right, the run is treated as a job: state was written to a durable barrier every handful of turns, so recovery is a replay of the record, a re-verification that the world still matches, and a resume from turn 212. The model, the task, and the crash are identical across both timelines. The only variable is whether the harness ever made the promise." data-zh="同一次崩溃，两种脚手架。左边把运行当请求：进程一死，运行知道的一切随之死去，恢复意味着用全新的上下文重新推导十四小时的工作——同样的成本、同样的风险，而且不保证第二次推导与第一次一致。右边把运行当作业：状态每隔几轮就写进一道耐久屏障，于是恢复就是重放记录、重新验证世界是否仍然吻合、然后从第 212 轮继续。两个时间线里模型、任务、崩溃全都相同。唯一的变量是：脚手架有没有作出过那个承诺。">The same crash, two harnesses: a cold restart that re-derives everything, versus a checkpoint restore that replays the record and resumes from turn 212. The only variable is whether the harness made the promise.</p>
+</div>
+<h3 data-en="A run is a job, not a request" data-zh="运行是作业，不是请求">A run is a job, not a request</h3>
+<p data-en="The root error is a category mistake inherited from the request-response era. An API call is a request: it is short, stateless, and safe to lose, because retrying it costs nothing but the retry. An agent loop is a job: it is long, stateful, and deeply unsafe to lose, because its accumulated state is the product. The moment a loop's expected lifetime crosses from seconds into hours, it crosses a failure boundary that requests never see — provider rate limits, harness deploys, host reboots, context overflows, the simple fact that the longer something runs, the more certain it becomes that something else will kill it. A harness that treats the run as a request is making an implicit bet that the process will outlive the work, and that bet gets worse every month as runs get longer. The inversion is to design for death from day one: assume every turn can be the last one the process completes, and make the cost of that assumption nearly zero. This is the same move the series keeps making from different directions — stop conditions assume the loop can run too long, diff discipline assumes the model can write too much, and checkpointing assumes the process can die at any moment. In each case the harness stops hoping about a failure mode and starts charging a small, explicit, recurring cost to insure against it. The insurance premium here is a durability barrier: a point, every handful of turns, at which the loop's state is fully written, self-consistent, and restorable. Everything between barriers is allowed to be lost, because it is cheap; everything at a barrier must survive, because it is the loop." data-zh="根本错误是从请求-响应时代继承来的一个范畴错置。一次 API 调用是请求：它短暂、无状态、丢了也无妨，因为重试的代价只是重试本身。一个 agent 循环是作业：它漫长、有状态、而且丢不得，因为它累积的状态就是产品。当循环的预期寿命从几秒跨进几小时，它就跨过了请求永远遇不到的失败边界——服务商限流、脚手架发版、宿主机重启、上下文溢出，以及一条朴素的规律：一样东西跑得越久，别的东西弄死它的概率越接近必然。把运行当请求的脚手架，是在下一个隐式赌注：进程会比工作活得更久。而随着运行越来越长，这个赌注每个月都在变差。反转在于从第一天就为死亡而设计：假设任何一轮都可能是进程完成的最后一轮，并让这个假设的代价趋近于零。这正是这个系列从不同方向反复做的同一个动作——停止条件假设循环可能跑过头，diff 纪律假设模型可能写太多，而检查点假设进程可能随时死掉。每一种情形里，脚手架都停止了对某种失败模式的侥幸，转而支付一小笔显式且经常性的保险费。这里的保费就是耐久屏障：每隔几轮的一个点，循环的状态被完整写出、自洽、可恢复。屏障之间的一切都可以丢，因为它便宜；屏障上的一切必须活下来，因为它就是循环。">A request is safe to lose; a job's accumulated state is the product. The moment a loop's lifetime crosses from seconds into hours, it crosses failure boundaries requests never see — and the harness must charge a small recurring insurance premium instead of betting the process outlives the work.</p>
+<blockquote data-en="The bet a request-oriented harness makes is that the process will outlive the work. That bet gets worse every month as runs get longer. Durability is not a feature you add at 2AM when the pager fires — it is the architecture you chose when the first turn executed." data-zh="面向请求的脚手架下的赌注是：进程会比工作活得久。运行越长，这个赌注越差。耐久性不是凌晨两点告警响起时再加的的特性——它是第一轮执行时就已经选定的架构。">The bet a request-oriented harness makes is that the process will outlive the work. Durability is not a feature added at 2AM when the pager fires — it is the architecture chosen when the first turn executed.</blockquote>
+<h3 data-en="The context window is not the state" data-zh="上下文窗口不是状态">The context window is not the state</h3>
+<p data-en="The naive version of checkpointing — serialize the conversation and restore it later — fails in an instructive way: it conflates the projection of state with the state itself. The context window is what the loop currently believes, lossily compressed by compaction, truncated by budget, phrased in the model's own words. It is a rendering. The actual state of an agent loop is a structured, mostly non-textual set of things: the plan and its current step; the ledger of tool calls and their results; pointers into the environment — which files are open, which branch is checked out, which sessions are alive; the stop-condition budget, how much spend and how many turns remain; and the non-deterministic inputs, sampling parameters and seeds and wall-clock timestamps, without which nothing can be replayed exactly. A context dump captures a blurry photograph of some of this. A checkpoint is the difference between a photograph of a machine and its parts list. And the distinction has a sharp operational consequence: a restored photograph can only be stared at, while a restored parts list can be reassembled, re-verified, and re-run. On restore, the harness rebuilds the context window from the record — replaying the ledger into a fresh context, re-attaching environment pointers, re-stating the remaining budget — so that the model reads what it did rather than guessing at what it meant. The model's continuity comes from evidence, not from vibes. This is also why restoring context is not restoring understanding: a resumed loop that re-reads its own recorded actions is in a categorically stronger position than a resumed loop handed a summary of them, because the record can be checked, while the summary can only be trusted." data-zh="检查点的天真版本——把对话序列化、之后再恢复——以一种很有启发性的方式失败：它把状态的投影当成了状态本身。上下文窗口是循环当前相信的东西，被压缩有损地压缩过、被预算截断过、用模型自己的话表述过。它是一张渲染图。agent 循环的真实状态是一个结构化的、大部分并非文本的集合：计划及其当前步骤；工具调用及其结果的台账；指向环境的指针——哪些文件开着、哪个分支被检出、哪些会话还活着；停止条件的预算——还剩多少花费和多少轮；以及非确定性输入——采样参数、种子、墙上时钟时间戳，没有它们就无法精确重放任何东西。上下文转储捕捉到的只是其中一部分的模糊照片。检查点与它的区别，是机器照片与零件清单的区别。而这个区别有一个锋利的运维后果：恢复出来的照片只能被盯着看，恢复出来的零件清单可以被重新组装、重新验证、重新运行。恢复时，脚手架从记录重建上下文窗口——把台账重放进全新的上下文、重新接上环境指针、重新申明剩余预算——于是模型读到的是它做过什么，而不是猜它当时想什么。模型的连续性来自证据，不是来自气氛。这也是为什么恢复上下文不等于恢复理解：一个续跑的循环重新阅读自己被记录下来的动作，在范畴上就强于一个只拿到摘要的续跑循环，因为记录可以被核对，而摘要只能被相信。">A context dump is a blurry photograph of state; a checkpoint is the parts list. On restore, the harness replays the record into a fresh context — so the model reads what it did rather than guessing at what it meant.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrS1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrS2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="WHAT A CHECKPOINT MUST HOLD" data-zh="检查点必须装下什么" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">WHAT A CHECKPOINT MUST HOLD</text>
+<!-- projection (left, dashed) -->
+<rect fill="var(--bg-surface)" height="70" rx="10" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4" width="170" x="40" y="52"></rect>
+<text data-en="CONTEXT WINDOW" data-zh="上下文窗口" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="125" y="74">CONTEXT WINDOW</text>
+<text data-en="a lossy rendering" data-zh="一张有损的渲染图" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="125" y="90">a lossy rendering</text>
+<text data-en="stared at, not reassembled" data-zh="只能被盯着看，无法重新组装" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="125" y="108">stared at, not reassembled</text>
+<!-- state (right, solid) -->
+<rect fill="var(--accent-dim)" height="196" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="2" width="330" x="250" y="46"></rect>
+<text data-en="LOOP STATE — the checkpoint's contents" data-zh="循环状态——检查点的内容" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-weight="800" text-anchor="middle" x="415" y="68">LOOP STATE — the checkpoint's contents</text>
+<rect fill="var(--bg-surface)" height="28" rx="7" stroke="var(--accent)" stroke-width="1.5" width="290" x="270" y="78"></rect>
+<text data-en="plan + current step" data-zh="计划 + 当前步骤" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="415" y="96">plan + current step</text>
+<rect fill="var(--bg-surface)" height="28" rx="7" stroke="var(--accent)" stroke-width="1.5" width="290" x="270" y="112"></rect>
+<text data-en="ledger of tool calls and results" data-zh="工具调用与结果的台账" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="415" y="130">ledger of tool calls and results</text>
+<rect fill="var(--bg-surface)" height="28" rx="7" stroke="var(--accent)" stroke-width="1.5" width="290" x="270" y="146"></rect>
+<text data-en="environment pointers: files, branch, sessions" data-zh="环境指针：文件、分支、会话" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="415" y="164">environment pointers: files, branch, sessions</text>
+<rect fill="var(--bg-surface)" height="28" rx="7" stroke="var(--accent)" stroke-width="1.5" width="290" x="270" y="180"></rect>
+<text data-en="stop-condition budget: turns and spend left" data-zh="停止条件预算：剩余轮数与花费" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="415" y="198">stop-condition budget: turns and spend left</text>
+<rect fill="var(--bg-surface)" height="28" rx="7" stroke="var(--accent-3)" stroke-width="1.5" width="290" x="270" y="214"></rect>
+<text data-en="non-determinism: seeds, params, timestamps" data-zh="非确定性：种子、参数、时间戳" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="9" text-anchor="middle" x="415" y="232">non-determinism: seeds, params, timestamps</text>
+<!-- projection derived from state -->
+<path d="M250 130 L215 100" fill="none" marker-end="url(#arrS2)" stroke="var(--accent-2)" stroke-width="1.5" stroke-dasharray="5 4"></path>
+<text data-en="projected, lossily" data-zh="有损投影" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="212" y="122">projected, lossily</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent)" stroke-width="1.5" width="544" x="40" y="266"></rect>
+<text data-en="save the state, rebuild the projection on demand — never the other way around" data-zh="保存状态，按需重建投影——永远不要反过来" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="288">save the state, rebuild the projection on demand — never the other way around</text>
+<text data-en="→ a record can be checked; a summary can only be trusted" data-zh="→ 记录可以被核对；摘要只能被相信" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="308">→ a record can be checked; a summary can only be trusted</text>
+</svg>
+<p class="diagram-caption" data-en="The layering that makes checkpoints real. The context window is a lossy, textual rendering of the loop's state — compacted, truncated, phrased in the model's own words — and saving the rendering saves a photograph of a machine. The checkpoint saves the parts list: the plan, the tool-result ledger, the environment pointers, the remaining stop-condition budget, and the non-deterministic inputs (seeds, parameters, timestamps) without which no turn can be replayed exactly. The rendering is derived from the state on demand, never the reverse. The operational payoff is asymmetry: a restored photograph can only be stared at, while a restored parts list can be reassembled, re-verified against the live environment, and re-run — which is the difference between a loop that remembers what it did and one that merely remembers how it felt." data-zh="让检查点成立的那套分层。上下文窗口是循环状态的一张有损文本渲染图——被压缩、被截断、用模型自己的话表述——保存渲染图等于保存机器的照片。检查点保存的是零件清单：计划、工具结果台账、环境指针、停止条件的剩余预算，以及缺了它们任何一轮都无法精确重放的非确定性输入（种子、参数、时间戳）。渲染图按需从状态推导，绝不反过来。运维上的回报是不对称的：恢复出来的照片只能被盯着看，恢复出来的零件清单可以被重新组装、对着真实环境重新验证、重新运行——这就是「记得自己做过什么」的循环与「只记得当时什么感觉」的循环之间的差别。">The context window is a lossy rendering; the checkpoint is the parts list. Save the state, rebuild the projection on demand — a record can be checked, a summary can only be trusted.</p>
+</div>
+<h3 data-en="Restore is replay, not re-derivation" data-zh="恢复是重放，不是重新推导">Restore is replay, not re-derivation</h3>
+<p data-en="The mature form of the discipline borrows the oldest idea in databases: write an event log, materialize snapshots by replaying it. Every turn appends an event — the request, the non-deterministic inputs, the tool calls, their verbatim results. A checkpoint is then a replay of the log up to a barrier, and nothing about it requires the model to regenerate anything. This is what makes restore trustworthy: replaying recorded tool results is deterministic, while re-deriving them from a summary is a coin flip dressed as continuity. The subtle clauses are all about the boundary between the loop and the world. First, environment drift: the checkpoint records pointers, not truth — between barrier and restore, the branch may have moved, the server may have restarted, the file the loop was editing may have been changed by someone else. A serious harness therefore re-verifies cheaply before continuing: re-stat the pointers, re-run the smoke checks, and if the world has drifted, treat it as new input for the next turn rather than as a contradiction. Second, non-determinism capture: a model invocation is not a function of its prompt; temperature, sampling seeds, provider-side routing, and even timestamps all shape the output, and a replay that omits them is a different run wearing the same clothes. Third, checkpoint placement: barriers cost write latency, so they land every handful of turns and always at turn boundaries — never mid-tool-call — because a half-applied write is a corrupt state, and the diff ledger from yesterday's discipline is exactly what makes the replayed write-set knowable. Put together, the restore path is short: load the log, replay the ledger, rebuild the context from evidence, re-verify the environment, restate the budget, continue. The loop wakes up reading its own biography instead of inventing one, and everything the first fourteen hours established survives the second it took to die." data-zh="这门纪律的成熟形态借用了数据库里最古老的思想：写事件日志，靠重放日志来物化快照。每一轮追加一个事件——请求、非确定性输入、工具调用、一字不差的结果。于是检查点就是对日志重放到某道屏障为止，而其中没有任何环节需要模型重新生成任何东西。这正是恢复可信的原因：重放被记录的工具结果是确定性的，而从摘要重新推导它们是一场被包装成连续性的抛硬币。微妙的条款都落在循环与世界的边界上。第一，环境漂移：检查点记录的是指针，不是真相——屏障与恢复之间，分支可能前进了，服务器可能重启了，循环正在编辑的文件可能已被别人改过。因此严肃的脚手架在继续之前会先廉价地重新验证：重新 stat 指针、重跑冒烟检查，而如果世界确实漂移了，就把它当作下一轮的新输入，而不是当作矛盾。第二，非确定性捕获：一次模型调用并不是其提示的函数；温度、采样种子、服务端路由、甚至时间戳都在塑造输出，遗漏它们的重放是一个穿着同样衣服的另一场运行。第三，检查点的位置：屏障有写入延迟的成本，所以它们每隔几轮落在轮次边界上——绝不在工具调用中途——因为半应用的写入就是损坏状态，而昨天那门 diff 台账纪律，恰恰让重放出的写集成为可知的。合起来，恢复路径很短：加载日志，重放台账，从证据重建上下文，重新验证环境，重新申明预算，继续。循环醒来时读到的是自己的传记，而不是现场编一部，头十四个小时建立的一切，在死亡的那一秒之后依然幸存。">Borrow the oldest idea in databases: write an event log, materialize snapshots by replaying it. Replaying recorded tool results is deterministic; re-deriving them from a summary is a coin flip dressed as continuity.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrR1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+</defs>
+<text data-en="THE RESTORE PATH — REPLAY, THEN VERIFY, THEN CONTINUE" data-zh="恢复路径——重放，验证，然后继续" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE RESTORE PATH — REPLAY, THEN VERIFY, THEN CONTINUE</text>
+<!-- event log -->
+<rect fill="var(--accent-dim)" height="54" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="2" width="440" x="90" y="46"></rect>
+<text data-en="EVENT LOG — turn 1 … turn 212 · requests, tool calls, verbatim results" data-zh="事件日志——第 1 至 212 轮 · 请求、工具调用、一字不差的结果" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="68">EVENT LOG — turn 1 … turn 212 · requests, tool calls, verbatim results</text>
+<text data-en="append-only · every non-deterministic input recorded" data-zh="只追加 · 每一项非确定性输入都被记录" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="86">append-only · every non-deterministic input recorded</text>
+<path d="M310 100 L310 132" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- rebuild -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent)" stroke-width="2" width="220" x="200" y="134"></rect>
+<text data-en="REBUILD CONTEXT" data-zh="重建上下文" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="156">REBUILD CONTEXT</text>
+<text data-en="replayed from evidence, not summarized from vibes" data-zh="由证据重放而来，不是凭气氛摘要而来" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="174">replayed from evidence, not summarized from vibes</text>
+<path d="M310 186 L310 218" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- verify -->
+<rect fill="var(--bg-surface)" height="52" rx="10" stroke="var(--accent-3)" stroke-width="2" width="220" x="200" y="220"></rect>
+<text data-en="RE-VERIFY ENVIRONMENT" data-zh="重新验证环境" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="242">RE-VERIFY ENVIRONMENT</text>
+<text data-en="pointers re-statted · drift becomes next-turn input" data-zh="指针重新 stat · 漂移变成下一轮的输入" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="260">pointers re-statted · drift becomes next-turn input</text>
+<path d="M310 272 L310 300" fill="none" marker-end="url(#arrR1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<!-- continue -->
+<rect fill="var(--bg-surface)" height="34" rx="10" stroke="var(--accent)" stroke-width="2" width="220" x="200" y="302"></rect>
+<text data-en="CONTINUE FROM TURN 213" data-zh="从第 213 轮继续" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="324">CONTINUE FROM TURN 213</text>
+</svg>
+<p class="diagram-caption" data-en="The restore path under replay discipline. The event log is the source of truth: an append-only record of requests, tool calls, and their verbatim results, including every non-deterministic input. Restore loads the log and rebuilds the context from evidence; the re-verification step accepts that the world may have drifted while the process was dead — pointers are re-statted, smoke checks re-run, and any drift is handed to the next turn as new input rather than treated as a contradiction; the budget is restated so the stop condition still means what it meant. The loop then continues from turn 213, holding a biography it can check rather than a mood it can only trust. Nothing in this path asks the model to regenerate what it already produced — which is exactly why the path is trustworthy." data-zh="重放纪律下的恢复路径。事件日志是事实源：一份只追加的记录，包含请求、工具调用及其一字不差的结果，还有每一项非确定性输入。恢复时加载日志、从证据重建上下文；重新验证这一步承认进程死亡期间世界可能已经漂移——指针被重新 stat、冒烟检查重跑，任何漂移都作为新输入交给下一轮，而不是当作矛盾处理；预算被重新申明，停止条件的含义得以延续。随后循环从第 213 轮继续，手里握着一份可以核对的传记，而不是一种只能相信的心情。这条路径上没有任何环节要求模型重新生成它已经产出过的东西——而这正是这条路径可信的原因。">The restore path: load the event log, rebuild context from evidence, re-verify the environment (drift becomes next-turn input, not a contradiction), restate the budget, continue. Nothing asks the model to regenerate what it already produced.</p>
+</div>
+<blockquote data-en="A checkpoint is a promise the harness makes to the future: that the work of the past survives the death of the process. Break it, and every long run is a lease; keep it, and every long run is property." data-zh="检查点是脚手架对未来作出的承诺：过去的工作将在进程死亡之后幸存。违背它，每一次长运行都是租来的；守住它，每一次长运行都是资产。">A checkpoint is a promise the harness makes to the future: that the work of the past survives the death of the process. Break it, and every long run is a lease; keep it, and every long run is property.</blockquote>
+<h3 data-en="Time is the last discipline" data-zh="时间是最末一门纪律">Time is the last discipline</h3>
+<p data-en="Step back and the series closes a circle it has been tracing for months. Compaction disciplines what a loop may remember; stop conditions discipline when it may continue; diff ledgers discipline what it may safely write; and checkpoints discipline the one axis left — time. Each discipline exists because a failure mode was invisible from inside the model's view: the cost of invalidation, the cost of runaway, the cost of unreviewable writes, and now the cost of mortality. None of them required a smarter model. All of them required admitting that the harness, not the weights, owns the consequences of a world where processes die, reviewers sleep, and budgets run out. The teams that internalize this stop treating crashes as bad luck and start treating them as scheduled events with a preparation cost — the same way they stopped treating overlong runs and oversized diffs as model misbehavior and started treating them as tool geometry. And the payoff compounds beyond recovery. A replayable run can be forked at any barrier to explore two strategies in parallel; it can be audited turn by turn when something strange surfaces months later; it can be migrated to a newer model mid-run, because the record, not the weights, is the continuity. The run that survives midnight is not just the run that costs less. It is the run that becomes an object in the system — inspectable, divisible, portable — instead of a miracle that happened once and cannot be examined. The harness promised, and kept the promise; that is the whole difference." data-zh="退后一步，这个系列画完了一个追踪数月的圆。压缩纪律管循环可以记得什么；停止条件管它何时可以继续；diff 台账管它可以安全地写什么；而检查点管的是仅剩的那根轴——时间。每门纪律的存在，都因为某个失败模式在模型的视野之内不可见：作废信任的成本、失控的成本、不可评审的写入的成本，以及现在的、死亡的成本。没有一门要求更聪明的模型。每一门都要求承认：在一个进程会死、审阅者会睡、预算会耗尽的世界里，承担后果的是脚手架，不是权重。领悟了这一点的团队不再把崩溃当坏运气，而是当作有准备成本的既定日程——正如他们不再把超长运行与超大 diff 当模型的品行问题，而是当作工具几何。而回报在恢复之外继续复利。一个可重放的运行可以在任意屏障处分叉，并行探索两种策略；几个月后出现怪事时可以逐轮审计；运行中途还可以迁移到更新的模型，因为延续性来自记录，不来自权重。跨过午夜的那次运行，不只是更便宜的那次。它是成为系统里一个对象的那次——可检查、可切分、可搬运——而不是一个发生过一次就无法检视的奇迹。脚手架许了诺，也守了诺；全部差别就在这里。">The circle closes: compaction disciplines memory, stop conditions discipline continuation, diff ledgers discipline writes — checkpoints discipline time. And a replayable run can be forked, audited, even migrated to a new model mid-run, because the record, not the weights, is the continuity.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
