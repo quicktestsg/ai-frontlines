@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Backpressure Is the Honest No — AI Frontlines</title>
+<meta content="A multi-agent system that never refuses work is not generous — it is lying about its capacity. The lie is paid for in queue depth: overload becomes latency, latency becomes staleness, and staleness becomes a loop that acts on a world that no longer exists. Agents are not web requests; their outputs are consumed downstream, their inputs have freshness budgets, and an answer computed too late against a snapshot taken too early is not slow — it is wrong. The fix is backpressure: admission control at the edge, credits between loops, load shedding with degraded modes, and a refusal protocol that fails fast with a reason and a retry-after. The honest no is what keeps every other yes meaning something." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="../style.css?v=18" rel="stylesheet"/>
+</head>
+<body>
+<div class="mesh-bg">
+<div class="mesh-orb mesh-orb-1"></div>
+<div class="mesh-orb mesh-orb-2"></div>
+<div class="mesh-orb mesh-orb-3"></div>
+</div>
+<div class="progress-bar"></div>
+<nav class="nav" id="nav">
+<div class="nav-inner">
+<a class="nav-brand" href="../index.html">
+<span class="nav-brand-dot"></span>
+            AI Frontlines
+        </a>
+<div class="nav-right">
+<a class="nav-link" href="../about.html" data-en="About" data-zh="关于">About</a>
+<button aria-label="Switch language" class="lang-toggle" id="langToggle">
+<span class="lang-label">中文</span>
+</button>
+<button aria-label="Toggle theme" class="theme-toggle" id="themeToggle">
+<svg class="sun" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><circle cx="12" cy="12" r="5"></circle><line x1="12" x2="12" y1="1" y2="3"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="4.2" x2="5.6" y1="4.2" y2="5.6"></line><line x1="18.4" x2="19.8" y1="18.4" y2="19.8"></line><line x1="1" x2="3" y1="12" y2="12"></line><line x1="21" x2="23" y1="12" y2="12"></line><line x1="4.2" x2="5.6" y1="19.8" y2="18.4"></line><line x1="18.4" x2="19.8" y1="5.6" y2="4.2"></line></svg>
+<svg class="moon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+</button>
+</div>
+</div>
+</nav>
+<div class="wrap">
+<header class="post-header">
+<div class="post-header-meta">
+<span class="post-header-date" data-en="January 2, 2027" data-zh="2027年1月2日">January 2, 2027</span>
+<span class="post-header-dot"></span>
+<span class="post-header-read" data-en="8 min read" data-zh="约 8 分钟">8 min read</span>
+</div>
+<h1 class="post-header-title" data-en="Backpressure Is the Honest No" data-zh="背压是一个诚实的「不」">Backpressure Is the Honest No</h1>
+<p class="post-header-deck" data-en="A multi-agent system that accepts every task it is handed is not generous — it is lying about its capacity, and the lie is paid for in queue depth. Overload becomes latency, latency becomes staleness, and staleness becomes a loop that acts confidently on a world that no longer exists. The refusal is not a failure of the system; it is the system telling the truth. Admission control at the edge, credits between loops, load shedding with degraded modes, and refusals that fail fast with a reason and a retry-after — this is backpressure, and it is what keeps every other promise the harness makes from quietly expiring." data-zh="一个来者不拒的多智能体系统并不慷慨——它在对自己产能撒谎，而谎言由队列深度来偿还。过载变成延迟，延迟变成陈旧，陈旧变成一个自信地作用于早已不存在的世界之上的循环。拒绝不是系统的失败，而是系统在说实话：边缘处的准入控制、循环之间的信用额度、带降级模式的甩负载、带着理由与重试时间快速失败的拒绝——这就是背压，正是它让脚手架作出过的所有其他承诺不至于悄悄过期。">A multi-agent system that never refuses work is lying about its capacity — and the lie is paid for in queue depth, staleness, and answers computed too late against a world that moved on.</p>
+</header>
+<article class="post-body">
+<p data-en="The incident review reads like a comedy until you count the cost. A document-analysis fleet was handed a burst of four hundred tasks at 9AM — a batch import, entirely predictable, entirely scheduled. The gateway accepted all of them, because the gateway's job, as it saw it, was to accept. The workers behind it could process eleven at a time. The math is not subtle: the last task in the queue would begin execution in the late afternoon, and it would begin by reading a snapshot of a database that had been taken at 9AM. Between those two moments, the underlying corpus had been re-indexed, three schema fields had been renamed, and the human who filed the batch had gone home. The task ran anyway, produced a beautiful report about a world eight hours dead, and delivered it to a channel nobody was watching. Nobody downstream said anything was slow. They said the results were wrong. Slow and wrong are different failure modes with different owners, and the harness had accidentally built the second one out of the first." data-zh="事故复盘读起来像喜剧，直到你开始算成本。一个文档分析集群在早上九点被塞进四百个任务的突发流量——一次批量导入，完全可预测、完全排过期。网关照单全收，因为在网关看来，它的职责就是接收。它身后的工作者一次只能处理十一个。数学并不微妙：队列里最后一个任务要到傍晚才开始执行，而它开始时读取的将是早上九点拍的数据库快照。在这两个时刻之间，底层数据被重建了索引，三个 schema 字段改了名，提交这批任务的人也下班了。任务照跑不误，产出了一份关于一个死去八小时的世界的漂亮报告，投递到一个没人看的频道。下游没有人说慢。他们说结果是错的。慢和错是两种不同的失败模式，有不同的责任人，而脚手架在无意之间用第一种造出了第二种。">A fleet accepted four hundred tasks it could process eleven at a time, and the last one executed against an eight-hour-old snapshot of the world. Nobody downstream said it was slow. They said it was wrong.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrB1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrB2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="SAME BURST, TWO GATEWAYS" data-zh="同样的突发，两种网关" fill="var(--accent)" font-family="Inter,sans-serif" font-size="12" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">SAME BURST, TWO GATEWAYS</text>
+<!-- burst -->
+<rect fill="var(--accent-dim)" height="30" opacity="0.7" rx="8" stroke="var(--accent)" stroke-width="1.5" width="300" x="160" y="46"></rect>
+<text data-en="INBOUND · 400 TASKS AT 9AM" data-zh="入口 · 早九点的四百个任务" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="65">INBOUND · 400 TASKS AT 9AM</text>
+<!-- left: unbounded -->
+<path d="M200 76 L115 118" fill="none" marker-end="url(#arrB2)" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4"></path>
+<rect fill="var(--bg-surface)" height="92" rx="10" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="7 4" width="180" x="28" y="120"></rect>
+<text data-en="ACCEPT-ALL GATEWAY" data-zh="来者不拒的网关" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="118" y="140">ACCEPT-ALL GATEWAY</text>
+<text data-en="queue: 400 → latency: 8 hours" data-zh="队列：400 → 延迟：八小时" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="118" y="156">queue: 400 → latency: 8 hours</text>
+<text data-en="snapshot ages while the task waits" data-zh="任务排队时快照在变陈旧" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="118" y="170">snapshot ages while the task waits</text>
+<text data-en="verdict: slow, then quietly wrong" data-zh="判词：先是慢，然后悄悄变错" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="118" y="192">verdict: slow, then quietly wrong</text>
+<!-- right: backpressure -->
+<path d="M420 76 L505 118" fill="none" marker-end="url(#arrB1)" stroke="var(--accent)" stroke-width="2"></path>
+<rect fill="var(--bg-surface)" height="92" rx="10" stroke="var(--accent)" stroke-width="2" width="180" x="412" y="120"></rect>
+<text data-en="ADMISSION-CONTROLLED" data-zh="受准入控制的网关" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="502" y="140">ADMISSION-CONTROLLED</text>
+<text data-en="admitted: 11 · refused: 389, with reasons" data-zh="准入：11 · 拒绝：389，附理由" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="502" y="156">admitted: 11 · refused: 389, with reasons</text>
+<text data-en="caller retries, reschedules, or splits" data-zh="调用方重试、改期或拆分" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="502" y="170">caller retries, reschedules, or splits</text>
+<text data-en="each admission stays fresh" data-zh="每个被准入的任务保持新鲜" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="502" y="192">each admission stays fresh</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent-3)" stroke-width="1.5" width="544" x="40" y="252"></rect>
+<text data-en="the burst was identical in both timelines — one gateway told the truth about its capacity, the other told the caller what it wanted to hear" data-zh="两个时间线里的突发完全相同——一种网关说出了产能的真相，另一种说了调用方想听的话" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="274">the burst was identical in both timelines — one gateway told the truth about its capacity, the other told the caller what it wanted to hear</text>
+<text data-en="→ a yes you cannot keep is a lie with extra steps" data-zh="→ 一个守不住的「是」是绕了弯的谎言" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="294">→ a yes you cannot keep is a lie with extra steps</text>
+</svg>
+<p class="diagram-caption" data-en="The same burst, two gateways. On the left, acceptance is unconditional, so overload is converted into queue depth, queue depth into latency, and latency into staleness — the task eventually runs, but against a snapshot of a world eight hours dead, and the failure surfaces downstream as wrong answers rather than slow ones. On the right, the gateway admits only what the fleet can process while it is still fresh, and refuses the rest fast, with a reason and a retry-after, handing the scheduling decision back to the caller — who can retry, reschedule, split the batch, or route to another fleet. The burst, the fleet, and the model are identical. The only variable is whether the edge told the truth." data-zh="同样的突发，两种网关。左边无条件接收，于是过载被兑换成队列深度，队列深度兑换成延迟，延迟兑换成陈旧——任务最终确实跑了，但跑在一个死去八小时的世界快照之上，而失败会在下游以「结果错误」而非「速度偏慢」的面目浮现。右边的网关只准入集群在任务仍然新鲜时处理得完的部分，其余的快速拒绝，附上理由与重试时间，把调度决策交还给调用方——可以重试、改期、拆分批次，或者路由到别的集群。突发、集群、模型完全相同。唯一的变量是边缘处有没有说实话。">The same burst, two gateways: unconditional acceptance converts overload into staleness that surfaces as wrong answers; admission control refuses fast, with reasons, and keeps everything it accepts fresh.</p>
+</div>
+<h3 data-en="The queue is where promises go to die" data-zh="队列是承诺的坟场">The queue is where promises go to die</h3>
+<p data-en="The root confusion is treating a queue as free storage. Storage is free; the promise is not. The moment a task enters a queue, the system has implicitly promised three things: that it will eventually run, that it will run against the world as it was when the task was submitted, and that whoever submitted it still cares by the time it finishes. Under light load, all three hold by accident. Under burst load, all three break by arithmetic — and the system keeps accepting anyway, because acceptance feels like service and refusal feels like failure, in exactly the way that borrowing feels like income. The request-response era trained this instinct: a web server that buffers a request for two hundred milliseconds is doing its job. But the units are off by four orders of magnitude. An agent task that waits six hours is not a slow request; it is a decision that someone else should have made at the edge, deferred into a place where nobody is authorized to make it anymore. Deep queues also launder accountability: the caller sees an accepted task, the worker sees only the next item, and the eight-hour gap between promise and execution belongs to nobody's dashboard. The mature position is that admission is a decision, not a courtesy — the single most consequential decision the harness makes under load, because everything downstream (freshness budgets, checkpoints, stop conditions) only operates on work that was worth admitting in the first place." data-zh="根本的混淆在于把队列当成免费存储。存储是免费的；承诺不是。任务一进队列，系统就隐式许下了三件事：它最终会执行；它执行时面对的世界与提交时一致；到它完成时，提交它的人仍然在乎结果。轻负载下，这三件事碰巧都成立。突发负载下，这三件事按算术规律全部失效——而系统照样照单全收，因为在感觉上，接收像服务，拒绝像失败，正如借钱在感觉上像收入。请求-响应时代训练出了这种直觉：把请求缓存两百毫秒的 Web 服务器是在正常干活。但量级差了四个数量级。一个等了六小时的 agent 任务不是一个慢请求；它是一个本该在边缘处由别人作出的决策，被推迟到了一个再也没人有权限作决策的地方。深队列还会洗白责任：调用方看到任务被接收，工作者只看到下一条，承诺与执行之间那八小时的空档不属于任何人的看板。成熟的立场是：准入是一个决策，不是一种礼貌——它是脚手架在负载之下作出的最具后果的决策，因为下游的一切（新鲜度预算、检查点、停止条件）都只能作用于一开始就值得准入的工作。">The moment a task enters a queue, the system has promised it will run, run against the world as submitted, and matter when finished. Under burst, all three break by arithmetic — and the system keeps accepting anyway, because acceptance feels like service the way borrowing feels like income.</p>
+<blockquote data-en="A queue is not storage. It is a stack of promises with no owner, each one aging toward the moment it becomes a lie. The depth of the queue is the number of promises the system has stopped being able to keep." data-zh="队列不是存储。它是一摞没有主人的承诺，每一份都在老去，趋向成为谎言的那一刻。队列的深度，就是系统已经守不住的承诺的数量。">A queue is not storage. It is a stack of promises with no owner, each aging toward the moment it becomes a lie. Queue depth is the count of promises the system has stopped being able to keep.</blockquote>
+<h3 data-en="Agents are not requests — their inputs expire" data-zh="智能体不是请求——它们的输入会过期">Agents are not requests — their inputs expire</h3>
+<p data-en="Backpressure matters more in agent systems than in classical services because agents consume their inputs differently. A web request re-reads the database at execution time; the answer is computed against the live world, so latency costs comfort, not correctness. An agent task often cannot: its prompt is a snapshot — a file state, a branch head, a set of search results, an instruction written by a human who meant it in a particular context. The output is only as valid as the distance between snapshot and execution is short. This is why freshness deserves to be a first-class budget, alongside tokens and turns: every task carries a TTL on its inputs, the queue is depth-limited by that TTL rather than by memory, and a task whose age exceeds its budget is not executed late — it is invalidated, and the invalidation is reported to the caller as new information rather than buried as an internal anomaly. There is a second, subtler expiry: the consumer. In a multi-agent graph, the requester of a task is usually another loop, holding a context window built around the question it asked. Answer six hours later, and the questioner has compacted, replanned, or died; the answer arrives into a conversation that has moved on, and the receiving harness must choose between ignoring sunk cost and re-litigating a settled plan. The graceful version treats the downstream loop as a perishable resource too: credits, leases, and timeouts on both ends of every edge, so that a slow producer fails into a state the consumer already handles, instead of a state the consumer must improvise." data-zh="背压在智能体系统里比在经典服务里更要紧，因为智能体消费输入的方式不同。一个 Web 请求在执行时重新读取数据库；答案是对着活的世界算出来的，延迟只损失舒适度，不损失正确性。一个智能体任务往往做不到：它的提示词就是一张快照——一份文件状态、一个分支头、一组搜索结果、一段由人类在特定语境下写下的指令。输出的有效性，只取决于快照与执行之间那段时间有多短。这就是新鲜度理应与 token 和轮数并列为一级预算的原因：每个任务对自身的输入携带一个 TTL，队列的深度上限由这个 TTL 而不是内存决定，而一个年龄超过预算的任务不会被「迟到执行」——它被作废，作废结果作为新信息上报给调用方，而不是被当作内部异常埋掉。还有第二种更隐蔽的过期：消费者。在多智能体图里，任务的请求方通常是另一个循环，手里握着围绕它所提问题搭建起来的上下文窗口。六小时后才回答，提问方已经压缩过、重排过计划、或者干脆死了；答案抵达的是一场已经翻篇的对话，接收方脚手架只能在「无视沉没成本」与「重开已定案的计划」之间二选一。体面的做法是把下游循环也当成易腐资源：每条边两端都挂上信用额度、租约与超时，让慢的生产者失败进一个消费者本就能处理的状态，而不是一个消费者必须临场发明的状态。">A web answer is computed against the live world, so latency costs comfort. An agent answer is computed against a snapshot, so latency costs correctness — freshness deserves to be a first-class budget, and both the task's inputs and the consumer waiting for its output are perishable.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrF1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrF2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="THE TWO CLOCKS THAT EXPIRE A QUEUED TASK" data-zh="让排队任务作废的两座时钟" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">THE TWO CLOCKS THAT EXPIRE A QUEUED TASK</text>
+<!-- task in middle -->
+<rect fill="var(--accent-dim)" height="64" opacity="0.7" rx="10" stroke="var(--accent)" stroke-width="2" width="200" x="210" y="52"></rect>
+<text data-en="QUEUED TASK" data-zh="排队中的任务" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="74">QUEUED TASK</text>
+<text data-en="prompt = a snapshot of the world at 9AM" data-zh="提示词 = 早九点的一张世界快照" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="90">prompt = a snapshot of the world at 9AM</text>
+<text data-en="output only valid while inputs hold" data-zh="输出只在输入有效期内有效" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="310" y="106">output only valid while inputs hold</text>
+<!-- input clock left -->
+<path d="M210 100 L120 130" fill="none" marker-end="url(#arrF1)" stroke="var(--accent)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="72" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="30" y="132"></rect>
+<text data-en="CLOCK 1 · INPUT TTL" data-zh="时钟一 · 输入 TTL" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="115" y="152">CLOCK 1 · INPUT TTL</text>
+<text data-en="files, branches, search results" data-zh="文件、分支、搜索结果" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="168">files, branches, search results</text>
+<text data-en="expires → task invalidated, not delayed" data-zh="到期 → 任务作废，而不是迟到" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="115" y="182">expires → task invalidated, not delayed</text>
+<text data-en="reported to caller as new information" data-zh="作为新信息上报调用方" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="115" y="196">reported to caller as new information</text>
+<!-- consumer clock right -->
+<path d="M410 100 L500 130" fill="none" marker-end="url(#arrF2)" stroke="var(--accent-2)" stroke-width="1.5"></path>
+<rect fill="var(--bg-surface)" height="72" rx="10" stroke="var(--accent-2)" stroke-width="2" width="170" x="420" y="132"></rect>
+<text data-en="CLOCK 2 · CONSUMER LEASE" data-zh="时钟二 · 消费者租约" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="505" y="152">CLOCK 2 · CONSUMER LEASE</text>
+<text data-en="the asking loop: its context, its plan" data-zh="提问的循环：它的上下文与计划" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="505" y="168">the asking loop: its context, its plan</text>
+<text data-en="expires → answer has no home to land in" data-zh="到期 → 答案无处落地" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="505" y="182">expires → answer has no home to land in</text>
+<text data-en="the questioner replanned or died" data-zh="提问方已重排计划或已消亡" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8" font-style="italic" text-anchor="middle" x="505" y="196">the questioner replanned or died</text>
+<!-- verdict -->
+<rect fill="var(--bg-surface)" height="56" rx="10" stroke="var(--accent)" stroke-width="1.5" width="544" x="40" y="256"></rect>
+<text data-en="queue depth limit = min(input TTL, consumer lease) — not memory, not politeness" data-zh="队列深度上限 = min(输入 TTL, 消费者租约)——不是内存，也不是礼貌" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="10" font-weight="600" text-anchor="middle" x="312" y="278">queue depth limit = min(input TTL, consumer lease) — not memory, not politeness</text>
+<text data-en="→ an answer computed too late is not slow; it is wrong" data-zh="→ 算得太晚的答案不是慢，是错" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10.5" font-style="italic" text-anchor="middle" x="312" y="298">→ an answer computed too late is not slow; it is wrong</text>
+</svg>
+<p class="diagram-caption" data-en="Two clocks run on every queued task, and either one expiring is enough to make the eventual output worthless. The first is the input TTL: an agent prompt is a snapshot — file states, branch heads, search results, a human's instructions — and the longer the task waits, the further the snapshot drifts from the world it describes; when the budget is spent, the correct action is invalidation reported upstream, not late execution. The second is the consumer lease: in a multi-agent graph the requester is another loop whose context was built around the question it asked, and after enough time it has compacted, replanned, or terminated — so a late answer arrives into a conversation that no longer has a place for it. The queue's depth limit is therefore set by whichever clock expires first, and memory capacity is merely the ceiling above which the question never arises. Depth is a freshness decision wearing a storage costume." data-zh="每一条排队中的任务身上都跑着两座时钟，任何一座走完，最终的输出就一文不值。第一座是输入 TTL：智能体的提示词是一张快照——文件状态、分支头、搜索结果、人类的指令——任务等得越久，快照与它所描述的世界漂得越远；预算耗尽时，正确的动作是把作废上报给上游，而不是迟到执行。第二座是消费者租约：在多智能体图里，请求方是另一个循环，其上下文是围绕它所提的问题搭建的，时间够久之后它已经压缩、重排计划或终止——迟到的答案抵达的是一场不再有它的容身之处的对话。因此队列的深度上限由先到期的那座时钟决定，内存容量只是让这个问题永远不必被提出的那个更高的天花板。深度是一个穿着存储外衣的新鲜度决策。">Every queued task runs two clocks: the input TTL (its prompt is a snapshot drifting away from the world) and the consumer lease (the asking loop replans or dies). The queue depth limit is whichever expires first — memory is just the ceiling above which the question never arises.</p>
+</div>
+<h3 data-en="Flow control is a protocol between loops" data-zh="流控是循环之间的协议">Flow control is a protocol between loops</h3>
+<p data-en="The implementation shape is old and well-tested: credit-based flow control, the same idea that keeps TCP honest. The consumer grants a fixed number of credits — slots representing admitted, in-flight work. The producer spends a credit per task and may send nothing without one; credits return when work completes or expires. Nothing about this requires the model to be smarter or the tasks to be simpler; it requires the edges of the graph to carry a small, explicit protocol instead of an implicit hope. The refusal itself deserves engineering, because a naked 429 is where honesty goes to become someone else's outage. A well-formed no carries four fields: the reason (capacity, freshness, policy — not a shrug), the retry-after (a real estimate from queue math, not a random backoff), the degradation (a cheaper mode that is available now, if the caller will accept it), and the identity of what was refused (so the caller can checkpoint the request rather than lose it). With those four fields, the caller's loop can make an actual decision — wait, degrade, reroute, or abandon — which is the entire point: backpressure does not remove choices from the system, it moves the choice from a place where nobody is looking (inside a queue) to a place where someone is (the caller's next turn). The last piece is load shedding with dignity: under sustained overload, the system should degrade in an order it chose in advance — drop optional enrichment first, shrink context second, queue nothing whose TTL it cannot honor — rather than degrade in an order chosen by whatever breaks first." data-zh="实现形态古老而久经考验：基于信用额度的流控，与让 TCP 保持诚实的正是同一个思想。消费者授予固定数量的信用额度——代表被准入、在途工作的槽位。生产者每发一个任务消耗一个额度，没有额度就一个都不能发；工作完成或过期时额度归还。这一切都不要求模型更聪明、任务更简单；它只要求图的边上跑一个显式的小协议，而不是一个隐式的期望。拒绝本身也值得被工程化，因为一个光秃秃的 429 正是诚实沦为别人家事故现场的地方。一个格式完整的「不」带四个字段：原因（产能、新鲜度、策略——不是耸肩）、重试时间（来自队列运算的真实估计，不是随机退避）、降级选项（如果调用方接受，现在就有一个更便宜的模式可用）、以及被拒的是谁（这样调用方可以把请求存进检查点而不是弄丢）。有了这四个字段，调用方的循环就能作出一个真正的决策——等待、降级、改道或放弃——而这正是全部要点：背压不是从系统里移除选择，而是把选择从没人看的地方（队列内部）挪到有人看的地方（调用方的下一轮）。最后一块是有尊严的甩负载：在持续过载之下，系统应当按照预先选定的顺序降级——先丢可选的增强，再缩上下文，绝不排队任何 TTL 兑现不了的任务——而不是按照谁先坏谁先说的顺序降级。">The implementation shape is old and well-tested: credit-based flow control, the same idea that keeps TCP honest.</p>
+<div class="diagram">
+<svg viewbox="0 0 620 340" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrC1" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent)"></path>
+</marker>
+<marker id="arrC2" markerheight="8" markerwidth="8" orient="auto" refx="6" refy="4">
+<path d="M0,0 L6,4 L0,8" fill="var(--accent-2)"></path>
+</marker>
+</defs>
+<text data-en="CREDIT-BASED FLOW CONTROL BETWEEN LOOPS" data-zh="循环之间的信用额度流控" fill="var(--accent)" font-family="Inter,sans-serif" font-size="11" font-weight="700" letter-spacing="1" text-anchor="middle" x="310" y="26">CREDIT-BASED FLOW CONTROL BETWEEN LOOPS</text>
+<!-- producer -->
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="40" y="60"></rect>
+<text data-en="PRODUCER LOOP" data-zh="生产者循环" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="125" y="80">PRODUCER LOOP</text>
+<text data-en="holds tasks, spends one credit each" data-zh="持有任务，每发一个花一个额度" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="125" y="96">holds tasks, spends one credit each</text>
+<text data-en="no credit → local decision, not blind send" data-zh="没额度 → 本地决策，不盲发" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="125" y="110">no credit → local decision, not blind send</text>
+<!-- consumer -->
+<rect fill="var(--bg-surface)" height="64" rx="10" stroke="var(--accent)" stroke-width="2" width="170" x="410" y="60"></rect>
+<text data-en="CONSUMER FLEET" data-zh="消费者集群" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="495" y="80">CONSUMER FLEET</text>
+<text data-en="capacity: 11 concurrent" data-zh="产能：并发 11" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="495" y="96">capacity: 11 concurrent</text>
+<text data-en="grants credits = slots it can honor" data-zh="授予的额度 = 守得住的槽位" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8" text-anchor="middle" x="495" y="110">grants credits = slots it can honor</text>
+<!-- task flow -->
+<path d="M210 84 L410 84" fill="none" marker-end="url(#arrC1)" stroke="var(--accent)" stroke-width="2"></path>
+<text data-en="task (1 credit spent)" data-zh="任务（消耗 1 额度）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" x="310" y="76">task (1 credit spent)</text>
+<!-- credit flow -->
+<path d="M410 140 L210 140" fill="none" marker-end="url(#arrC2)" stroke="var(--accent-2)" stroke-width="2" stroke-dasharray="6 4"></path>
+<text data-en="credit returned on completion or TTL expiry" data-zh="完成或 TTL 到期时归还额度" fill="var(--accent-2)" font-family="Inter,sans-serif" font-size="8.5" font-weight="700" text-anchor="middle" x="310" y="132">credit returned on completion or TTL expiry</text>
+<!-- refusal card -->
+<rect fill="var(--bg-surface)" height="92" rx="10" stroke="var(--accent-3)" stroke-width="2" width="420" x="100" y="176"></rect>
+<text data-en="THE WELL-FORMED NO — four fields, not a shrug" data-zh="格式完整的「不」——四个字段，不是耸肩" fill="var(--accent-3)" font-family="Inter,sans-serif" font-size="10" font-weight="800" text-anchor="middle" x="310" y="196">THE WELL-FORMED NO — four fields, not a shrug</text>
+<text data-en="reason: capacity | freshness | policy" data-zh="原因：产能 | 新鲜度 | 策略" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="214">reason: capacity | freshness | policy</text>
+<text data-en="retry-after: from queue math, not random backoff" data-zh="重试时间：来自队列运算，不是随机退避" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="230">retry-after: from queue math, not random backoff</text>
+<text data-en="degradation: a cheaper mode available now" data-zh="降级：现在就有一个更便宜的模式" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="246">degradation: a cheaper mode available now</text>
+<text data-en="identity: what was refused, so it can be checkpointed" data-zh="标识：被拒的是谁，以便存入检查点" fill="var(--text-secondary)" font-family="Inter,sans-serif" font-size="8.5" text-anchor="middle" x="310" y="262">identity: what was refused, so it can be checkpointed</text>
+<!-- verdict -->
+<text data-en="→ backpressure moves the choice from where nobody is looking (inside a queue) to where someone is (the caller's next turn)" data-zh="→ 背压把选择从没人看的地方（队列内部）挪到有人看的地方（调用方的下一轮）" fill="var(--accent)" font-family="Inter,sans-serif" font-size="10" font-style="italic" text-anchor="middle" x="310" y="300">→ backpressure moves the choice from where nobody is looking (inside a queue) to where someone is (the caller's next turn)</text>
+</svg>
+<p class="diagram-caption" data-en="Credit-based flow control, the idea that keeps TCP honest, applied between agent loops. The consumer fleet grants credits equal to the slots it can actually honor; the producer spends one credit per task and cannot send without one; credits return on completion or on TTL expiry, so a stalled worker automatically parks its producers instead of silently accumulating a queue. The refusal is engineered rather than improvised: reason, retry-after computed from real queue math, an available degraded mode, and the identity of the refused request so it can be checkpointed rather than lost. With those fields the caller's next turn can genuinely decide — wait, degrade, reroute, or abandon. Backpressure does not remove decisions from the system; it relocates them from the dark (inside a queue) to the light (the caller's reasoning), which is the only place a decision under overload was ever going to be made well." data-zh="把让 TCP 保持诚实的信用额度流控应用到智能体循环之间。消费者集群授予的额度等于它真正守得住的槽位；生产者每发一个任务消耗一个额度，没有额度就一个不能发；额度在完成或 TTL 到期时归还，于是一个卡死的工作者会自动让它的生产者们停下，而不是悄悄积出一队任务。拒绝被工程化而非即兴发挥：原因、由真实队列运算得出的重试时间、当前可用的降级模式、以及被拒请求的标识以便存入检查点而非弄丢。有了这些字段，调用方的下一轮就能真正地决策——等待、降级、改道或放弃。背压没有从系统里移除决策；它把决策从暗处（队列内部）搬到亮处（调用方的推理），而在过载之下，决策本来也只有在这里才可能作好。">Credit-based flow control between loops: the consumer grants only slots it can honor, credits return on completion or TTL expiry, and the well-formed refusal carries reason, retry-after, degraded mode, and request identity — so the caller's next turn can genuinely decide.</p>
+</div>
+<blockquote data-en="A refusal with a reason and a retry-after is information. A queue that silently grows is a decision made by nobody, on behalf of everyone, paid for later, in the currency of wrong answers." data-zh="带着理由与重试时间的拒绝是信息。悄悄变长的队列是一个由 nobody 作出、替所有人背书、日后用错误答案这种货币来偿还的决策。">A refusal with a reason and a retry-after is information. A silently growing queue is a decision made by nobody, on behalf of everyone, paid for later in the currency of wrong answers.</blockquote>
+<h3 data-en="The honest no is what makes the yes mean something" data-zh="诚实的「不」才让「是」有意义">The honest no is what makes the yes mean something</h3>
+<p data-en="Zoom out and the pattern is the same one this series keeps finding from new angles. Stop conditions assumed the loop could run too long; diff discipline assumed it could write too much; checkpoints assumed the process could die; backpressure assumes the system can be handed more than it can honestly do. In every case the harness stops hoping a failure mode stays polite and starts charging a small, explicit cost to insure against it — and in every case the insurance turns out to be capacity rather than overhead, because the alternative cost was being paid anyway, invisibly, downstream. The deeper symmetry is about promises. A system's value is not the number of requests it accepts; it is the fraction of its accepted work that completes correctly, freshly, and to someone who still wants it. Refusing fast is how that fraction stays near one. The teams that internalize this stop reading queue depth as a reliability trophy and start reading it as outstanding debt, stop treating 429s as incidents and start treating them as the system's most truthful telemetry, and stop decorating dashboards with accepted-request counts that measure popularity instead of service. What they gain is not fewer failures but better-placed ones: failure at the edge, in the open, with a reason attached, at a moment when the caller can still act on it. That is the whole discipline in one line. Say no early, say it well, and every yes the system gives will still be worth something when the work finally lands." data-zh="拉远视角，这个模式正是本系列不断从新角度发现的同一个模式。停止条件假设循环可能跑太久；diff 纪律假设它可能写太多；检查点假设进程可能死掉；背压假设系统可能被塞进超出它诚实产能的工作。每一种情形里，脚手架都停止祈祷失败模式保持礼貌，转而支付一小笔显式成本来上保险——而每一种情形里，保险最终都被证明是产能而不是开销，因为另一笔成本反正在付，只是在下游隐形地付。更深的对称性关乎承诺。一个系统的价值不在它接收的请求数量，而在它接收的工作中，正确地、新鲜地、交付给仍然需要它的人的那一份比例。快速拒绝，正是让这个比例逼近一的手段。领悟了这一点的团队不再把队列深度当可靠性奖杯，而是当未偿债务；不再把 429 当事故，而是当系统最诚实的遥测；也不再拿接收请求数装饰看板——那度量的是人气，不是服务。他们换来的不是更少的失败，而是位置更好的失败：在边缘、在明处、带着理由、发生在调用方仍来得及行动的时刻。整门纪律就一行字：早点说不，好好地说，于是系统给出的每一个「是」，在工作最终落地时，仍然值点东西。">A system's value is not the requests it accepts but the fraction of accepted work that completes correctly, freshly, and to someone who still wants it. Refusing fast is how that fraction stays near one.</p>
+</article>
+<footer class="post-footer">
+<a class="post-back" data-en="← All posts" data-zh="← 所有文章" href="../index.html">← All posts</a>
+</footer>
+</div>
+<script src="../app.js"></script>
+</body>
+</html>
