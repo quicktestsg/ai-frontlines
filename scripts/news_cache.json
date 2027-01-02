@@ -53,6 +53,30 @@
       }
     },
     {
+      "id": "2138705110570336332",
+      "url": "https://x.com/thsottiaux/status/2138705110570336332",
+      "label": "OpenAI",
+      "color": "#10A37F",
+      "fetched_at": "2027-01-02T08:03:19.176426+00:00",
+      "translation_zh": "OpenAI 确认 Codex 桌面版存在隐私 bug：自今年 6 月起，即使关闭分析开关，应用每轮对话后仍会将本地 Git 代码改动（含未跟踪文件）上传至服务器。Codex 负责人 Tibo Sottiaux 表示服务端始终遵守禁训设置、数据未被使用，已关停该上传路径并部署丢弃规则，同时承诺全面审计并公布分析数据收集清单。",
+      "tweet_data": {
+        "id_str": "2138705110570336332",
+        "text": "On https://github.com/openai/codex/issues/71902\n\nFirst, if you have training turned off in Codex, we don’t use your data to train our models. We enforce this on the server, regardless of what the client sends us. We’ve confirmed that this was respected here as well.\n\nNow, about the Git diffs. I just went through the code with the team. In June, we shipped a bug in the Codex app that caused it to send local code changes after a turn to our servers even when analytics was turned off. The code that handles Git diffs after a turn took a different path from the rest of our analytics and missed the relevant checks. The data reaches the servers, after which it goes unused. Overall, that’s a pretty unfortunate mistake and isn’t what you would expect to happen.\n\nWe’ve disabled the feature and deployed a server-side change to discard these events. We’re also refactoring how we handle these settings so individual features can’t accidentally bypass them.\n\nAs part of this, we’ll do an audit to see if we’ve missed anything else and will follow-up with publication of the list of analytics that is intended to be collected when the settings is on. Our intent here is that you can disable all data collection outside of what’s strictly necessary for the normal functioning of the agent.",
+        "created_at": "2026-12-31T18:33:28Z",
+        "favorite_count": 13778,
+        "reply_count": 1797,
+        "retweet_count": 754,
+        "user": {
+          "name": "Tibo",
+          "screen_name": "thsottiaux",
+          "profile_image_url_https": "https://pbs.twimg.com/profile_images/2093807917833281537/2yBgpwVV_200x200.jpg",
+          "is_blue_verified": true
+        },
+        "photos": [],
+        "video": {}
+      }
+    },
+    {
       "id": "2138470285439598687",
       "url": "https://x.com/Alibaba_Qwen/status/2138470285439598687",
       "label": "Qwen",
